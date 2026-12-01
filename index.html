@@ -182,6 +182,14 @@ td.bkname{white-space:normal;overflow-wrap:anywhere;min-width:180px;max-width:42
 .pvwarn b{font-size:16px;display:block}.pvwarn .small{color:#fee2e2}
 .pvwarn .btn{background:#fff;color:#b91c1c;border-color:#fff;font-weight:700}
 .quiz .pvwarn{position:sticky;top:6px;z-index:6}
+.pvwarn.amb{background:#92400e;border-color:#fcd34d;box-shadow:0 4px 14px rgba(146,64,14,.3)}.pvwarn.amb .small{color:#fef3c7}.pvwarn.amb .btn{color:#92400e}
+.qwarn{border-left-color:var(--bad);background:var(--bad-soft);margin:6px 0}
+.stychips{display:flex;flex-wrap:wrap;gap:8px}.stylecard.stychip,.stylecard.stychip.feat{display:inline-block;margin:0}
+.stylecard.stychip>span,.stylecard.stychip.feat>span{flex-direction:row;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface-2);box-shadow:none;gap:6px}
+.stylecard.stychip b,.stylecard.stychip.feat b{font-size:.92rem}.stylecard.stychip input:checked+span,.stylecard.stychip.feat input:checked+span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);box-shadow:none}.stylecard.stychip input:checked+span b{color:var(--accent-ink)}
+.stylecard.stychip.feat>span{border-color:var(--accent)}.stydesc{margin:6px 0 0}
+details.setdet{border:1px solid var(--line);border-radius:12px;padding:8px 12px}details.setdet>summary{cursor:pointer;font-weight:600}details.setdet[open]>summary{margin-bottom:8px}
+.bbk.dl{opacity:.6}.bbk.dl input{pointer-events:none}
 .backbtn.lbl{width:auto;padding:0 10px 0 6px;gap:2px;display:inline-flex;align-items:center;font:inherit;font-size:13px;font-weight:700;max-width:130px;text-transform:none;letter-spacing:0}
 .backbtn .backlbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:520px){.brand:has(.backbtn:not([hidden])) .brandname{display:none}}
@@ -429,7 +437,7 @@ html.ar .langbtn{font-family:"Manrope",sans-serif}
 @media (max-width:520px){header.top .right{gap:3px}header.top .right .themebtn{padding:4px 6px;min-width:30px;min-height:32px}.accbtn{padding:2px}#sync{padding:4px 6px}}
 @media (max-width:420px){#appver{display:none}}
 @media (max-width:700px){body.role-adm .tab{font-size:.6rem;padding:10px 0}body.role-adm .tab.studytab{font-size:.74rem;flex:1.1}}
-.tab.moretab{display:none}.morelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.moreopt{justify-content:space-between;min-height:52px;font-weight:700}.moreopt[aria-current="page"]{background:var(--surface-2);border-color:var(--accent)}
+.cptile{text-align:left;cursor:pointer;font:inherit;color:inherit;border:1px solid var(--line)}.cptile:hover{border-color:var(--accent)}body.ctl #streakbtn{display:none!important}@media (max-width:700px){body.ctl .tabs .tab[data-v=panel]{order:1}body.ctl .tabs .tab[data-v=qall]{order:2}body.ctl .tabs .tab[data-v=library]{order:3}body.ctl .tabs .tab[data-v=admin]{order:4}}.tab.moretab{display:none}.morelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.moreopt{justify-content:space-between;min-height:52px;font-weight:700}.moreopt[aria-current="page"]{background:var(--surface-2);border-color:var(--accent)}
 tr.grp td{background:var(--surface-2);padding-top:10px;padding-bottom:8px}
 @media (max-width:700px){.tabs .tab.tmore,body.role-adm .tabs .tab.tmore{display:none}.tabs .tab.moretab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.tabs .tab[data-v=bank]{order:1}.tabs .tab[data-v=stats]{order:2}.tabs .tab.studytab{order:3}.tabs .tab[data-v=library]{order:4}.tabs .tab.moretab{order:5}.tabs .tab,body.role-adm .tabs .tab{font-size:.74rem;padding:10px 2px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}.tabs .tab .pill{margin:0;font-size:.62rem;padding:0 5px}.tabs .tab.studytab,body.role-adm .tabs .tab.studytab{flex:1.3;font-size:.82rem}}
 body.role-user [data-a="delBook"],body.role-user [data-a="depBack"],body.role-user [data-a="editQ"],body.role-user [data-a="editTopics"],body.role-user [data-a="impInto"],body.role-user label:has(> #coverbulk),body.role-user [data-a="coverPick"]{display:none!important}
@@ -439,7 +447,7 @@ body.role-user [data-a="delBook"],body.role-user [data-a="depBack"],body.role-us
 <header class="top">
   <div class="top-in">
     <div class="brandrow">
-      <div class="brand"><button class="backbtn" id="backbtn" data-a="back" aria-label="Back" title="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mark bulb mvmark"><svg viewBox="0 0 512 512" width="28" height="28" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#141821"/><rect x="34" y="34" width="444" height="444" rx="94" fill="none" stroke="#F2B544" stroke-width="14"/><rect x="58" y="58" width="396" height="396" rx="72" fill="none" stroke="#F2B544" stroke-width="4" opacity=".8"/><g transform="translate(62 80) scale(.74)" fill="none" stroke="#F2B544" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M96 352V176l78 110 78-110v176"/><path d="M304 184l54 168 100-212"/></g></svg></span><span class="brandname">MCQ Vault</span><span class="appver" id="appver" title="App version on this device">v3.5</span><span class="pill bad testtag" id="testtag" hidden>TEST COPY</span></div>
+      <div class="brand"><button class="backbtn" id="backbtn" data-a="back" aria-label="Back" title="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mark bulb mvmark"><svg viewBox="0 0 512 512" width="28" height="28" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#141821"/><rect x="34" y="34" width="444" height="444" rx="94" fill="none" stroke="#F2B544" stroke-width="14"/><rect x="58" y="58" width="396" height="396" rx="72" fill="none" stroke="#F2B544" stroke-width="4" opacity=".8"/><g transform="translate(62 80) scale(.74)" fill="none" stroke="#F2B544" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M96 352V176l78 110 78-110v176"/><path d="M304 184l54 168 100-212"/></g></svg></span><span class="brandname">MCQ Vault</span><span class="appver" id="appver" title="App version on this device">v3.7</span><span class="pill bad testtag" id="testtag" hidden>TEST COPY</span></div>
       <div class="right"><button class="accbtn" id="accbtn" data-a="nav" data-v="settings" hidden></button><button class="sync" id="sync" data-a="nav" data-v="settings" title="Sync status"><span class="dot"></span><span id="synctxt">Starting…</span></button>
       <button class="themebtn bellbtn" id="bellbtn" data-ad="bell" aria-label="Notifications" title="Notifications" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span class="belln" hidden></span></button>
       <button class="themebtn langbtn" id="langbtn" data-a="lang" title="العربية" aria-label="التبديل إلى العربية" data-notr>ع</button>
@@ -2138,6 +2146,42 @@ const I18N=(()=>{
 "the top 3 results":"أفضل 3 نتائج",
 "Study notes":"ملاحظات الدراسة",
 "Textbook":"كتاب مرجعي",
+"· all answered at least once, least-seen come first":"· كلها أُجيب عنها مرة واحدة على الأقل، الأقل ظهورًا أولًا",
+"· all answered at least {} times, least-seen come first":"· كلها أُجيب عنها {1} مرات على الأقل، الأقل ظهورًا أولًا",
+"The control panel: every question, answer and explanation of every specialty, books, Depository, import, reports, accounts and settings. No studying here: no sessions, scores or wrong bank.":"لوحة التحكم: كل الأسئلة والإجابات والشروح لكل التخصصات، والكتب، والمستودع، والاستيراد، والبلاغات، والحسابات، والإعدادات. لا دراسة هنا: لا جلسات ولا درجات ولا بنك أخطاء.",
+"Studying, exactly as in the student app: your own library (":"الدراسة، تمامًا كما في تطبيق الطالب: مكتبتك (",
+"), sessions, scores and your progress.":"), والجلسات والدرجات وتقدّمك.",
+"Studying, exactly as in the student app: your own library, sessions and progress. You choose your specialty first.":"الدراسة، تمامًا كما في تطبيق الطالب: مكتبتك وجلساتك وتقدّمك. تختار تخصصك أولًا.",
+"You can switch any time with the button at the top. On phones, admins use the MV Admin app to manage and the MCQ Vault app to study.":"يمكنك التبديل في أي وقت من الزر في الأعلى. على الهاتف، يستخدم المشرفون تطبيق MV Admin للإدارة وتطبيق MCQ Vault للدراسة.",
+"Student view: studying, with your own library.":"عرض الطالب: الدراسة، بمكتبتك.",
+"Admin view: the control panel.":"عرض المشرف: لوحة التحكم.",
+"Control panel":"لوحة التحكم",
+"Panel":"اللوحة",
+"This app is for admins":"هذا التطبيق للمشرفين",
+"MV Admin manages MCQ Vault. To study, install and open the MCQ Vault app, or use the website.":"تطبيق MV Admin لإدارة MCQ Vault. للدراسة، ثبّت تطبيق MCQ Vault وافتحه، أو استخدم الموقع.",
+"Reaching the server…":"جارٍ الوصول إلى الخادم…",
+"Saved · checking your other devices…":"محفوظ · جارٍ التحقق من أجهزتك الأخرى…",
+"Waiting for the question…":"بانتظار السؤال…",
+"Take it out of this session":"أخرجه من هذه الجلسة",
+"Not answered yet. Choose an answer and press Submit to answer it now.":"لم تتم الإجابة بعد. اختر إجابة واضغط إرسال للإجابة الآن.",
+"Admin view, but this session IS saved":"وضع المشرف، لكن هذه الجلسة تُحفظ",
+"It was started in Student view or on another device, so its answers count in your progress.":"بدأت في وضع الطالب أو على جهاز آخر، لذا تُحتسب إجاباتها في تقدمك.",
+"Downloading to this device…":"جارٍ التنزيل إلى هذا الجهاز…",
+"Note on this question":"ملاحظة على هذا السؤال",
+"Add warning":"إضافة تنبيه",
+"Edit warning":"تعديل التنبيه",
+"Note to the checker":"ملاحظة للمدقق",
+"Notes to the checker":"ملاحظات للمدقق",
+"Search books in the Depository":"ابحث في كتب المستودع",
+"One code works on one device":"الرمز يعمل على جهاز واحد",
+"The code activates MCQ Vault on the device where you type it, and only there. The Android app and a web browser count as two different devices, even on the same phone. Type the code where you plan to study.":"يفعّل الرمز MCQ Vault على الجهاز الذي تكتبه فيه فقط. تطبيق أندرويد والمتصفح يُحسبان جهازين مختلفين حتى على الهاتف نفسه. اكتب الرمز حيث تنوي الدراسة.",
+"How do you want to study?":"كيف تريد أن تدرس؟",
+"More settings: question type, timing, when answers show":"إعدادات أخرى: نوع السؤال، التوقيت، متى تظهر الإجابات",
+"The answer printed in the book does not match its own explanation.":"الإجابة المطبوعة في الكتاب لا تطابق شرحه.",
+"The answer printed in the book may be wrong.":"قد تكون الإجابة المطبوعة في الكتاب خاطئة.",
+"This question was printed with a mistake in the book.":"طُبع هذا السؤال بخطأ في الكتاب.",
+"This question is still downloading":"هذا السؤال ما زال قيد التنزيل",
+"It opens by itself in a moment.":"سيُفتح تلقائيًا بعد لحظة.",
 "Study by book":"الدراسة حسب الكتاب",
 "Other ways to study":"طرق أخرى للدراسة",
 "{} of {} answered · {}%":"أُجيب عن {1} من {2} · {3}%",
@@ -2735,7 +2779,9 @@ const IDB={db:null,ok:false,
   // read and write one record in a single transaction, so two open tabs cannot overwrite each other
   merge(s,k,fn){if(!this.ok)return Promise.resolve(undefined);return new Promise((res,rej)=>{try{const t=this.db.transaction(s,'readwrite');const o=t.objectStore(s);let out;const g=o.get(k);
     g.onsuccess=()=>{out=fn(g.result);if(out!==undefined)o.put(out,k)};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})},
-  async all(s){if(!this.ok)return[];try{const[keys,vals]=await Promise.all([this.req(s,'readonly',o=>o.getAllKeys()),this.req(s,'readonly',o=>o.getAll())]);return keys.map((k,i)=>[k,vals[i]])}catch(e){return[]}}
+  async all(s){if(!this.ok)return[];try{const[keys,vals]=await Promise.all([this.req(s,'readonly',o=>o.getAllKeys()),this.req(s,'readonly',o=>o.getAll())]);return keys.map((k,i)=>[k,vals[i]])}catch(e){console.warn('idb all',s,e);try{return await this.walk(s)}catch(e2){IDB.lastErr=String((e2&&e2.message)||e2);return[]}}},
+  // one record at a time: a single getAll of a big store (books with pictures) can fail on phones, and then every book looked new each time the app opened
+  walk(s){if(!this.ok)return Promise.resolve([]);return new Promise((res,rej)=>{const out=[];try{const t=this.db.transaction(s,'readonly'),c=t.objectStore(s).openCursor();c.onsuccess=()=>{const k=c.result;if(k){out.push([k.key,k.value]);k.continue()}};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})}
 };
 const kvGet=k=>IDB.get('kv',k);
 const kvPut=(k,v)=>IDB.put('kv',k,v).catch(()=>{});
@@ -2948,7 +2994,8 @@ function rebuildAtt(){
   M.reset=rs;const R=rs?rs.at||0:0;
   if(R){for(const [k,s] of M.sessions)if((s.st||0)<=R)M.sessions.delete(k)}
   M.goals=[...goals.values()].sort((a,b)=>(a.upd||0)-(b.upd||0));
-  arr.sort((a,b)=>a.ts-b.ts);const all=R?arr.filter(r=>r.ts>R):arr;M.exAtt=all.filter(r=>r.ex);M.att=all.filter(r=>!r.ex);derive();phoneRem();
+  arr.sort((a,b)=>a.ts-b.ts);{const uq=new Set();for(let i=0;i<arr.length;i++){const r=arr[i],k=r.q+'|'+(r.sid||'')+'|'+r.ts;if(uq.has(k)){arr.splice(i,1);i--}else uq.add(k)}} // the same answer saved twice (two devices) counts once
+  const all=R?arr.filter(r=>r.ts>R):arr;M.exAtt=all.filter(r=>r.ex);M.att=all.filter(r=>!r.ex);derive();phoneRem();
 }
 function applyAtt(r){
   let s=M.qs.get(r.q);
@@ -3043,12 +3090,15 @@ function setSync(){
   const el=$('#sync'),t=$('#synctxt');el.className='sync';
   let msg;
   if(S.dl){el.classList.add('busy');msg=S.dl}
-  else if(S.cloud==='off'||(navigator.onLine===false&&Cloud.mode)){const w=waitCount();el.classList.add('err');msg=!Cloud.mode?'Saved on this device only':w?`Offline · ${waitLabel()} waiting`:'Offline · saved on this device'}
+  else if(!Cloud.mode){el.classList.add('err');msg='Saved on this device only'}
+  else if(navigator.onLine===false){const w=waitCount();el.classList.add('err');msg=w?`Offline · ${waitLabel()} waiting`:'Offline · saved on this device'}
+  else if(S.cloud==='off'){const w=waitCount();el.classList.add('busy');msg=w?`Reaching the server… · ${waitLabel()} waiting`:'Reaching the server…'} // 3.7: the network works, the server did not answer yet (it retries by itself)
   else if(S.cloud==='connecting'){el.classList.add('busy');msg='Connecting…'}
   else if(S.cloud==='full'){el.classList.add('err');msg='Cloud storage full'}
-  else if(waitCount()){const w=waitCount();el.classList.add(S.syncErr?'err':'busy');msg=S.syncErr?`Offline · ${waitLabel()} waiting`:'Saving to cloud…'}
+  else if(waitCount()){el.classList.add('busy');msg=S.syncErr?`Server slow · ${waitLabel()} waiting, trying again`:'Saving to cloud…'}
+  else if(S.pullFail>=2){el.classList.add('busy');msg='Saved · checking your other devices…'}
   else{el.classList.add('ok');msg='All answers synced'}
-  el.title=msg;t.textContent=innerWidth<560&&/^Offline · .+ waiting$/.test(msg)?`Offline · ${waitCount()} waiting`:innerWidth<560&&msg==='Offline · saved on this device'?'Offline':msg; // short on phones, full text on hover/Settings
+  el.title=msg;t.textContent=innerWidth<560&&/^Offline · .+ waiting$/.test(msg)?`Offline · ${waitCount()} waiting`:innerWidth<560&&msg==='Offline · saved on this device'?'Offline':innerWidth<560&&/^Reaching the server/.test(msg)?'Connecting…':innerWidth<560&&/^Server slow/.test(msg)?`Saving · ${waitCount()} waiting`:innerWidth<560&&/^Saved · checking/.test(msg)?'Checking…':msg; // short on phones, full text on hover/Settings
 }
 function curLogDoc(){
   const day=dayKey(now());let c=S.cur;
@@ -3096,8 +3146,11 @@ const fmtHM=hm=>new Date(atTime(dayKey(now()),hm)).toLocaleTimeString(undefined,
 const fmtT=ts=>new Date(ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
 function goalNow(){return {...GOAL_DEF,...(M.goals[M.goals.length-1]||{})}}
 const phoneApp=()=>{const B=window.MCQApp;return B&&typeof B.setReminders==='function'?B:null};
-function phoneRem(){try{const B=phoneApp();if(!B)return;const g=goalNow(),today=dayKey(now());let done=0;
-  for(const r of M.att)if(dayKey(r.ts)===today)done++;for(const r of (M.exAtt||[]))if(dayKey(r.ts)===today)done++;
+// 3.7: reminders (phone, email, calendar) say what the Daily target card says: answers that carry on an older day's session count for that day
+function goalTodayN(){try{const t=goalDays().slice(-1)[0];return t&&t.k===dayKey(now())?t.n:0}catch(e){return 0}}
+function goalCountOut(day,n){const k=day+'|'+n;if(goalCountOut._k===k||goalCountOut._w===k)return;goalCountOut._w=k;clearTimeout(goalCountOut._t);
+  goalCountOut._t=setTimeout(()=>{if(!S.on||Cloud.mode!=='gas'||navigator.onLine===false||!ACC){goalCountOut._w='';return}gas('api_goalCount',day,n).then(()=>{goalCountOut._k=k}).catch(()=>{}).finally(()=>{goalCountOut._w=''})},15000)}
+function phoneRem(){try{const today=dayKey(now()),done=goalTodayN();if(M.att.length||(M.exAtt||[]).length)goalCountOut(today,done);const B=phoneApp();if(!B)return;const g=goalNow();
   const times=g.mail?(g.rem||[]).filter(Boolean).join(','):'',lang=typeof I18N!=='undefined'&&I18N.lang==='ar'?'ar':'en';
   const key=[times,g.n,done,today,lang].join('|');if(phoneRem._k===key)return;phoneRem._k=key;B.setReminders(times,+g.n||100,done,today,lang)}catch(e){console.warn('phone reminders',e)}}
 setInterval(phoneRem,60000); // a new day starts at 0 even without answers
@@ -3335,8 +3388,8 @@ async function mergeBooks(list){
   return changed;
 }
 /* pull everything changed since the last pull; full=true re-reads all */
-async function pull(full){
-  if(S.on&&S.pulling&&full)S.pullFull=true;if(!S.on||S.pulling)return false;S.pulling=true;if(!full&&!S.healed&&!M.books.size&&ME&&ME.sp&&!isAdm()){full=true;S.healed=1}S.pullFull=false;
+async function pull(full,bg){
+  if(S.on&&S.pulling&&full)S.pullFull=true;if(!S.on||S.pulling)return false;S.pulling=true;if(!full&&!S.healed&&(!M.books.size||!M.logs.size)&&ME){full=true;S.healed=1}S.pullFull=false;
   try{
     let since=full?0:Math.max(0,((await kvGet('lastPull'))||0)-10*60000);let anyLog=false,anyBook=false,serverNow=null,g=0;
     while(g++<500){
@@ -3345,17 +3398,22 @@ async function pull(full){
       for(const {id,data} of r.logs||[])if(data&&mergeLog(id,data))anyLog=true;
       if(!r.more)break;since=r.next;
     }
-    await kvPut('lastPull',serverNow);S.lastPull=now();S.syncErr=null;
+    await kvPut('lastPull',serverNow);S.lastPull=now();S.srvPull=serverNow;S.syncErr=null;S.pullFail=0;
     if(anyLog||S.pending.size){rebuildAtt();await savePending();if(S.pending.size)scheduleFlush(500)}
     if(anyBook)rebuildQ();
     try{pickSeed()}catch(e){}
-    await ensureChunks();
+    if(bg)ensureChunks().catch(e=>console.warn('download',e));else await ensureChunks(); // bg: app start, the session must not wait for every question
     if(anyLog||anyBook)softRender();
     return anyLog||anyBook;
-  }catch(e){console.warn('pull',e);S.syncErr=e;setSync();return false}
-  finally{S.pulling=false;if(S.pullFull&&S.on){S.pullFull=false;setTimeout(()=>pull(true),0)}}
+  }catch(e){console.warn('pull',e);S.syncErr=e;S.pullFail=(S.pullFail||0)+1;setSync();return false}
+  finally{S.pulling=false;if(S.pullFull&&S.on){S.pullFull=false;setTimeout(()=>pull(true),0)}else if(S.pullAgain&&S.on){S.pullAgain=false;setTimeout(()=>pull(false),0)}}
 }
 async function dropBookLocal(id){M.books.delete(id);for(const [cid,c] of [...M.chunks])if(c.bookId===id){M.chunks.delete(cid);await IDB.del('chunks',cid)}await kvPut('books',[...M.books.values()]);rebuildQ()}
+// 3.7: books stay on the device. If a device starts with most of its question blocks gone (the browser cleared its storage,
+// or the device is full), the admin hears about it, so this is never a guess again.
+async function storeCheck(){try{const had=(await kvGet('chunkN'))||0;if(had<5)return;let want=0,have=0;
+  for(const b of M.books.values()){if(b.dep||!wantBook(b.id))continue;for(const c of b.chunks||[]){want++;if(M.chunks.has(c.id))have++}}
+  if(have<Math.min(had,want)*0.5)errNote(`Storage: only ${have} of ${want} question blocks were still on this device at start (it had ${had})`,'store '+(IDB.lastErr||'cleared'),'')}catch(e){}}
 async function ensureChunks(){
   if(!S.on||S.ensuring)return;const need=[],mine=new Set((S.outbox||[]).filter(o=>o.k==='chunk').map(o=>o.id));
   for(const b of M.books.values()){if(!wantBook(b.id))continue;for(const c of b.chunks||[]){const l=M.chunks.get(c.id);if((!l||l.v!==c.v)&&!(l&&mine.has(c.id)))need.push(c.id)}}
@@ -3363,10 +3421,12 @@ async function ensureChunks(){
   let done=0;const total=need.length;S.dl=`Downloading questions 0/${total}`;setSync();
   const per=Cloud.mode==='gas'?12:1;
   const worker=async()=>{while(need.length){const ids=need.splice(0,per);
-    for(let t=0;t<3;t++){try{const got=await C().getChunks(ids);for(const {id,data} of got)if(data){const c={...data,id};M.chunks.set(id,c);await IDB.put('chunks',id,c).catch(()=>{})}break}catch(e){await sleep(1500*(t+1)+Math.random()*800)}}
+    for(let t=0;t<3;t++){try{const got=await C().getChunks(ids);for(const {id,data} of got)if(data){const c={...data,id};M.chunks.set(id,c);await IDB.put('chunks',id,c).catch(e=>{S.idbBad=(S.idbBad||0)+1;IDB.lastErr=String((e&&e.message)||e)})}break}catch(e){await sleep(1500*(t+1)+Math.random()*800)}}
     done+=ids.length;S.dl=`Downloading questions ${Math.min(done,total)}/${total}`;setSync()}};
   await Promise.all(Cloud.mode==='gas'?[worker(),worker(),worker()]:[worker(),worker(),worker(),worker()]);
-  S.dl=null;S.ensuring=false;rebuildQ();setSync();softRender();
+  S.dl=null;S.ensuring=false;rebuildQ();setSync();if(S.view==='quiz'&&S.qWait){S.qWait=0;render()}else softRender();
+  if(S.idbBad&&!S.idbTold){S.idbTold=1;toast('This device has no room to keep your books, so they download again each time. Free some space on the device.',9000);errNote('Storage: '+S.idbBad+' question blocks could not be kept on this device','store '+(IDB.lastErr||''),'')}
+  else if(!S.idbBad)kvPut('chunkN',M.chunks.size);
 }
 async function verifyCloud(){
   if(!S.on){toast('The cloud is not reachable right now');return}
@@ -3412,7 +3472,7 @@ function qidsJoin(out,o,base){const w=qidsWin(o,base)||base;if(!w.qids)return;
   let p=q.findIndex(id=>!ans[id]);if(p<0)p=q.length;q=[...q.slice(0,p),...extra,...q.slice(p)];
   out.qids=q;out.idx=Math.min(p+extra.length,q.length-1)}
 // the session in progress also lives in the cloud, so every device continues the same one
-function activeDoc(A){const{_submitting,rv,sel,revealed,qShownAt,pausedAt,shelf,closed,closedV,...o}=A;return clone(isExam(A)?{...o,qAt:qShownAt}:o)}
+function activeDoc(A){const{_submitting,rv,rsel,rvAt,sel,revealed,qShownAt,pausedAt,shelf,closed,closedV,...o}=A;return clone(isExam(A)?{...o,qAt:qShownAt}:o)}
 function activeLocal(w){const A=clone(w);A.sel=[];A.rv=null;if(isExam(A)){A.qShownAt=A.qShownAt||A.qAt||now();A.revealed=false;delete A.pausedAt;return A}A.qShownAt=now();A.revealed=!!A.ans[A.qids[A.idx]]&&A.cfg.feedback==='instant';if(S.view!=='quiz')A.pausedAt=now();return A}
 async function saveActive(A){if(A.pv){A.upd=now();await kvPut('active',A);return}A.upd=now();await kvPut('active',A);S.activeOut=activeDoc(A);kvPut('activeOut',S.activeOut);clearTimeout(saveActive._t);saveActive._t=setTimeout(syncActive,600)}
 async function endActive(A){if(A.pv)return;S.doneSids=[...(S.doneSids||[]).filter(s=>s!==A.sid),A.sid].slice(-30);kvPut('doneSids',S.doneSids);
@@ -3421,10 +3481,13 @@ async function syncActive(boot){
   if(!S.on||!C().activeGet)return;if(S.activeBusy){S.activeAgain=true;return}S.activeBusy=true;
   if(S.activeOut&&S.activeOut.pv){S.activeOut=null;IDB.del('kv','activeOut').catch(()=>{})} // an Admin view preview stays on this device
   try{do{S.activeAgain=false;if(S.activeOut&&S.activeOut.pv){S.activeOut=null;IDB.del('kv','activeOut').catch(()=>{})}if(S.activeOut&&!S.activeOut.ended&&sessClosed(S.activeOut)){S.activeOut=endedDoc(S.activeOut);kvPut('activeOut',S.activeOut)}const out=S.activeOut;
-      const w=out?await C().activePut(out):await C().activeGet();
+      const w=out?await C().activePut(out):await C().activeGet();try{lwCheck(w)}catch(e){}
       if(out&&S.activeOut===out){S.activeOut=null;IDB.del('kv','activeOut').catch(()=>{})}
       adoptActive(w,boot);boot=false}while(S.activeAgain)}
   catch(e){console.warn('session sync',e)}finally{S.activeBusy=false}}
+function lwCheck(w){const m=w&&w.lw;if(!m||typeof m!=='object')return;let t=0;
+  for(const id in m)if(id.indexOf('L.'+S.dev+'.')!==0&&!(S.pending&&S.pending.has(id))&&m[id]>(S.srvPull||0)-2000)t=Math.max(t,m[id]);
+  if(!t||t<=(S.lwSeen||0))return;S.lwSeen=t;if(S.pulling){S.pullAgain=true;return}pull(false)}
 function adoptActive(w,boot){let left=false;
   if(S.active&&!S.active._submitting&&sessClosed(S.active)){const X=S.active;S.active=null;IDB.del('kv','active').catch(()=>{}); // already finished: this copy is out of date
     if(!S.activeOut){S.activeOut=endedDoc(X);setTimeout(syncActive,50)}
@@ -3473,12 +3536,12 @@ function adoptActive_(w,boot){
   const recent=now()-Math.max(w.startedAt||0,w.upd||0)<12*3600000;
   S.active=activeLocal(w);kvPut('active',S.active);
   if(S.view==='quiz'){toast('Continuing the session you started on another device',5000);render();scrollTo(0,0)}
-  else if(boot&&recent&&(S.view==='study'||S.view==='quiz'))go('quiz');else softRender();
+  else if(boot&&recent&&(S.view==='study'||S.view==='quiz')&&M.Q.has(S.active.qids[S.active.idx]))go('quiz');else softRender();
 }
 
 // every device shows its version; when the server has a newer one, say so and offer a reload
-const APP_VER=53;
-async function verCheck(){if(Cloud.mode!=='gas'||!S.on)return;meLoad();try{const v=await gas('api_ver');if(v&&v.nt&&v.nt>(NOTES.nt||0))notesLoad();if(v&&v.ver>APP_VER){const el=$('#newver');el.innerHTML=`<span>A newer version (v${verName(v.ver)}) is available. This device has v${verName(APP_VER)}.</span><a href="${Cloud.via==='api'?'./':esc(v.url||'')}" target="${Cloud.via==='api'?'_self':'_top'}">Reload now</a>${v.apk&&/^https:[^\s"<>]+$/.test(v.apk)?` <a href="${esc(v.apk)}" target="_blank" rel="noopener">Download the new app</a>`:''}`;el.hidden=false}}catch(e){}}
+const APP_VER=56;
+async function verCheck(){if(Cloud.mode!=='gas'||!S.on)return;meLoad();try{const v=await gas('api_ver');if(v&&v.nt&&v.nt>(NOTES.nt||0))notesLoad();if(v&&v.ver>APP_VER){const el=$('#newver');el.innerHTML=`<span>A newer version (v${verName(v.ver)}) is available. This device has v${verName(APP_VER)}.</span><a href="${Cloud.via==='api'?'./':esc(v.url||'')}" target="${Cloud.via==='api'?'_self':'_top'}">Reload now</a>${inApp()?` <a href="${SITE_APK}" download="MCQ-Vault.apk" target="_blank" rel="noopener">Download the new app</a>`:''}`;el.hidden=false}}catch(e){}}
 
 /*ACCOUNTS-START*/
 /* ================= accounts =================
@@ -3679,18 +3742,20 @@ function meSet(st){const was=ME;ME=st;const spAdm=was&&isAdm()&&stuView()&&was.s
   if(st.nt&&st.nt>(NOTES.nt||0))notesLoad();try{setTimeout(()=>statsLoad(false),400)}catch(e){}}
 /* ----- Admin view / Student view: an admin chooses at sign-in; switch any time in the header ----- */
 const viewKey=()=>'mv-view-'+(ACC?ACC.u:'');
-function stuView(){if(!isAdm()||!ACC)return false;try{return localStorage.getItem(viewKey())==='student'}catch(e){return false}}
-function admPreview(){if(!isAdm()||!ACC)return false;try{return localStorage.getItem(viewKey())==='admin'}catch(e){return false}} // sessions are previews only once Admin view was chosen
-function viewChosen(){try{return !!localStorage.getItem(viewKey())}catch(e){return true}}
+/* the apps never switch (1 Dec 2026): MV Admin is always the control panel, the MCQ Vault app always studying */
+function appView(){try{if(window.MV_APP==='admin')return'admin';if(/MCQVaultApp/.test(navigator.userAgent||'')||window.MCQApp&&typeof window.MCQApp.print==='function')return'student'}catch(e){}return''}
+function stuView(){if(!isAdm()||!ACC)return false;const f=appView();if(f)return f==='student';try{return localStorage.getItem(viewKey())==='student'}catch(e){return false}}
+function admPreview(){if(!isAdm()||!ACC)return false;if(appView())return appView()==='admin';try{return localStorage.getItem(viewKey())==='admin'}catch(e){return false}} // sessions are previews only once Admin view was chosen
+function viewChosen(){if(appView())return true;try{return !!localStorage.getItem(viewKey())}catch(e){return true}}
 function bookOff(id){if(!stuView())return false;const b=M.books.get(id);if(!b)return false;if(b.only&&ACC&&b.only!==ACC.u)return true;const sp=bookSpGuess(b);return !!sp&&sp!==(ME&&ME.sp||'')}
-function viewBtn(){let b=$('#viewbtn');const bell=$('#bellbtn');if(!isAdm()||!ACC){if(b)b.remove();return}
+function viewBtn(){let b=$('#viewbtn');const bell=$('#bellbtn');if(!isAdm()||!ACC||appView()){if(b)b.remove();return}
   if(!b&&bell){b=document.createElement('button');b.id='viewbtn';b.className='themebtn viewbtn';b.dataset.ad='viewPick';bell.parentNode.insertBefore(b,bell)}
   if(b){const s=stuView();b.innerHTML=s?'<span class="vl">Student view</span><span class="vs">Student</span>':'<span class="vl">Admin view</span><span class="vs">Admin</span>';b.title='Switch between Admin view and Student view';b.classList.toggle('stu',s)}}
-function viewPick(){if($('#viewov')||$('#authov'))return;const s=stuView(),ch=viewChosen(),ov=document.createElement('div');ov.id='viewov';ov.setAttribute('role','dialog');document.body.appendChild(ov);
+function viewPick(){if($('#viewov')||$('#authov')||appView())return;const s=stuView(),ch=viewChosen(),ov=document.createElement('div');ov.id='viewov';ov.setAttribute('role','dialog');document.body.appendChild(ov);
   ov.innerHTML=`<div class="auth onb">${BRAND()}<div class="panel auth-card"><h2>How do you want to open MCQ Vault?</h2>
-    <div class="exlist"><button type="button" class="exopt${ch&&!s?' on':''}" data-ad="viewSet" data-k="admin"><b>Admin view</b><span>Every book of every specialty, with the Admin and Depository tabs, to manage and to see the app as users do. Sessions here are previews: skip questions, end any time, nothing is saved.</span></button>
-    <button type="button" class="exopt${ch&&s?' on':''}" data-ad="viewSet" data-k="student"><b>Student view</b><span>${ME&&ME.sp?`Only your own library (<span data-notr>${esc(spName(ME.sp))}</span>) and your progress, as a student sees it.`:'Only your own library and your progress, as a student sees it. You choose your specialty first.'}</span></button></div>
-    <p class="muted small">You can switch any time with the button at the top.</p>${ch?`<div class="row"><button class="btn" data-ad="viewClose">Cancel</button></div>`:''}</div></div>`}
+    <div class="exlist"><button type="button" class="exopt${ch&&!s?' on':''}" data-ad="viewSet" data-k="admin"><b>Admin view</b><span>The control panel: every question, answer and explanation of every specialty, books, Depository, import, reports, accounts and settings. No studying here: no sessions, scores or wrong bank.</span></button>
+    <button type="button" class="exopt${ch&&s?' on':''}" data-ad="viewSet" data-k="student"><b>Student view</b><span>${ME&&ME.sp?`Studying, exactly as in the student app: your own library (<span data-notr>${esc(spName(ME.sp))}</span>), sessions, scores and your progress.`:'Studying, exactly as in the student app: your own library, sessions and progress. You choose your specialty first.'}</span></button></div>
+    <p class="muted small">You can switch any time with the button at the top. On phones, admins use the MV Admin app to manage and the MCQ Vault app to study.</p>${ch?`<div class="row"><button class="btn" data-ad="viewClose">Cancel</button></div>`:''}</div></div>`}
 function depAsk(id){const b=M.books.get(id);if(!b)return;const g=bookSpGuess(b),cur=b.sp||(b.req&&b.req.sp)||'',r=b.req&&b.req.u&&ACC&&b.req.u!==ACC.u?b.req:null;
   modal(`<h2><span>Who gets</span> <span data-notr>“${esc(b.name)}”</span>?</h2>
     ${r?`<div class="stack" style="gap:6px;margin-bottom:10px" id="dep-who">
@@ -3742,7 +3807,8 @@ function viewSet(k){const ov=$('#viewov');
   if(S.active&&S.active.pv&&k==='student'){try{stopTicker()}catch(e){}S.active=null;try{IDB.del('kv','active')}catch(e){}} // an Admin view preview just ends
   try{localStorage.setItem(viewKey(),k)}catch(e){}if(ov)ov.remove();
   if(k==='student'&&(S.view==='admin'||S.view==='depository'))S.view='study';
-  meApply();rebuildQ();render();toast(k==='student'?'Student view: only your own library.':'Admin view: every book of every specialty.',4000)}
+  meApply();rebuildQ();render();if(k==='admin'&&CTL_OFF.includes(S.view))S.view='panel';else if(k==='student'&&(S.view==='panel'||S.view==='qall'))S.view='study';render();
+  toast(k==='student'?'Student view: studying, with your own library.':'Admin view: the control panel.',4000)}
 /* ----- readiness score, comparison with other users, study streak (each can be switched off in Admin, Settings) ----- */
 const feat=k=>!ME||!ME.feat||ME.feat[k]!==false;
 /* Readiness, 0 to 100: 70% = the share of ALL the questions in my library whose last answer was right;
@@ -3875,6 +3941,7 @@ function gatePaint(k){let ov=$('#gateov');if(!ov){ov=document.createElement('div
     ${iosTab()?`<div class="notice info" id="gate-ios"><b>On iPhone or iPad</b><br>First add MCQ Vault to your home screen (Share, then Add to Home Screen), open it from that icon, and type the code there. A code typed here in Safari does not carry over to the icon.</div>`:''}
     <p class="small">Your username: <b data-notr>${esc(ACC?ACC.u:'')}</b></p>
     ${GATE.err?`<div class="notice bad">${esc(GATE.err)}</div>`:''}
+    <div class="notice onedev"><b>One code works on one device</b><br>The code activates MCQ Vault on the device where you type it, and only there. The Android app and a web browser count as two different devices, even on the same phone. Type the code where you plan to study.</div>
     <label class="field"><span>Activation code</span><input id="gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" value="${esc(keep)}" style="font-size:18px;letter-spacing:.08em" data-notr></label>
     <div class="row"><button class="btn pri" data-ad="gateGo" ${GATE.busy?'disabled':''}>Activate</button><button class="btn ghost" data-ad="gateOut">Sign out</button></div></div></div>`}
 async function gateGo(){const c=($('#gate-code')||{}).value||'';if(!c.trim()){GATE.err='Type your activation code.';return gatePaint(gateNeed()||'trial')}
@@ -4128,7 +4195,7 @@ const Admin=(()=>{
       ${r.m?`<p data-notr style="white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0">${esc(r.m)}</p>`:''}
       ${r.re?`<div class="notice info" style="margin-top:6px"><b>Reply</b> <span class="muted small" data-notr>${esc(r.re.by||'')} · ${fmtDate(r.re.at)}</span><br><span data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.re.m)}</span></div>`:''}
       ${repAi(r)}
-      ${r.st!=='done'&&r.k==='chk'?`<div class="row"><button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`:r.st!=='done'?`<label class="field" style="margin-top:6px"><span>Your reply</span><textarea id="rr-${esc(r.id)}" rows="2" maxlength="1500"></textarea></label>
+      ${r.rej?`<p class="small muted" style="margin:4px 0 0"><span>Rejected:</span> <span data-notr>${esc(r.rej.why||'')}</span></p>`:''}${r.st!=='done'&&r.k==='chk'?`<div class="row"><button class="btn sm ghost" data-cp="rej" data-k="${esc(r.id)}">Reject, and say why</button><button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`:r.st!=='done'?`<label class="field" style="margin-top:6px"><span>Your reply</span><textarea id="rr-${esc(r.id)}" rows="2" maxlength="1500"></textarea></label>
         <div class="row">${r.q&&M.Q.has(r.q.id)?`<button class="btn sm" data-a="editQ" data-id="${esc(r.q.id)}">Edit question</button>`:''}<button class="btn sm pri" data-ad="admRepSend" data-k="${esc(r.id)}">${r.ai&&r.ai.verdict==='fix'&&r.q?'Reply only, without changes':'Send reply and close'}</button><button class="btn sm" data-ad="admRepClose" data-k="${esc(r.id)}">Close without a reply</button><button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`
       :`<div class="row" style="margin-top:6px"><button class="linkbtn" data-ad="admRepOpen" data-k="${esc(r.id)}">Open again</button><button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`}</div>`;
     const ckP=ck.length?`<div class="panel" id="chkpanel"><h3>Found by the checker</h3><p class="small" style="max-width:76ch">The checker compared these questions with the book and prepared a fix. Nothing changes until you approve. Open a question to see it after the edit, then Apply one, or Apply all in a group. Every fix can be undone.</p>
@@ -4140,9 +4207,9 @@ const Admin=(()=>{
         ${r.ocr&&(r.ocr.notes||[]).length?`<ul class="small" style="margin:4px 0 6px 18px">${r.ocr.notes.map(t=>`<li data-notr>${esc(t)}</li>`).join('')}</ul>`:''}
         ${r.ocr&&r.ocr.err?`<div class="notice bad" data-notr>${esc(r.ocr.err)}</div>`:''}
         <div class="row"><button class="btn sm pri" data-ad="admRepOcr" data-k="${esc(r.id)}">Approve: add the questions</button> <button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div></div>`).join('')}</div>`:'';
-    return ocP+ckP+`<div class="panel"><div class="spread"><h3>Waiting for a reply</h3>${checkNowBtn()}</div><p class="small" style="max-width:76ch">Users send these from the Report button on a question and from Report an issue. They are told they will have a reply within 24 hours. Your reply shows under their bell. Every report is first read by the checker, which looks in the book and recommends a fix. Nothing changes until you approve it, and you can always fix the question by hand with Edit question.</p>
+    return ocP+ckP+autoPanel()+`<div class="panel"><div class="spread"><h3>Waiting for a reply</h3>${checkNowBtn()}</div><p class="small" style="max-width:76ch">Users send these from the Report button on a question and from Report an issue. They are told they will have a reply within 24 hours. Your reply shows under their bell. Every report is first read by the checker, which looks in the book and recommends a fix. Nothing changes until you approve it, and you can always fix the question by hand with Edit question.</p>
       ${op.length?`<div class="nlist" style="max-height:none">${op.map(card).join('')}</div>`:`<p class="muted small">No reports are waiting.</p>`}</div>
-    <div class="panel"><h3>Closed</h3>${dn.length?`<div class="nlist">${dn.map(card).join('')}</div>`:`<p class="muted small">Nothing closed yet.</p>`}</div>`}
+    <div class="panel"><div class="spread"><h3>Closed</h3>${(()=>{const n=L.filter(r=>r.st==='done').length;return n?`<button class="btn sm danger" data-ad="admRepDelDoneAsk">Delete all ${nf(n)} closed</button>`:''})()}</div>${dn.length?`<div class="nlist">${dn.map(card).join('')}</div>`:`<p class="muted small">Nothing closed yet.</p>`}</div>`}
   function vOver(){const L=users().filter(a=>!a.del),U=L.filter(a=>a.role==='user'),wk=now()-7*DAY;
     const by={};U.forEach(a=>{by[a.sp||'']=(by[a.sp||'']||0)+1});
     return`<div class="tiles">
@@ -4297,6 +4364,8 @@ const Admin=(()=>{
       if(k==='admNoteSend'){const t=val('nt-t').trim(),m=val('nt-m').trim(),w=val('nt-to');if(!t&&!m)return toast('Type a title or a message.');
         const to=w==='adm'?{adm:1}:w.startsWith('sp:')?{sp:w.slice(3)}:w.startsWith('u:')?{u:w.slice(2)}:{};await gas('adm_note',{t,m,to,l:val('nt-l').trim()});toast('Notification sent.');await load(true);notesLoad();return}
       if(k==='admRepUse'){const r=(A.reps||[]).find(o=>o.id===d.k),el=$('#rr-'+d.k);if(r&&r.ai&&el){el.value=r.ai.reply;el.focus()}return}
+      if(k==='admRepDelDoneAsk'){const n=(A.reps||[]).filter(r=>r.st==='done').length;modal(`<h2>Delete all ${nf(n)} closed reports?</h2><p>They are removed for good. Open reports are not touched.</p><div class="row" style="justify-content:flex-end"><button class="btn" data-a="closeModal">Cancel</button><button class="btn danger" data-ad="admRepDelDone">Delete ${nf(n)} reports</button></div>`);return}
+      if(k==='admRepDelDone'){closeModal();try{const r=await gas('adm_repDelDone',{});A.reps=(A.reps||[]).filter(x=>x.st!=='done');toast(`Deleted ${nf(r.n||0)} closed report${r.n===1?'':'s'}.`);render()}catch(e){toast('Could not delete: '+cleanErr(e))}return}
       if(k==='admRepApply'||k==='admRepOk'||k==='admRepUndo'||k==='admRepRecheck'||k==='admRepSend'||k==='admRepClose'||k==='admRepOpen'||k==='admRepDel'){if(el&&el.disabled)return;const B=el&&el.tagName==='BUTTON'?el:null,t0=B?B.innerHTML:'';if(B){B.disabled=true;B.innerHTML=k==='admRepApply'?'Applying…':k==='admRepUndo'?'Undoing…':'Sending…'}try{await repAct(k,d)}finally{if(B&&B.isConnected){B.disabled=false;B.innerHTML=t0}}return}
       if(k==='admRepApply0'){const r0=(A.reps||[]).find(x=>x.id===d.k);const m=val('rr-'+d.k).trim()||(r0&&r0.ai&&r0.ai.reply)||'';await gas('adm_rep',{id:d.k,apply:1,m});toast('Applied. The question is corrected for everyone, and the user has the reply.',6000);await load(true);if(S.on)pull(false);repView(d.k);return}
       if(k==='admRepView'){repView(d.k);return}
@@ -4436,18 +4505,19 @@ document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.
   if(t.id==='ex-n'||t.id==='ex-min'){examSet(($('#ex-n')||{}).value,($('#ex-min')||{}).value);render()}});
 document.addEventListener('input',e=>{const t=e.target;
   if(t.id==='onb-q'){ONB.q=t.value;const l=$('#onb-list');if(l)l.innerHTML=onbList();return}
+  if(t.id==='depq'){S.depQ=t.value;const pos=t.selectionStart;render();const e2=$('#depq');if(e2){e2.focus();try{e2.setSelectionRange(pos,pos)}catch(x){}}return}
   if(t.id==='adm-q'){Admin.A.q=t.value;const q=t.value.trim().toLowerCase(),A=Admin.A,l=$('#adm-ulist');
     if(l)l.innerHTML=Admin.uTable(Admin.users().filter(a=>Admin.fOk(a,A.f)&&(!q||a.u.includes(q)||String(a.n).toLowerCase().includes(q)||String(a.e).toLowerCase().includes(q))))}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='gate-code'){e.preventDefault();if(!GATE.busy)gateGo()}});
 /*ADMIN-END*/
 
 /* ---- By book (17 Nov): one book, chosen chapters or the whole book; when they are finished, choose new chapters or repeat */
-function bookPickUI(){const bs=libBooks().filter(b=>(M.bookQ.get(b.id)||[]).length).sort((a,b)=>a.name.localeCompare(b.name));
-  if(!bs.length)return`<div class="field" data-show="book"><div class="notice info">Your library is empty.</div></div>`;
+function bookPickUI(){const all=libBooks().sort((a,b)=>a.name.localeCompare(b.name)),bs=all.filter(b=>(M.bookQ.get(b.id)||[]).length),dl=all.filter(b=>!(M.bookQ.get(b.id)||[]).length&&(b.chunks||[]).length);
+  if(!bs.length)return`<div class="field" data-show="book"><div class="notice info">${dl.length?`Your ${nf(dl.length)} book${dl.length===1?' is':'s are'} downloading to this device. They appear here in a moment.`:'Your library is empty.'}</div></div>`;
   if(!S.bbBook){const m=bbMem();if(m){S.bbBook=m.b;S.bbChs=m.chs}}
   const cur=bs.some(b=>b.id===S.bbBook)?S.bbBook:bs[0].id;if(cur!==S.bbBook)S.bbChs=null;S.bbBook=cur;
   const sel=(S.bbChs||[]).filter(i=>bookUn(cur,i).all);
-  return`<div class="field" data-show="book"><span>Book</span><div class="bbl" id="bb-list" role="radiogroup" aria-label="Book">${bs.map(b=>bbCard(b,cur,'bbk')).join('')}</div></div>
+  return`<div class="field" data-show="book"><span>Book</span><div class="bbl" id="bb-list" role="radiogroup" aria-label="Book">${bs.map(b=>bbCard(b,cur,'bbk')).join('')}${dl.map(b=>`<label class="bbk dl"><input type="radio" disabled><span>${bookThumb(b)}<b data-notr>${esc(b.name)}</b><small>Downloading to this device…</small></span></label>`).join('')}</div></div>
     <div class="field" data-show="book"><span>Chapters</span><div class="tlist" id="bb-chs">${bookChs(cur,'bb',sel.length?sel:null)}</div>
     <p class="muted small">Tick Whole book, or one or more chapters. The number is how many questions of the chapter you have not answered yet.</p></div>`}
 function bbCard(b,cur,nm){const x=bookUn(b.id,null),d=x.all-x.un,pc=x.all?Math.floor(d*100/x.all):0;
@@ -4526,7 +4596,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-ad=bookGo
 
 /* ---- 17 Nov: opened in a browser: study here, or download the Android app */
 const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-function apkLink(st){const l=st&&st.apk;return l&&/^https:[^\s"<>]+$/.test(l)?l:''}
+const SITE_APK='https:\x2f\x2fmtjsam2006-oss.github.io\x2fmcq-vault\x2fMCQ-Vault.apk'; // 3.7: the app file lives on the website itself (no Google Drive page)
+function apkLink(st){return st&&st.apk?SITE_APK:''} // shown when Admin > Settings has an app link; the file itself always comes from the website
 async function appChoice(){if(inApp()||S.appAsked||window.MV_TEST)return;S.appAsked=1;
   try{if(localStorage.getItem('mv-noapp'))return}catch(e){}
   let st=AUTH.st;if(!st||st.apk===undefined){try{st=await pub('status')}catch(e){return}}
@@ -4535,7 +4606,7 @@ async function appChoice(){if(inApp()||S.appAsked||window.MV_TEST)return;S.appAs
   ov.innerHTML=`<div class="appch"><h2>How do you want to use MCQ Vault?</h2>
     <p class="muted">Study right here in your browser, or download the Android app to your phone.</p>
     <button class="btn pri" data-ad="appHere">Study here in the browser</button>
-    ${isIOS()?'<p class="small muted">The app is for Android phones. On iPhone and iPad, study here in the browser.</p>':`<a class="btn" id="apk-dl" href="${esc(l)}" target="_blank" rel="noopener" data-ad="appDl">Download the Android app</a>
+    ${isIOS()?'<p class="small muted">The app is for Android phones. On iPhone and iPad, study here in the browser.</p>':`<a class="btn" id="apk-dl" href="${esc(l)}" download="MCQ-Vault.apk" target="_blank" rel="noopener" data-ad="appDl">Download the Android app</a>
     <p class="small muted" id="apk-tip" hidden>When the download finishes, open the file on your phone to install it. If the phone asks, allow installing apps from this source. Then sign in with the same username and password.</p>`}
     <label class="chk small"><input type="checkbox" id="apk-no"> Do not ask again on this device</label></div>`;
   document.body.appendChild(ov);try{I18N.walk&&I18N.walk(ov)}catch(e){}}
@@ -4679,7 +4750,7 @@ async function boot(){
   S.devName=(await kvGet('devName'))||guessDevice();
   S.cur=(await kvGet('cur'))||null;try{S.style=localStorage.getItem('mv-style')||'mingle';S.qtype=localStorage.getItem('mv-qtype')||'both'}catch(e){S.style='mingle';S.qtype='both'}S.lastCheck=(await kvGet('lastCheck'))||null;S.bbSaved=(await kvGet('bb'))||null;
   for(const b of (await kvGet('books'))||[])M.books.set(b.id,b);
-  for(const [k,c] of await IDB.all('chunks'))M.chunks.set(k,c);
+  {let L=[];try{L=await IDB.walk('chunks')}catch(e){IDB.lastErr=String((e&&e.message)||e);L=await IDB.all('chunks')}for(const [k,c] of L)M.chunks.set(k,c);storeCheck()}
   try{for(const [k,v] of (await kvGet('subc'))||[])SUBC_.set(k,v)}catch(e){}
   for(const [k,d] of await IDB.all('logs')){d._size=d._size||JSON.stringify(d.at).length+500;M.logs.set(k,d)}
   for(const p of (await kvGet('pending'))||[])S.pending.add(p);S.outbox=(await kvGet('outbox'))||[];S.unsent=(await kvGet('unsent'))||0;
@@ -4696,7 +4767,7 @@ async function boot(){
   try{S.on=!!Cloud.mode&&await C().init()}catch(e){console.warn('cloud init',e);S.on=false;S.syncErr=e}
   S.cloud=S.on?'on':'off';setSync();render();meApply();notesLoad();Focus.boot();verCheck();setInterval(()=>{if(!document.hidden)verCheck()},10*60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verCheck()});
   if(S.justSetUp)toast(S.on?'Offline app set up on this device. Your library is downloading; once it finishes, the app opens even with no internet.':'Offline app set up. Connect to the internet once so it can download your library.',9000);
-  if(S.on){await pull(false);scheduleFlush(300);scheduleOut(1500);await syncActive(true);setTimeout(depAuto,6000)}
+  if(S.on){await pull(false,true);scheduleFlush(300);scheduleOut(1500);await syncActive(true);setTimeout(depAuto,6000)}
   setInterval(async()=>{if(S.on&&!document.hidden&&S.view!=='quiz'&&S.view!=='import'&&await readerCheck()){S.depAutoRan=false;depAuto()}},20*60000);
   if(!M.goals.length&&(S.on||!Cloud.mode)){await writeGoal(GOAL_DEF,true);softRender()}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&isExam(S.active)){S.active.away=(S.active.away||0)+1;kvPut('active',S.active)}if(document.hidden){flush();if(S.activeOut)syncActive()}else if(S.on){pull(false);syncActive()}});
@@ -4715,7 +4786,7 @@ async function boot(){
 // opened without a connection: keep trying until the cloud answers, then upload what is waiting
 async function reconnect(){
   if(S.on||!Cloud.mode||S.reconnecting)return;S.reconnecting=true;
-  try{S.on=!!await C().init();if(S.on){S.cloud='on';S.syncErr=null;setSync();await pull(false);S.retry=0;scheduleFlush(200);scheduleOut(1500);setTimeout(reconcile,2000);render();syncActive();Focus.sync();verCheck()}}catch(e){S.syncErr=e}
+  try{S.on=!!await C().init();if(S.on){S.cloud='on';S.syncErr=null;setSync();await pull(false,true);S.retry=0;scheduleFlush(200);scheduleOut(1500);setTimeout(reconcile,2000);render();syncActive();Focus.sync();verCheck()}}catch(e){S.syncErr=e}
   finally{S.reconnecting=false;setSync()}}
 // self-check: compare how many answers each log holds here and in the cloud; fetch or re-upload whatever differs
 async function reconcile(){
@@ -4733,14 +4804,14 @@ function guessDevice(){const u=navigator.userAgent;return /iPhone/.test(u)?'iPho
 /* ================= rendering shell ================= */
 const TABS=[['study','Study'],['bank','Wrong bank'],['stats','Statistics'],['library','Library'],['depository','Depository'],['focus','Deep Focus'],['import','Import'],['admin','Admin'],['prices','Subscription'],['help','Help'],['settings','Settings']];
 const ICON_PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
-const TAB_SHORT={study:'Study',bank:'Bank',stats:'Stats',library:'Library',depository:'Depot',focus:'Focus',import:'Import',admin:'Admin',prices:'My plan',help:'Help',settings:'Settings'};
+const TAB_SHORT={panel:'Panel',qall:'Questions',study:'Study',bank:'Bank',stats:'Stats',library:'Library',depository:'Depot',focus:'Focus',import:'Import',admin:'Admin',prices:'My plan',help:'Help',settings:'Settings'};
 function renderTabs(){
   const due=[...M.qs.values()].filter(s=>s.bank&&s.due<=now()).length,depN=depBooks().filter(depReady).length;
-  $('#tabs').innerHTML=TABS.filter(([v])=>isAdm()&&!stuView()?true:v!=='depository'&&v!=='admin').map(([v,l])=>`<button class="tab${v==='study'?' studytab':''}${TAB_MAIN.includes(v)?'':' tmore'}" data-a="nav" data-v="${v}" ${S.view===v||(S.view==='quiz'||S.view==='summary')&&v==='study'?'aria-current="page"':''}>${v==='study'?ICON_PLAY:''}<span class="tl">${!isAdm()&&v==='import'?'Request a book':l}</span><span class="ts">${!isAdm()&&v==='import'?'Request':TAB_SHORT[v]}</span>${v==='bank'&&due?`<span class="pill bad">${nf(due)}</span>`:''}${v==='depository'&&depN?`<span class="pill ok" title="Ready to add">${nf(depN)}</span>`:''}${v==='admin'&&(reqWaiting().length+repN())?`<span class="pill warn" title="Book requests and reports">${nf(reqWaiting().length+repN())}</span>`:''}</button>`).join('')+moreTab(depN);
+  $('#tabs').innerHTML=tabList().map(([v,l])=>`<button class="tab${v==='study'?' studytab':''}${tabMain().includes(v)?'':' tmore'}" data-a="nav" data-v="${v}" ${S.view===v||(S.view==='quiz'||S.view==='summary')&&v==='study'?'aria-current="page"':''}>${v==='study'?ICON_PLAY:''}<span class="tl">${!isAdm()&&v==='import'?'Request a book':l}</span><span class="ts">${!isAdm()&&v==='import'?'Request':TAB_SHORT[v]}</span>${v==='bank'&&due?`<span class="pill bad">${nf(due)}</span>`:''}${v==='depository'&&depN?`<span class="pill ok" title="Ready to add">${nf(depN)}</span>`:''}${v==='admin'&&(reqWaiting().length+repN())?`<span class="pill warn" title="Book requests and reports">${nf(reqWaiting().length+repN())}</span>`:''}</button>`).join('')+moreTab(depN);
 }
 /* phones: 4 main tabs + More (24 Nov 2026: 11 tabs overlapped) */
 const TAB_MAIN=['study','bank','stats','library'];
-function tabsMore(){return TABS.filter(([v])=>!TAB_MAIN.includes(v)&&(isAdm()&&!stuView()?true:v!=='depository'&&v!=='admin'))}
+function tabsMore(){return tabList().filter(([v])=>!tabMain().includes(v))}
 function moreTab(depN){const L=tabsMore(),cur=L.some(([v])=>S.view===v),n=(isAdm()&&!stuView()?(depN||0)+reqWaiting().length+repN():0);
   return`<button class="tab moretab" data-a="tabMore" ${cur?'aria-current="page"':''}><span class="tl">More</span><span class="ts">${cur?esc(TAB_SHORT[S.view]||'More'):'More'}</span>${n?`<span class="pill warn">${nf(n)}</span>`:''}</button>`}
 function tabMore(){const depN=isAdm()&&!stuView()?depBooks().filter(depReady).length:0;
@@ -4749,18 +4820,21 @@ function tabMore(){const depN=isAdm()&&!stuView()?depBooks().filter(depReady).le
     <div class="row" style="justify-content:flex-end"><button class="btn" data-a="closeModal">Close</button></div>`)}
 function render(){
   if(S.dead){deadPaint();return}
+  if(appBlocked()){adminOnlyPaint();return}
   if(isExam(S.active)&&!S.active.pv&&S.view!=='quiz')S.view='quiz';
-  if(S.view!=='quiz'&&sessDone(S.active))setTimeout(finishQuiet,0); // left the questions with every one answered: the session is over
+  if(ctl()&&CTL_OFF.includes(S.view))S.view='panel';else if(!ctl()&&(S.view==='panel'||S.view==='qall'))S.view='study';
+  document.body.classList.toggle('ctl',ctl());
+  if(!ctl()&&S.view!=='quiz'&&sessDone(S.active))setTimeout(finishQuiet,0); // left the questions with every one answered: the session is over
   if(!isAdm()&&(S.view==='depository'||S.view==='admin'))S.view='study';gateCheck();bellPaint();try{streakPaint()}catch(e){}Promise.resolve().then(()=>{try{tipPaint()}catch(e){}});
   const y0=scrollY;renderTabs();const m=$('#main');
   const v=S.view;document.body.classList.toggle('inquiz',v==='quiz');quizClock();
-  const html=(v==='quiz'?'':undoBanner())+(v==='quiz'?viewQuiz():v==='summary'?viewSummary():v==='bank'?viewBank():v==='stats'?viewStats():v==='library'?viewLibrary():v==='depository'?viewDepository():v==='focus'?Focus.view():v==='import'?viewImport():v==='admin'?Admin.view():v==='prices'?viewPrices():v==='help'?viewHelp():v==='settings'?viewSettings():(trialBanner()+subBanner()+viewStudy()));
+  const html=(v==='quiz'?'':undoBanner())+(v==='quiz'?viewQuiz():v==='summary'?viewSummary():v==='panel'?Panel.view():v==='qall'?QAll.view():v==='bank'?viewBank():v==='stats'?viewStats():v==='library'?viewLibrary():v==='depository'?viewDepository():v==='focus'?Focus.view():v==='import'?viewImport():v==='admin'?Admin.view():v==='prices'?viewPrices():v==='help'?viewHelp():v==='settings'?viewSettings():(trialBanner()+subBanner()+viewStudy()));
   if(!(render.soft&&render.last===html&&render.lastV===v&&m.childElementCount))m.innerHTML=html;render.last=html;render.lastV=v;
   if(v==='study')applyStyle();
   if(v==='quiz')startTicker();else stopTicker();
   navCommit(y0);
 }
-function softRender(){if(S.dead){deadPaint();return}if(['study','bank','stats','library','depository','settings','admin'].includes(S.view)){const y=scrollY;render.soft=1;try{render()}finally{render.soft=0}scrollTo(0,y)}else renderTabs()}
+function softRender(){if(S.dead){deadPaint();return}if(['study','bank','stats','library','depository','settings','admin','panel'].includes(S.view)){const y=scrollY;render.soft=1;try{render()}finally{render.soft=0}scrollTo(0,y)}else renderTabs()}
 function go(v){if(isExam(S.active)&&!S.active.pv&&v!=='quiz'){if(S.view==='quiz'){toast('The exam is running. Press End exam to finish it.');startTicker();return}v='quiz'}S.view=v;render();scrollTo(0,0)}
 
 /* ================= back navigation ================= */
@@ -4786,7 +4860,7 @@ function navIgnore(){NAV.ign++;clearTimeout(NAV.ignT);NAV.ignT=setTimeout(()=>{N
 // while the browser is still stepping back, new history entries wait, then go in, in order
 function navFlushPend(){if(!NAV.pend)return;NAV.pend=false;clearTimeout(NAV.pendT);const q=NAV.after||[];NAV.after=[];
   for(const n of q)if(n<NAV.stack.length){const s={...NAV.stack[n]};delete s.y;try{navApi().push({mv:1,n,s},s.v)}catch(e){}}}
-const NAVLBL={quiz:'Session',summary:'Results',bank:'Bank',stats:'Stats'};
+const NAVLBL={panel:'Control panel',qall:'All questions',quiz:'Session',summary:'Results',bank:'Bank',stats:'Stats'};
 function navLbl(){if(overlayOpen())return'Close';const p=NAV.stack[NAV.i-1];if(!p)return'';const t=TABS.find(x=>x[0]===p.v);return NAVLBL[p.v]||(t?t[1]:'Back')}
 function navBtn(){const b=$('#backbtn');if(!b)return;b.hidden=NAV.i<=0&&!overlayOpen();if(b.hidden)return;const l=navLbl();let sp=b.querySelector('.backlbl');if(!sp){sp=document.createElement('span');sp.className='backlbl';b.appendChild(sp)}if(sp.dataset.k!==l){sp.dataset.k=l;sp.textContent=l}b.classList.add('lbl');b.title=l==='Close'?'Close':'Back to '+l;b.setAttribute('aria-label',b.title)}
 function navCommit(y0){
@@ -4863,25 +4937,9 @@ function viewStudy(){
         <span style="flex:1;display:flex;flex-direction:column;gap:2px"><b>Continue your session</b><span class="small muted">Question ${A.idx+1} of ${A.qids.length} · ${Object.keys(A.ans).length} answered${A.endsAt?` · ${fmtClock(A.endsAt-now())} left`:''}</span></span>${ICON_PLAY}</button>
         <button class="btn sm ghost" data-a="abandon" style="align-self:flex-start">End this session</button></div>`:''}
   ${shelfCard()}
-  ${goalCard()}${readyCard()}
-  <div class="hero">
-    <div class="hcard">
-      <div class="spread" style="align-items:flex-start"><div><p class="muted small">Wrong bank · due now</p><p class="big ${due?'':'zero'}">${nf(due)}</p></div>
-        <div class="small muted" style="text-align:right;line-height:1.7"><div>${nf(inBankN)} in the bank</div><div>${nf(clearedWeek)} cleared this week</div></div></div>
-      <p class="small" style="color:var(--muted)">Questions you got wrong come back after 1, 3 and 7 days until you answer them right four times.</p>
-      <button class="btn pri" data-a="startBank" data-k="due" ${due?'':'disabled'}>${due?`Review the ${nf(due)} due`:'Nothing due right now'}</button>
-    </div>
-    <div class="stack" style="gap:12px">
-      <div class="tiles">
-        <div class="tile"><span class="lbl">Today</span><span class="v">${nf(tn)}</span><span class="s">${tn?fmtPct(tc,tn)+' correct':'no answers yet'}</span></div>
-        <div class="tile"><span class="lbl">Accuracy</span><span class="v" style="color:var(--ok)">${fmtPct(M.att.filter(r=>r.ok&&M.Q.has(r.q)).length,M.att.filter(r=>M.Q.has(r.q)).length)}</span><span class="s">${nf(M.att.length)} answers recorded</span></div>
-        <div class="tile"><span class="lbl">Answered</span><span class="v">${fmtPct(answered,total)}</span><span class="s">${nf(answered)} of ${nf(total)}</span></div>
-      </div>
-    </div>
-  </div>
   <form class="panel" id="builder" data-style="${S.style||'mingle'}" onsubmit="return false">
     <h2>New session</h2>
-    <div class="field" role="radiogroup" aria-label="Test style"><span>Test style</span>${(x=>`<label class="stylecard feat"><input type="radio" name="style" value="${x.k}" data-a="style" ${(S.style||'mingle')===x.k?'checked':''}><span><span class="fic" aria-hidden="true">&#128214;</span><span style="display:flex;flex-direction:column;gap:3px"><b>Study by book</b><small>${x.d}</small></span></span></label>`)(STYLES.find(x=>x.k==='book'))}<p class="muted small styhd">Other ways to study</p><div class="styles">${STYLES.filter(x=>x.k!=='book').map(x=>`<label class="stylecard"><input type="radio" name="style" value="${x.k}" data-a="style" ${(S.style||'mingle')===x.k?'checked':''}><span><b>${x.t}</b><small>${x.d}</small></span></label>`).join('')}</div></div>
+    <div class="field" role="radiogroup" aria-label="Test style"><span>How do you want to study?</span><div class="stychips">${['book','mingle','topic','new','exam','custom'].map(k=>STYLES.find(x=>x.k===k)).map(x=>`<label class="stylecard stychip${x.k==='book'?' feat':''}"><input type="radio" name="style" value="${x.k}" data-a="style" ${(S.style||'mingle')===x.k?'checked':''}><span><b>${x.k==='book'?'<span aria-hidden="true">&#128214;</span> ':''}<span>${x.t}</span></b></span></label>`).join('')}</div>${STYLES.filter(x=>!['mingle','new','exam'].includes(x.k)).map(x=>`<p class="muted small stydesc" data-show="${x.k}">${x.d}</p>`).join('')}</div>
     <div class="grid2">
       <div class="stack">
         <div class="field" data-show="custom"><span>Questions from</span>${bookTree('')}</div>
@@ -4898,14 +4956,15 @@ function viewStudy(){
         <div class="field" data-show="custom"><span>Which questions</span><select id="cfg-source">
           <option value="all">All questions</option><option value="unseen">Not answered yet</option><option value="wrong-last">Wrong the last time</option>
           <option value="bank-due">Wrong bank: due now</option><option value="bank-all">Wrong bank: all</option><option value="seen">Already answered</option></select></div>
-        <div class="field" data-show="custom mingle topic new book"><span>Question type</span><div class="seg">
-          <label><input type="radio" name="qt" value="both" ${(S.qtype||'both')==='both'?'checked':''}><span>Both</span></label>
-          <label><input type="radio" name="qt" value="mcq" ${S.qtype==='mcq'?'checked':''}><span>MCQ only</span></label>
-          <label><input type="radio" name="qt" value="tf" ${S.qtype==='tf'?'checked':''}><span>True / false only</span></label></div></div>
         <div class="row" style="align-items:flex-end">
           <label class="field" style="flex:1" data-show="custom mingle topic new book"><span>How many</span><input type="number" id="cfg-count" min="1" value="${esc(S.lastCount||40)}"></label>
           <div class="field" data-show="custom"><span>Order</span><div class="seg"><label><input type="radio" name="ord" value="random" checked><span>Shuffled</span></label><label><input type="radio" name="ord" value="book"><span>Book order</span></label></div></div>
         </div>
+        <details class="setdet" data-show="custom mingle topic new book"><summary>More settings: question type, timing, when answers show</summary>
+        <div class="field" data-show="custom mingle topic new book"><span>Question type</span><div class="seg">
+          <label><input type="radio" name="qt" value="both" ${(S.qtype||'both')==='both'?'checked':''}><span>Both</span></label>
+          <label><input type="radio" name="qt" value="mcq" ${S.qtype==='mcq'?'checked':''}><span>MCQ only</span></label>
+          <label><input type="radio" name="qt" value="tf" ${S.qtype==='tf'?'checked':''}><span>True / false only</span></label></div></div>
         <div class="field" data-show="custom mingle topic new book"><span>Timing</span><div class="seg">
           <label><input type="radio" name="tim" value="none" checked><span>Untimed</span></label>
           <label><input type="radio" name="tim" value="perq"><span>Per question</span></label>
@@ -4917,12 +4976,30 @@ function viewStudy(){
         <div class="field" data-show="custom mingle topic new book"><span>Show answers</span><div class="seg">
           <label><input type="radio" name="fb" value="instant" checked><span>After each question</span></label>
           <label><input type="radio" name="fb" value="end"><span>At the end (exam)</span></label></div></div>
+        </details>
         <span class="muted" id="poolcount" style="margin-top:4px">…</span>
         ${admPreview()?`<div class="pvwarn" role="note"><span style="font-size:20px" aria-hidden="true">⚠</span><span style="flex:1;min-width:200px"><b>You are in Admin view: sessions here are NOT saved</b><span class="small">Use it to try the app as a student sees it. To study for real, switch to Student view.</span></span><button class="btn sm" data-ad="viewSet" data-k="student">Switch to Student view</button></div>`:''}
         <button class="btn pri big" data-a="start" ${total?'':'disabled'}>${ICON_PLAY} Start ${S.style==='exam'?'exam':'session'}</button>
       </div>
     </div>
-  </form>`;
+  </form>
+  ${goalCard()}${readyCard()}
+  <div class="hero">
+    <div class="hcard">
+      <div class="spread" style="align-items:flex-start"><div><p class="muted small">Wrong bank · due now</p><p class="big ${due?'':'zero'}">${nf(due)}</p></div>
+        <div class="small muted" style="text-align:right;line-height:1.7"><div>${nf(inBankN)} in the bank</div><div>${nf(clearedWeek)} cleared this week</div></div></div>
+      <p class="small" style="color:var(--muted)">Questions you got wrong come back after 1, 3 and 7 days until you answer them right four times.</p>
+      <button class="btn pri" data-a="startBank" data-k="due" ${due?'':'disabled'}>${due?`Review the ${nf(due)} due`:'Nothing due right now'}</button>
+    </div>
+    <div class="stack" style="gap:12px">
+      <div class="tiles">
+        <div class="tile"><span class="lbl">Today</span><span class="v">${nf(tn)}</span><span class="s">${tn?fmtPct(tc,tn)+' correct':'no answers yet'}</span></div>
+        <div class="tile"><span class="lbl">Accuracy</span><span class="v" style="color:var(--ok)">${fmtPct(M.att.filter(r=>r.ok&&M.Q.has(r.q)).length,M.att.filter(r=>M.Q.has(r.q)).length)}</span><span class="s">${nf(M.att.length)} answers recorded</span></div>
+        <div class="tile"><span class="lbl">Answered</span><span class="v">${fmtPct(answered,total)}</span><span class="s">${nf(answered)} of ${nf(total)}</span></div>
+      </div>
+    </div>
+  </div>
+`;
 }
 const STYLES=[
   {k:'mingle',t:'Mingle',d:'Random questions from all your books, mixed evenly'},
@@ -5128,21 +5205,21 @@ function viewQuiz(){
       ${isExam(A)?`<div class="clock" id="clock" data-l="Exam" title="Time left for the whole exam">--:--</div><div class="clock" id="qclock" data-l="Question" title="Time left for this question">--:--</div>`:A.cfg.timing!=='none'?`<div class="clock" id="clock">--:--</div>`:''}</div>
     ${rv!=null?`<div class="reviewing"><span>Looking back at question ${rv+1}${exam?' · answers are shown at the end':''}</span><button class="btn sm" data-a="qcur">Back to question ${A.idx+1} →</button></div>`:''}`;
   const fwd=`<button class="btn pri" data-a="qfwd">${at+1>=A.idx?`Back to question ${A.idx+1}`:'Next'} →</button>`;
-  if(!q)return`<section class="quiz">${A.pv?`<div class="pvwarn" role="alert"><span style="font-size:22px" aria-hidden="true">⚠</span><span style="flex:1;min-width:200px"><b>Admin view: these answers are NOT saved</b><span class="small">Nothing in this session counts in your progress, statistics or wrong bank. To study for real, switch to Student view.</span></span><button class="btn sm" data-ad="viewSet" data-k="student">Switch to Student view</button></div>`:''}${top}<div class="notice bad">This question is no longer in the library.</div><div class="qactions">${prevBtn}${rv!=null?fwd:`<button class="btn pri" data-a="next">Next</button>`}</div></section>`;
+  if(!q)return`<section class="quiz">${pvBar(A)}${top}${S.ensuring&&(S.qWait=1)?`<div class="notice">This question is still downloading${S.dl?' ('+esc(S.dl)+')':''}. It opens by itself in a moment.</div>`:'<div class="notice bad">This question is no longer in the library.</div>'}<div class="qactions">${prevBtn}${rv!=null?fwd:S.ensuring?'<button class="btn pri" disabled>Waiting for the question…</button>':'<button class="btn" data-a="qgone">Take it out of this session</button>'}</div></section>`;
   const bk=M.books.get(q.b),multi=q.a.length>1,rec=A.ans[qid];
-  const rev=rv!=null?!!rec&&!exam:A.revealed&&rec,locked=rv!=null||rev;
-  const opts=q.o.map((o,i)=>{let c='';if(rev){if(q.a.includes(i))c='right';else if(rec.ch.includes(LET[i]))c='wrong'}else if(rv!=null){if(rec&&rec.ch.includes(LET[i]))c='sel'}else if(A.sel.includes(i))c='sel';
+  const ra=rv!=null&&!rec&&!isExam(A),rev=rv!=null?!!rec&&!exam:A.revealed&&rec,locked=(rv!=null&&!ra)||rev; // ra: an earlier question that was skipped can still be answered
+  const opts=q.o.map((o,i)=>{let c='';if(rev){if(q.a.includes(i))c='right';else if(rec.ch.includes(LET[i]))c='wrong'}else if(rv!=null){if(rec&&rec.ch.includes(LET[i]))c='sel';else if(ra&&(A.rsel||[]).includes(i))c='sel'}else if(A.sel.includes(i))c='sel';
     const tag=rev?(c==='right'?(rec.ch.includes(LET[i])?'Your answer · correct':'Correct'):c==='wrong'?'Your answer':''):rv!=null&&c==='sel'?'Your answer':'';
     return`<button class="opt ${c}" data-a="pick" data-i="${i}" ${locked?'disabled':''}><b>${LET[i]}</b><span>${esc(o)}</span>${tag?`<em>${tag}</em>`:''}</button>`}).join('');
   let seenN=1;for(const r of M.att)if(r.q===qid&&r.sid!==A.sid)seenN++;
-  return`<section class="quiz">${A.pv?`<div class="pvwarn" role="alert"><span style="font-size:22px" aria-hidden="true">⚠</span><span style="flex:1;min-width:200px"><b>Admin view: these answers are NOT saved</b><span class="small">Nothing in this session counts in your progress, statistics or wrong bank. To study for real, switch to Student view.</span></span><button class="btn sm" data-ad="viewSet" data-k="student">Switch to Student view</button></div>`:''}${top}
-    <div class="qmeta"><span class="seen" title="${seenN===1?'First time this question has come up for you':`This question has come up ${seenN} times for you`}" aria-label="Seen ${seenN} time${seenN===1?'':'s'}">${seenN}</span><span class="pill acc">${esc(bk?.name||'')}</span><span>${esc(bk?.topics[q.t]||'')}</span>${(q.sub||[]).filter(t=>t!=='Other').map(t=>`<span class="pill">${esc(t)}</span>`).join('')}${q.num?`<span class="num">Q${esc(q.num)}</span>`:''}${q.p?`<span class="num">p.${q.p}</span>`:''}${multi?`<span class="pill warn">Choose ${q.a.length}</span>`:''}${q.k==='tf'?'<span class="pill">True / False</span>':''}${lateTag(A,qid,rec)}${Focus.saveBtn(q)}${repBtn(q)}</div>
-    ${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}
+  return`<section class="quiz">${pvBar(A)}${top}
+    <div class="qmeta"><span class="seen" title="${seenN===1?'First time this question has come up for you':`This question has come up ${seenN} times for you`}" aria-label="Seen ${seenN} time${seenN===1?'':'s'}">${seenN}</span><span class="pill acc">${esc(bk?.name||'')}</span><span>${esc(bk?.topics[q.t]||'')}</span>${(q.sub||[]).filter(t=>t!=='Other').map(t=>`<span class="pill">${esc(t)}</span>`).join('')}${q.num?`<span class="num">Q${esc(q.num)}</span>`:''}${q.p?`<span class="num">p.${q.p}</span>`:''}${multi?`<span class="pill warn">Choose ${q.a.length}</span>`:''}${q.k==='tf'?'<span class="pill">True / False</span>':''}${lateTag(A,qid,rec)}${Focus.saveBtn(q)}${repBtn(q)}${qWarnBtn(q)}</div>
+    ${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}${qWarnHTML(q)}
     <div class="opts">${opts}</div>
     ${rev?`<div class="verdict ${rec.ok?'ok':'bad'}">${rec.ok?'Correct':rec.to&&!rec.ch?'Time ran out':'Incorrect'}${A.cfg.timing!=='none'?` <span class="small muted num" style="font-family:var(--f-mono);font-weight:400">${fmtDur(rec.ms)}</span>`:''}</div>
       ${cmpLine(q)}${q.e?explHTML(q,true)+`<div class="row" style="justify-content:flex-end">${Focus.btn(q)}${explBtn(q)}</div>`:`<div class="spread">${askExplHTML(q)}${Focus.btn(q)}</div>`}`
-      :rv!=null?`<p class="muted small">${rec?(rec.ch?'Your answer: '+rec.ch:'Time ran out before an answer'):'Not answered'}${exam?'. The correct answer and explanation are shown at the end.':''}</p>`:''}
-    <div class="qactions">${prevBtn}${rv!=null?fwd:rev||(!A.revealed&&rec)?`<button class="btn pri" data-a="next">${A.idx+1>=Math.max(A.qids.length,A.cfg.want||0)?'Finish':'Next question'} →</button>`
+      :rv!=null?`<p class="muted small">${rec?(rec.ch?'Your answer: '+rec.ch:'Time ran out before an answer'):'Not answered yet. Choose an answer and press Submit to answer it now.'}${exam?'. The correct answer and explanation are shown at the end.':''}</p>`:''}
+    <div class="qactions">${prevBtn}${ra?`<button class="btn pri" data-a="rsubmit" ${(A.rsel||[]).length?'':'disabled'}>Submit answer</button>`:''}${rv!=null?fwd:rev||(!A.revealed&&rec)?`<button class="btn pri" data-a="next">${A.idx+1>=Math.max(A.qids.length,A.cfg.want||0)?'Finish':'Next question'} →</button>`
       :`<button class="btn pri" data-a="submit" ${A.sel.length?'':'disabled'}>Submit answer</button>`}</div>
     <p class="muted small" style="text-align:center">Keys: A–${LET[q.o.length-1]} or 1–${q.o.length} to choose · Enter to submit${isExam(A)?'':' / continue · ← → earlier questions'}</p>
   </section>`;
@@ -5151,7 +5228,16 @@ function viewQuiz(){
 function quizClock(){const A=S.active;if(!A)return;const paused=!isExam(A)&&(S.view!=='quiz'||A.rv!=null);if(isExam(A)&&A.pausedAt){delete A.pausedAt}
   if(paused&&!A.pausedAt){A.pausedAt=now();kvPut('active',A)}
   else if(!paused&&A.pausedAt){A.qShownAt+=now()-A.pausedAt;delete A.pausedAt;kvPut('active',A)}}
-function qLook(to){const A=S.active;if(!A)return;to=Math.max(0,Math.min(to,A.idx));A.rv=to<A.idx?to:null;render();scrollTo(0,0)}
+function pvBar(A){if(!A)return'';if(A.pv)return`<div class="pvwarn" role="alert"><span style="font-size:22px" aria-hidden="true">⚠</span><span style="flex:1;min-width:200px"><b>Admin view: these answers are NOT saved</b><span class="small">Nothing in this session counts in your progress, statistics or wrong bank. To study for real, switch to Student view.</span></span><button class="btn sm" data-ad="viewSet" data-k="student">Switch to Student view</button></div>`;
+  if(isAdm()&&!stuView())return`<div class="pvwarn amb" role="note"><span style="font-size:22px" aria-hidden="true">ⓘ</span><span style="flex:1;min-width:200px"><b>Admin view, but this session IS saved</b><span class="small">It was started in Student view or on another device, so its answers count in your progress.</span></span><button class="btn sm" data-ad="viewSet" data-k="student">Switch to Student view</button></div>`;return''}
+function qLook(to){const A=S.active;if(!A)return;to=Math.max(0,Math.min(to,A.idx));A.rv=to<A.idx?to:null;A.rsel=[];A.rvAt=now();render();scrollTo(0,0)}
+async function submitLook(){const A=S.active;if(!A||A._submitting||A.rv==null||isExam(A))return;const qid=A.qids[A.rv],q=M.Q.get(qid);if(!q||A.ans[qid]||!(A.rsel||[]).length)return;
+  A._submitting=true;const sel=[...A.rsel].sort((a,b)=>a-b),ch=sel.map(i=>LET[i]).join(''),ts=now(),ok=sameSet(sel,q.a),ms=Math.max(0,ts-(A.rvAt||ts));A.ans[qid]={ch,ok,ms,ts,to:false};A.rsel=[];
+  try{await recordAttempt({q:qid,ch,ok,ms,ts,sid:A.sid,to:false})}finally{A._submitting=false}await saveActive(A);await saveSessionMeta();render()}
+// a question that is gone from the library (not one still downloading): it leaves the session, so the session can still finish by itself
+async function qGone(){const A=S.active;if(!A)return;const id=A.qids[A.idx];if(S.ensuring||M.Q.has(id)||A.ans[id])return;
+  A.qids=A.qids.filter((x,i)=>i!==A.idx);A.cfg={...A.cfg,fix:(A.cfg.fix||0)+1};if(!A.qids.length){S.active=null;await IDB.del('kv','active');endActive(A);go('study');return}
+  if(A.idx>=A.qids.length){A.idx=A.qids.length-1;if(sessDone(A)){await saveActive(A);return finishSession('complete')}}A.sel=[];A.revealed=!!A.ans[A.qids[A.idx]]&&A.cfg.feedback==='instant';A.qShownAt=now();await saveActive(A);render()}
 let ticker=null;
 function startTicker(){stopTicker();ticker=setInterval(tick,250);tick()}
 function stopTicker(){if(ticker)clearInterval(ticker);ticker=null}
@@ -5262,7 +5348,7 @@ function examOpen(id){const s=M.sessions.get(id);if(!s)return;const recs=(M.exAt
   for(const r of recs)if(!ans[r.q])ans[r.q]={ch:r.ch,ok:r.ok,ms:r.ms,ts:r.ts,to:r.to};
   S.summary={sid:id,cfg:{style:'exam',exam:1,timing:'exam',feedback:'end',min:Math.round((s.limit||EXAM.min*60)/60),sec:EXAM.sec},qids:Object.keys(ans),ans,planned:s.planned,startedAt:s.st,endedAt:s.en,why:s.why,away:s.away||0,fromStats:1};go('summary')}
 // explanation, hidden behind a warning when the content check or the user doubts it belongs to this question
-function explHTML(q,open){const r=explHTML0(q,open);return r&&q.ce?r+`<p class="muted small cefound">Explanation found in the book by Claude${q.esrc?' ('+esc(q.esrc)+')':''}.</p>`:r}
+function explHTML(q,open){const r=explHTML0(q,open);return r&&q.ce&&isAdm()&&!stuView()?r+`<p class="muted small cefound">Explanation found in the book by Claude${q.esrc?' ('+esc(q.esrc)+')':''}.</p>`:r}
 // no explanation: ask the hourly Claude checker to look for it in the book (it answers within the hour, on every device)
 function askExplHTML(q){const b=M.books.get(q.b),a=b&&b.askE&&b.askE[q.id];
   if(a&&a.st==='wait')return`<p class="muted small askx">The book gives no explanation here yet. Claude was asked to look for it in the book (${fmtDate(a.at)}). It checks every hour, and the explanation appears here when found.</p>`;
@@ -5279,7 +5365,21 @@ function explHTML0(q,open){
   if(q.x)return`<div class="notice small">${q.x===2?'You marked this explanation as not matching the question.':'This explanation may belong to another question (its content does not match this one).'}
     <details><summary>Show it anyway</summary><div class="expl" style="margin-top:6px">${esc(q.e)}</div></details></div>`;
   return open?`<div class="expl">${esc(q.e)}</div>`:`<details><summary>Explanation</summary><div class="expl" style="margin-top:8px">${esc(q.e)}</div></details>`}
-function explBtn(q){if(!q.e||!q.id)return'';return q.x?`<button class="btn sm ghost" data-a="exMark" data-id="${q.id}" data-v="0">Explanation is fine</button>`:`<button class="btn sm ghost" data-a="exMark" data-id="${q.id}" data-v="2">Explanation doesn't match</button>`}
+function explBtn(q){if(!q.e||!q.id||!q.x||!isAdm()||stuView())return'';return q.x?`<button class="btn sm ghost" data-a="exMark" data-id="${q.id}" data-v="0">Explanation is fine</button>`:`<button class="btn sm ghost" data-a="exMark" data-id="${q.id}" data-v="2">Explanation doesn't match</button>`}
+// 3.7: an admin can put a warning on a question (the book's answer and explanation disagree, a misprint, a doubtful answer). Everyone sees it.
+const QWARN=['The answer printed in the book does not match its own explanation.','The answer printed in the book may be wrong.','This question was printed with a mistake in the book.'];
+function qWarnHTML(q){return q&&q.w?`<div class="notice qwarn" role="note"><b>⚠ Note on this question</b><br><span data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(q.w)}</span></div>`:''}
+function qWarnBtn(q){return isAdm()&&!stuView()&&q&&q.id?`<button class="btn sm ghost" data-a="qWarn" data-id="${esc(q.id)}">${q.w?'Edit warning':'Add warning'}</button>`:''}
+function qWarnAsk(id){const q=M.Q.get(id);if(!q)return;const cur=q.w||'',pre=QWARN.indexOf(cur);
+  modal(`<h2>Warning on this question</h2><p class="small muted">Every user sees it above the answers. Use it when the book itself is wrong or unclear.</p>
+  <div class="stack" style="gap:6px">${QWARN.map((t,i)=>`<label class="chk"><input type="radio" name="qw" value="${i}" ${pre===i?'checked':''}> <span>${esc(t)}</span></label>`).join('')}
+  <label class="chk"><input type="radio" name="qw" value="own" ${cur&&pre<0?'checked':''}> <span>My own words:</span></label>
+  <textarea id="qw-t" rows="3" maxlength="600">${pre<0?esc(cur):''}</textarea></div>
+  <div class="row" style="justify-content:flex-end">${cur?`<button class="btn danger" data-a="qWarnGo" data-id="${esc(id)}" data-v="del">Remove the warning</button>`:''}<button class="btn" data-a="closeModal">Cancel</button><button class="btn pri" data-a="qWarnGo" data-id="${esc(id)}">Save</button></div>`)}
+async function qWarnGo(id,del){let t='';if(!del){const r=$('input[name=qw]:checked');const own=(($('#qw-t')||{}).value||'').trim();t=!r?own:r.value==='own'?own:QWARN[+r.value]||'';if(!t)return toast('Choose a warning or type your own.')}
+  const ch=[...M.chunks.values()].find(c=>c.qs.some(x=>x.id===id));if(!ch)return toast('This question is not on this device yet.');
+  const c2=clone(ch),x=c2.qs.find(x=>x.id===id);if(t)x.w=t;else delete x.w;x.wt=now();c2.v=(c2.v||1)+1;c2.updatedAt=now();
+  try{await writeChunkAndBook(c2);closeModal();toast(t?'Warning saved. Every user sees it on this question.':'Warning removed.');render()}catch(e){toast('Could not save: '+(e.message||e.code))}}
 async function exMark(id,v){
   const ch=[...M.chunks.values()].find(c=>c.qs.some(x=>x.id===id));if(!ch)return;
   const c2=clone(ch);const x=c2.qs.find(x=>x.id===id);if(v)x.x=v;else{delete x.x;x.xok=1}x.xt=now();c2.v=(c2.v||1)+1;c2.updatedAt=now();
@@ -5291,7 +5391,7 @@ function qCard(q,o={}){
   return`<div class="qcard">
     <div class="spread"><div class="qmeta">${(()=>{const n=M.qs.get(q.id)?.n||0;return n?`<span class="seen" title="This question has come up ${n} time${n===1?'':'s'} for you">${n}</span>`:''})()}${o.idx?`<span class="num">#${o.idx}</span>`:''}<span class="pill acc">${esc(bk?.name||'')}</span><span>${esc(bk?.topics[q.t]||'')}</span>${q.num?`<span class="num">Q${esc(q.num)}</span>`:''}${q.p?`<span class="num">p.${q.p}</span>`:''}</div>
     ${mine?`<span class="pill ${mine.ok?'ok':'bad'}">${mine.ok?'Correct':mine.ch?'You chose '+mine.ch:'No answer'} · ${fmtDur(mine.ms)}</span>`:''}</div>
-    ${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}
+    ${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}${qWarnHTML(q)}
     <ol>${q.o.map((t,i)=>`<li class="${q.a.includes(i)?'right':mine&&mine.ch.includes(LET[i])?'mine':''}"><b>${LET[i]}.</b><span>${esc(t)}</span></li>`).join('')}</ol>
     ${explHTML(q,false)}${q.e?'':askExplHTML(q)}${o.extra?'':`<div class="row" style="justify-content:flex-end">${Focus.saveBtn(q)}${repBtn(q)}${Focus.btn(q)}</div>`}
     ${o.extra||''}
@@ -5446,7 +5546,7 @@ function viewLibrary(){
   ${(()=>{const L=isAdm()&&!stuView()?[...M.books.values()].filter(b=>!b.cover):[];return L.length?`<div class="notice info undo-bar"><span>${L.length} book${L.length>1?'s have':' has'} no picture yet (imported before pictures came in). Choose ${L.length>1?'their PDFs, all at once if you like':'its PDF'}: each book gets page 1 of its own PDF.</span><label class="btn sm">Choose PDFs<input type="file" id="coverbulk" accept="application/pdf,.pdf" multiple hidden></label></div>`:''})()}
   ${libSpFilter()}<div class="tbl-wrap"><table><thead><tr><th>Book</th><th>File type</th><th class="n">Questions</th><th class="n">Chapters</th><th class="n">Seen</th><th class="n">Accuracy</th><th>Imported</th></tr></thead><tbody>
   ${libGroups().map(([g,L])=>`<tr class="grp"><td colspan="7"><b>${esc(g)}</b> <span class="muted small">${L.length} ${L.length>1?'books':'book'}</span></td></tr>`+L.map(b=>{const ids=M.bookQ.get(b.id)||[];let n=0,c=0,seen=0;for(const id of ids){const s=M.qs.get(id);if(s){seen++;n+=s.n;c+=s.c}}
-    return`<tr class="click" data-a="openBook" data-id="${b.id}"><td class="bkname"><div class="bkcell">${bookThumb(b)}<div><b>${esc(b.name)}</b> ${bookVerified(b)?VBADGE:''}${(b.chunks||[]).some(c=>!M.chunks.has(c.id))?' <span class="pill warn">downloading</span>':''}${bookVerified(b)?'':` <span class="pill warn">not read 100%</span> <button class="btn sm" data-a="depBack" data-id="${b.id}">Send to Depository</button>`}</div></div></td><td>${b.source?.kind?`<span class="pill ${(KIND[b.source.kind.k]||KIND.mixed).cls}">${(KIND[b.source.kind.k]||KIND.mixed).l}</span>`:'<span class="small muted">not recorded</span>'}</td><td class="n">${nf(ids.length)}</td><td class="n">${(b.topics||[]).length}</td><td class="n">${nf(seen)}</td><td class="n">${fmtPct(c,n)}</td><td>${fmtDay(b.createdAt)}</td></tr>`}).join('')).join('')}</tbody></table></div>${availHTML()}`;
+    return`<tr class="click" data-a="openBook" data-id="${b.id}"><td class="bkname"><div class="bkcell">${bookThumb(b)}<div><b>${esc(b.name)}</b> ${depReady(b)?VBADGE:''}${(b.chunks||[]).some(c=>!M.chunks.has(c.id))?' <span class="pill warn">downloading</span>':''}${depReady(b)?'':` <span class="pill warn">read ${depPct(b)}</span> <button class="btn sm" data-a="depBack" data-id="${b.id}">Send to Depository</button>`}</div></div></td><td>${b.source?.kind?`<span class="pill ${(KIND[b.source.kind.k]||KIND.mixed).cls}">${(KIND[b.source.kind.k]||KIND.mixed).l}</span>`:'<span class="small muted">not recorded</span>'}</td><td class="n">${nf(ids.length)}</td><td class="n">${(b.topics||[]).length}</td><td class="n">${nf(seen)}</td><td class="n">${fmtPct(c,n)}</td><td>${fmtDay(b.createdAt)}</td></tr>`}).join('')).join('')}</tbody></table></div>${availHTML()}`;
 }
 /* admin Library grouped by specialty (24 Nov 2026) */
 function libSpKey(b){if(b.sp==='all')return'~all';return bookSpGuess(b)||'~none'}
@@ -6755,7 +6855,7 @@ function impReview(){
   <div class="spread"><div class="seg"><label><input type="radio" name="revf" value="all" data-a="revf" ${I.revFilter!=='issues'?'checked':''}><span>All</span></label><label><input type="radio" name="revf" value="issues" data-a="revf" ${I.revFilter==='issues'?'checked':''}><span>With issues (${nf(issues.length)})</span></label></div>${pager(Math.min(pg,Math.max(0,pages-1)),pages,'revPage')}</div>
   <div class="stack">${show.slice(pg*per,pg*per+per).map(([q,i])=>`<div class="qcard"><div class="spread"><div class="qmeta"><span class="num">Q${q.num}</span><span>${esc(q.topic)}</span><span class="num">p.${q.p}</span>${q.issues.map(x=>`<span class="pill bad">${esc(x)}</span>`).join('')}${q.unverified?'<span class="pill bad">not verbatim</span>':''}</div>
     <label class="chk small"><input type="checkbox" data-a="impEx" data-i="${i}" ${I.excluded.has(i)?'':'checked'}> include</label></div>
-    ${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}<ol>${q.o.map((t,j)=>`<li class="${q.a.includes(j)?'right':''}"><b>${LET[j]}.</b><span>${esc(t)}</span></li>`).join('')}</ol>${q.e?`<details><summary class="small">Explanation</summary><div class="expl" style="margin-top:6px">${esc(q.e)}</div></details>`:''}</div>`).join('')}</div>`;
+    ${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}${qWarnHTML(q)}<ol>${q.o.map((t,j)=>`<li class="${q.a.includes(j)?'right':''}"><b>${LET[j]}.</b><span>${esc(t)}</span></li>`).join('')}</ol>${q.e?`<details><summary class="small">Explanation</summary><div class="expl" style="margin-top:6px">${esc(q.e)}</div></details>`:''}</div>`).join('')}</div>`;
 }
 function layoutPanel(I){
   const pr=I.result.profile;if(!pr)return'';const qs=I.result.questions;const n=qs.length;
@@ -6770,7 +6870,7 @@ function layoutPanel(I){
       ${pr.withExpl?`<tr><td>Explanations checked against their question</td><td>${pr.doubt?`<span class="pill warn">${nf(pr.doubt)} don't match</span> <span class="small muted">hidden behind a warning; see "Questions with issues"</span>`:'<span class="pill ok">all match</span>'}</td></tr>`:''}
     </tbody></table></div>
     ${sample.length?`<p class="small muted">Sample from the book, as it will be saved:</p><div class="stack">${sample.map(q=>`<div class="qcard"><div class="qmeta"><span class="pill acc">${esc(q.topic)}</span><span class="num">Q${esc(q.num)} · p.${q.p}</span>${q.kind==='tf'?'<span class="pill">True / False</span>':''}</div>
-      ${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}<ol>${q.o.map((t,j)=>`<li class="${q.a.includes(j)?'right':''}"><b>${LET[j]}.</b><span>${esc(t)}</span></li>`).join('')}</ol>${q.e?`<div class="expl small">${esc(q.e.slice(0,400))}${q.e.length>400?'…':''}</div>`:''}</div>`).join('')}</div>
+      ${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}${qWarnHTML(q)}<ol>${q.o.map((t,j)=>`<li class="${q.a.includes(j)?'right':''}"><b>${LET[j]}.</b><span>${esc(t)}</span></li>`).join('')}</ol>${q.e?`<div class="expl small">${esc(q.e.slice(0,400))}${q.e.length>400?'…':''}</div>`:''}</div>`).join('')}</div>
       <p class="small muted">If the answer or explanation here doesn't match the book, don't save; tell Claude which book it is.</p>`:''}
   </div>`;
 }
@@ -7111,12 +7211,31 @@ async function depAdd(id,force,asked){const b=M.books.get(id);if(!b||!b.dep)retu
   if(pick){if(pick.sp==='all')b2.sp='all';else if(pick.sp)b2.sp=pick.sp;else delete b2.sp;if(pick.only)b2.only=pick.only;else delete b2.only}
   reqApproved(b2);b2.pooledAt=now();b2.updatedAt=now();await saveBook(b2);rebuildQ();S.depBook=null;
   toast(`“${b.name}” is in your questions now (${nf((M.bookQ.get(id)||[]).length)} questions).`,6000);render();depStatus(b2)}
+// 3.7: a session in progress no longer blocks Send to Depository: its unanswered questions from that book leave the session
+async function sessDropBook(id){const A=S.active;if(!A||A.pv)return;const mine=new Set(M.bookQ.get(id)||[]);if(!A.qids.some(q=>mine.has(q)&&!A.ans[q]))return;
+  const cur=A.qids[A.idx],q2=A.qids.filter(q=>A.ans[q]||!mine.has(q));if(!q2.length){S.active=null;await IDB.del('kv','active');endActive(A);return}
+  let i=q2.indexOf(cur);if(i<0){i=q2.findIndex(q=>!A.ans[q]);if(i<0)i=q2.length-1}A.qids=q2;A.idx=i;A.rv=null;A.sel=[];A.cfg={...A.cfg,fix:(A.cfg.fix||0)+1};A.revealed=!!A.ans[q2[i]]&&A.cfg.feedback==='instant';await saveActive(A)}
+async function chkNoteOpen(id,num,p){if(!M.books.get(id))return;try{S.chkNotes=(await gas('adm_chkNotes',{})).notes||{}}catch(e){return toast('Could not load the notes: '+cleanErr(e))}chkNoteModal(id,num,p)}
+function chkNoteModal(id,num,p){const b=M.books.get(id);if(!b)return;const n=(S.chkNotes||{})[id]||{},qs=Object.values(n.qs||{});
+  modal(`<h2>Notes to the checker</h2><p class="small muted" data-notr>${esc(b.name)}</p><p class="small">The checker reads these on its next run and says in its report what it did about each one. Nothing in the book changes until you approve a fix.</p>
+  <label class="field"><span>About the whole book</span><textarea id="cn-book" rows="3" maxlength="2000" placeholder="For example: the answers of chapter 5 are on pages 210 to 230">${esc(n.note||'')}</textarea></label>
+  <div class="row"><button class="btn" data-a="chkNoteSave" data-id="${esc(id)}">Save the book note</button></div>
+  <h3 style="margin-top:12px">About one question</h3>
+  ${qs.length?`<div class="nlist" style="max-height:none">${qs.map(x=>`<div class="nitem"><b>${x.num?'Q'+esc(x.num):''}${x.p?' · p.'+esc(String(x.p)):''}</b> <span data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.note)}</span> <button class="linkbtn" data-a="chkNoteDel" data-id="${esc(id)}" data-num="${esc(x.num||'')}" data-p="${esc(String(x.p||''))}">Remove</button></div>`).join('')}</div>`:''}
+  <div class="row"><label class="field" style="flex:1;min-width:120px"><span>Question number</span><input id="cn-num" maxlength="20" value="${esc(num||'')}"></label><label class="field" style="flex:1;min-width:120px"><span>Page in the PDF file</span><input id="cn-p" type="number" min="1" value="${esc(String(p||''))}"></label></div>
+  <label class="field"><span>Note</span><textarea id="cn-q" rows="3" maxlength="2000" placeholder="For example: the book's answer is B but its explanation says D"></textarea></label>
+  <div class="row" style="justify-content:flex-end"><button class="btn" data-a="closeModal">Close</button><button class="btn pri" data-a="chkNoteAdd" data-id="${esc(id)}">Save the question note</button></div>`)}
+async function chkNoteSave(id,kind,num,p){const x={b:id};
+  if(kind==='book')x.t=(($('#cn-book')||{}).value||'').trim();
+  else if(kind==='del'){x.num=num||'';x.p=p||'';x.t=''}
+  else{x.num=(($('#cn-num')||{}).value||'').trim();x.p=($('#cn-p')||{}).value||'';x.t=(($('#cn-q')||{}).value||'').trim();if(!x.num&&!x.p)return toast('Type the question number or the page.');if(!x.t)return toast('Type the note first.')}
+  try{const r=await gas('adm_chkNote',x);S.chkNotes=r.notes||{};toast(x.t?'Saved. The checker reads it on its next run.':'Removed.');chkNoteModal(id)}catch(e){toast('Could not save: '+cleanErr(e))}}
 function depBackAsk(id){const b=M.books.get(id);if(!b)return;
-  const mine=new Set(M.bookQ.get(id)||[]);if(S.active&&S.active.qids.some(q=>mine.has(q)))return toast('A session in progress uses questions from this book. Finish or end it first.',6000);
-  modal(`<h2>Send “${esc(b.name)}” to the Depository?</h2><p>Its ${nf((M.bookQ.get(id)||[]).length)} questions leave your sessions and statistics until you add the book back. Your answers are kept and come back with it.</p>
+  const mine=new Set(M.bookQ.get(id)||[]),A=S.active,inS=A&&!A.pv?A.qids.filter(q=>mine.has(q)&&!A.ans[q]).length:0;
+  modal(`<h2>Send “${esc(b.name)}” to the Depository?</h2><p>Its ${nf((M.bookQ.get(id)||[]).length)} questions leave your sessions and statistics until you add the book back. Your answers are kept and come back with it.</p>${inS?`<p class="small">Your session in progress has ${nf(inS)} question${inS===1?'':'s'} from this book not answered yet. They are taken out of the session.</p>`:''}
   ${b.dep&&b.dep.text||(b.imports||[]).some(r=>(r.rv||0)>=39)?'':'<p class="small muted">This book was imported before v39, so no page text is saved for Claude to check. Import the PDF into it once more (Import more into this book) to give the checker its text.</p>'}
   <div class="row" style="justify-content:flex-end"><button class="btn" data-a="closeModal">Cancel</button><button class="btn pri" data-a="depBackGo" data-id="${id}">Send to Depository</button></div>`)}
-async function depBackGo(id){closeModal();const b=M.books.get(id);if(!b)return;const b2=clone(b);b2.dep={at:now(),rv:Math.max(0,...(b.imports||[]).map(r=>r.rv||0))||0,back:1};b2.updatedAt=now();
+async function depBackGo(id){closeModal();const b=M.books.get(id);if(!b)return;await sessDropBook(id);const b2=clone(b);b2.dep={at:now(),rv:Math.max(0,...(b.imports||[]).map(r=>r.rv||0))||0,back:1};b2.updatedAt=now();
   await saveBook(b2);rebuildQ();S.libBook=null;S.depBook=id;go('depository');depStatus(b2)}
 // re-read a Depository book from the page text saved in Drive, with this version's reader; keep the result only if it is better
 async function depRecheck(id,manual){
@@ -7183,21 +7302,25 @@ async function depApply(id,I){
 async function depAuto(){if(Cloud.mode!=='gas'||!S.on||S.depAutoRan)return;S.depAutoRan=true;await readerCheck();
   for(const b of depBooks()){if((b.dep.rv||0)>=READER_VER)continue;if(S.view==='quiz'||S.view==='import'){S.depAutoRan=false;return}
     await depRecheck(b.id,false)}}
+const depAt=b=>(b.dep&&b.dep.at)||b.createdAt||0;
 function viewDepository(){
-  const list=depBooks();
+  const all=depBooks().sort((a,b)=>depAt(b)-depAt(a)),dq=(S.depQ||'').trim().toLowerCase(),list=dq?all.filter(b=>String(b.name||'').toLowerCase().includes(dq)):all;
   if(S.depBook){const b=M.books.get(S.depBook);if(b&&b.dep)return depBookView(b);S.depBook=null}
   const intro=`<div class="stack" style="gap:4px"><div class="spread"><h1>Depository</h1>${checkNowBtn()}</div><p class="muted" style="max-width:72ch">Books wait here until the reader has read every page that holds questions. Their questions are not used in sessions, rounds or statistics. ${Cloud.mode==='gas'?'After each import the reader report and the page text are saved to your Drive folder “MCQ Vault Reader Reports”, where Claude checks them and fixes the reader. Whenever Claude saves a reader fix to that folder, Google’s servers re-read these books by themselves within 15 minutes, even with every device closed: no re-import, no new version.':''} Reader in use: v${READER_VER}.</p></div>`;
+  const srch=all.length>1?`<input type="search" id="depq" placeholder="Search books in the Depository" aria-label="Search books in the Depository" value="${esc(S.depQ||'')}" style="max-width:420px">`:'';
+  if(!list.length&&all.length)return intro+srch+`<p class="muted">No book in the Depository matches “${esc(S.depQ||'')}”.</p>`;
   if(!list.length)return intro+`<div class="panel flat empty"><h3>Nothing waiting</h3><p>New imports land here first. Books that read 100% get the badge and a button to add them to your questions.</p><button class="btn pri" data-a="nav" data-v="import">Import a book</button></div>`;
-  return intro+(S.ocrSend?`<div class="notice info">Sending the page pictures of “${esc(S.ocrSend.name||'')}”: ${nf(S.ocrSend.k)} of ${nf(S.ocrSend.n)}. Keep the app open until this finishes.</div>`:'')+(S.depBusy?`<div class="notice info">Checking “${esc(M.books.get(S.depBusy)?.name||'')}”: ${esc(S.depMsg||'')}</div>`:'')+`<div class="stack">${list.map(b=>{const ok=depReady(b),c=depCounts(b),n=bookQs(b.id).length,miss=depMissed(b),busy=S.depBusy===b.id;
+  return intro+(S.ocrSend?`<div class="notice info">Sending the page pictures of “${esc(S.ocrSend.name||'')}”: ${nf(S.ocrSend.k)} of ${nf(S.ocrSend.n)}. Keep the app open until this finishes.</div>`:'')+(S.depBusy?`<div class="notice info">Checking “${esc(M.books.get(S.depBusy)?.name||'')}”: ${esc(S.depMsg||'')}</div>`:'')+srch+`<div class="stack">${list.map(b=>{const ok=depReady(b),c=depCounts(b),n=bookQs(b.id).length,miss=depMissed(b),busy=S.depBusy===b.id;
     return`<div class="panel"><div class="spread"><h3 style="overflow-wrap:anywhere">${esc(b.name)} ${ok?VBADGE:''}${reqPill(b)}</h3><span class="pill ${ok?'ok':'warn'}">${ok?'Ready: reads 100%':b.dep.ocr&&!n?'Scanned: waiting for the checker':'Waiting for reader fix'}</span></div>
       ${b.dep.ocr&&!n?`<p class="small" style="max-width:76ch">A scanned book. Google is reading its ${nf(b.dep.ocr.n)} page pictures; then the checker matches each question with the answer printed in the book. You approve the result in Admin, Reports, and the questions appear here.</p>`:''}
       <div class="tiles"><div class="tile ${ok?'ok':''}"><span class="lbl">Book read</span><span class="v">${depPct(b)}</span><span class="s">${nf(c.cov)} of ${nf(c.base)} question ${c.unit||'page'}s · ${nf(n)} of ${nf(n+depLost(b))} questions${c.todo?` · ${nf(c.todo)} ${c.unit||'page'}s not imported yet`:''}</span><span class="covbar"><i style="width:${parseFloat(depPct(b))||0}%"></i></span></div>
         <div class="tile"><span class="lbl">Questions saved</span><span class="v">${nf(n)}</span><span class="s">kept here, not in sessions</span></div>
         <div class="tile ${depLost(b)||c.att?'bad':''}"><span class="lbl">Not saved or not found</span><span class="v">${nf(depLost(b))}</span><span class="s">${nf(miss)} not found · ${nf(c.att)} ${c.unit||'page'}${c.att===1?'':'s'} need attention</span></div></div>
-      <p class="small muted">Read with reader v${b.dep.rv||'?'}${b.dep.checkedAt?` · checked ${fmtDate(b.dep.checkedAt)}`:''}${b.dep.text===0?' · no page text saved: import the PDF into it once more':b.dep.sent?` · report sent to Drive ${fmtDate(b.dep.sent)}`:''}</p>
+      <p class="small muted">${depAt(b)?`Added ${fmtDate(depAt(b))} · `:''}Read with reader v${b.dep.rv||'?'}${b.dep.checkedAt?` · checked ${fmtDate(b.dep.checkedAt)}`:''}${b.dep.text===0?' · no page text saved: import the PDF into it once more':b.dep.sent?` · report sent to Drive ${fmtDate(b.dep.sent)}`:''}</p>
       <div class="row" style="flex-wrap:wrap;gap:8px">${ok?`<button class="btn pri" data-a="depAdd" data-id="${b.id}">Add to my questions</button>`:`<button class="btn" data-a="depAdd" data-id="${b.id}">Add anyway (${depPct(b)})</button>`}
         <button class="btn" data-a="depCheck" data-id="${b.id}" ${busy||!S.on||Cloud.mode!=='gas'?'disabled':''}>${busy?'Checking…':'Check again now'}</button>
         <button class="btn" data-a="depOpen" data-id="${b.id}">${depLost(b)||c.att?`Fix by hand (${nf(depLost(b))} question${depLost(b)===1?'':'s'}${c.att?`, ${nf(c.att)} page${c.att===1?'':'s'}`:''})`:'Details'}</button>
+        <button class="btn" data-a="chkNote" data-id="${b.id}">Note to the checker</button>
         <button class="btn" data-a="impInto" data-id="${b.id}">Import more into this book</button>
         <button class="btn danger" data-a="delBook" data-id="${b.id}">Delete</button></div></div>`}).join('')}</div>`}
 /* ---- fixing by hand: each question the reader could not save can be typed in (or set aside as not a question),
@@ -7251,7 +7374,7 @@ function depBookView(b){const qs=bookQs(b.id),per=20,pages=Math.ceil(qs.length/p
   ${depFixPanel(b)}
   ${bookCoveragePanel(b)}
   <div class="panel"><h3>Questions saved so far</h3><p class="small muted">A preview of what will go into your sessions. ${pages>1?`Page ${pg+1} of ${pages}.`:''}</p>
-  <div class="stack">${qs.slice(pg*per,pg*per+per).map(q=>`<div class="qcard"><div class="qmeta"><span class="pill acc">${esc(b.topics?.[q.t]||'')}</span><span class="num">Q${esc(String(q.num??''))} · p.${q.p}</span></div>${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}<ol>${q.o.map((t,j)=>`<li class="${q.a.includes(j)?'right':''}"><b>${LET[j]}.</b><span>${esc(t)}</span></li>`).join('')}</ol>${q.e?`<div class="expl small">${esc(q.e.slice(0,400))}${q.e.length>400?'…':''}</div>`:''}</div>`).join('')}</div>
+  <div class="stack">${qs.slice(pg*per,pg*per+per).map(q=>`<div class="qcard"><div class="qmeta"><span class="pill acc">${esc(b.topics?.[q.t]||'')}</span><span class="num">Q${esc(String(q.num??''))} · p.${q.p}</span></div>${caseHTML(q)}<div class="stem">${esc(q.s)}</div>${figHTML(q)}${qWarnHTML(q)}<ol>${q.o.map((t,j)=>`<li class="${q.a.includes(j)?'right':''}"><b>${LET[j]}.</b><span>${esc(t)}</span></li>`).join('')}</ol>${q.e?`<div class="expl small">${esc(q.e.slice(0,400))}${q.e.length>400?'…':''}</div>`:''}</div>`).join('')}</div>
   ${pager(pg,pages,'depPage')}</div>`}
 
 /* ================= settings, sync & backup ================= */
@@ -7986,9 +8109,12 @@ document.addEventListener('click',async e=>{
     case'askExpl':await askExpl(d.id);break;
     case'examOpen':examOpen(d.id);break;
     case'examBack':case'examAll':S.statsTab='exams';S.summary=null;go('stats');break;
-    case'pick':{const A=S.active,q=M.Q.get(A.qids[A.idx]),i=+d.i;if(A.ans[A.qids[A.idx]])break;
+    case'pick':{const A=S.active,i=+d.i;if(A&&A.rv!=null){const q=M.Q.get(A.qids[A.rv]);if(!q||A.ans[A.qids[A.rv]]||isExam(A))break;A.rsel=q.a.length>1?((A.rsel||[]).includes(i)?A.rsel.filter(x=>x!==i):[...(A.rsel||[]),i]):[i];render();break}
+      const q=M.Q.get(A.qids[A.idx]);if(A.ans[A.qids[A.idx]])break;
       if(q.a.length>1){A.sel=A.sel.includes(i)?A.sel.filter(x=>x!==i):[...A.sel,i]}else A.sel=[i];render();break}
     case'submit':await submitAnswer(false);break;
+    case'rsubmit':await submitLook();break;
+    case'qgone':await qGone();break;
     case'next':await nextQ();break;
     case'qskip':await nextQ();break;
     case'redoWrong':{const A=S.summary;const ids=A.qids.filter(id=>A.ans[id]&&!A.ans[id].ok);await startSession({...A.cfg,source:'bank-all',order:'random',count:ids.length,feedback:'instant',timing:'none',books:A.cfg.books,topics:A.cfg.topics},ids);break}
@@ -8024,6 +8150,12 @@ document.addEventListener('click',async e=>{
     case'setTheme':setTheme(d.k);break;
     case'lang':I18N.set(I18N.lang==='ar'?'en':'ar');break;
     case'exMark':await exMark(d.id,+d.v);break;
+    case'qWarn':qWarnAsk(d.id);break;
+    case'qWarnGo':await qWarnGo(d.id,d.v==='del');break;
+    case'chkNote':await chkNoteOpen(d.id,d.num,d.p);break;
+    case'chkNoteSave':await chkNoteSave(d.id,'book');break;
+    case'chkNoteAdd':await chkNoteSave(d.id,'q');break;
+    case'chkNoteDel':await chkNoteSave(d.id,'del',d.num,d.p);break;
     case'saveQ':await saveQ(d.id);break;
     case'editTopics':editTopics(d.id);break;
     case'saveTopics':await saveTopics(d.id);break;
@@ -8096,10 +8228,150 @@ document.addEventListener('keydown',e=>{
   const A=S.active,qid=A.qids[A.idx],q=M.Q.get(qid);if(!q)return;
   if(e.key==='ArrowLeft'&&!isExam(A)){e.preventDefault();qLook((A.rv??A.idx)-1);return}
   if(e.key==='ArrowRight'){if(A.rv!=null){e.preventDefault();qLook(A.rv+1)}return}
-  if(A.rv!=null){if(e.key==='Enter'){e.preventDefault();qLook(A.rv+1)}return}
+  if(A.rv!=null){if(e.key==='Enter'){e.preventDefault();if((A.rsel||[]).length)submitLook();else qLook(A.rv+1)}return}
   if(e.key==='Enter'){e.preventDefault();if(A.ans[qid])nextQ();else if(A.sel.length)submitAnswer(false);return}
   let i=-1;if(/^[1-9]$/.test(e.key))i=+e.key-1;else if(/^[a-jA-J]$/.test(e.key))i=LET.indexOf(e.key.toUpperCase());
   if(i>=0&&i<q.o.length&&!A.ans[qid]){if(q.a.length>1)A.sel=A.sel.includes(i)?A.sel.filter(x=>x!==i):[...A.sel,i];else A.sel=[i];render()}
 });
+
+/* ===== 3.7: control panel (1 Dec 2026). Admin view and the MV Admin app manage the platform; studying lives in Student view and the MCQ Vault app. ===== */
+const CTL_OFF=['study','quiz','summary','bank','stats','focus','prices'];
+const CTL_TABS=[['panel','Control panel'],['qall','All questions'],['library','Library'],['depository','Depository'],['admin','Admin'],['import','Import'],['help','Help'],['settings','Settings']];
+const CTL_MAIN=['panel','qall','library','admin'];
+function ctl(){return isAdm()&&!stuView()}
+function tabList(){return ctl()?CTL_TABS:TABS.filter(([v])=>v!=='depository'&&v!=='admin')}
+function tabMain(){return ctl()?CTL_MAIN:TAB_MAIN}
+function appBlocked(){return appView()==='admin'&&!!ACC&&!!ME&&!isAdm()}
+function adminOnlyPaint(){const m=$('#main');if(!m)return;$('#tabs').innerHTML='';
+  m.innerHTML=`<div class="panel" style="max-width:520px;margin:40px auto;text-align:center"><h1>This app is for admins</h1><p>MV Admin manages MCQ Vault. To study, install and open the MCQ Vault app, or use the website.</p><div class="row" style="justify-content:center"><button class="btn pri" data-a="accOut">Sign out</button></div></div>`}
+const CP={d:null,busy:false,err:'',auto:null,autoBusy:false,autoTried:0};
+async function cpLoad(force){if(CP.busy||(!force&&CP.d))return;if(!S.on){CP.err='offline';return}CP.busy=true;CP.err='';
+  try{CP.d=await gas('adm_panel',{})}catch(e){CP.err=cleanErr(e)||'error'}CP.busy=false;if(S.view==='panel')softRender()}
+function cpTile(n,l,s,a){return`<button type="button" class="tile cptile" ${a}><span class="lbl">${l}</span><span class="v">${n}</span><span class="s">${s}</span></button>`}
+function cpAgo(t){if(!t)return'never';const m=Math.round((Date.now()-t)/60000);return m<2?'just now':m<60?m+' min ago':m<48*60?Math.round(m/60)+' h ago':fmtDate(t)}
+const Panel={view(){
+  if(!CP.d&&!CP.busy&&(!CP.err||CP.err==='offline'&&S.on)){if(S.on)CP.err='';setTimeout(()=>cpLoad(),0)}
+  autoMaybe();
+  const d=CP.d||{},fb=d.fb||{},run=d.run||null,au=d.auto||{},depN=depBooks().filter(depReady).length,tot=fb.approved+fb.rejected,
+    les=(d.lessons||[]).length,nq=M.Q.size,nb=[...M.books.values()].filter(b=>!b.dep).length;
+  return`<div class="spread"><h1>Control panel</h1><button class="btn sm" data-cp="reload">Refresh</button></div>
+  <p class="muted small" style="max-width:76ch">Manage MCQ Vault here. Nothing on this side is studying: no sessions, scores, statistics, wrong bank or daily target. ${appView()?'To study, use the MCQ Vault app with the same username.':'To study, switch to Student view with the button at the top.'}</p>
+  ${CP.err?`<div class="notice bad">${CP.err==='offline'?'The control panel needs an internet connection.':'Could not load: <span data-notr>'+esc(CP.err)+'</span>'} <button class="linkbtn" data-cp="reload">Try again</button></div>`:''}
+  <div class="row" style="margin:8px 0 14px"><input type="search" id="cpq" placeholder="Search all questions of every book" aria-label="Search all questions" style="flex:1;min-width:200px"><button class="btn pri" data-cp="find">Search</button></div>
+  <h3 style="margin:6px 0">Needs you</h3>
+  <div class="tiles">
+    ${cpTile(nf(repN()),'Reports waiting','reports and checker fixes','data-cp="adm" data-t="rep"')}
+    ${cpTile(nf(au.open||0),'Found by the automatic check',au.at?'last check '+cpAgo(au.at):'not run yet','data-cp="adm" data-t="rep"')}
+    ${cpTile(nf(depN),'Depository books ready','ready to go in the library','data-cp="go" data-v="depository"')}
+    ${cpTile(nf(reqWaiting().length),'Book requests','waiting','data-cp="adm" data-t="req"')}</div>
+  <h3 style="margin:16px 0 6px">The material</h3>
+  <div class="tiles">
+    ${cpTile(nf(nq),'Questions','in '+nf(nb)+' library books, every specialty','data-cp="go" data-v="qall"')}
+    ${cpTile(nf(depBooks().length),'Depository','books still being read','data-cp="go" data-v="depository"')}
+    ${cpTile(nf([...M.Q.values()].filter(q=>q.w).length),'With a warning','questions you marked','data-cp="qf" data-f="w"')}
+    ${cpTile(nf([...M.Q.values()].filter(q=>!q.e).length),'No explanation','questions without one','data-cp="qf" data-f="ne"')}</div>
+  <div class="panel" id="cp-auto"><div class="spread"><h3>Automatic check</h3><button class="btn sm" data-cp="autoRun" ${CP.autoBusy?'disabled':''}>${CP.autoBusy?'Checking…':'Run now'}</button></div>
+    <p class="small" style="max-width:76ch">Every question of every library book is checked by the app itself for: an answer that is not one of the options, missing or empty options, fewer options than the rest of the book, a stem that is cut or glued to the next question, an explanation that names another answer, the same question twice, a missing question number, and a missing explanation. What it finds goes to Admin, Reports. The checker then looks at each one in the book, and nothing changes until you approve.</p>
+    <p class="small muted">${au.at?`<span>Last check</span> <span data-notr>${cpAgo(au.at)}</span> · <span data-notr>${nf(au.scanned||0)}</span> <span>questions</span> · <span data-notr>${nf(au.total||0)}</span> <span>found</span> · <span data-notr>${nf(au.open||0)}</span> <span>still open</span>`:'Not run yet. It runs by itself once a day when you open this page.'}</p></div>
+  <div class="panel" id="cp-chk"><div class="spread"><h3>The checker</h3>${checkNowBtn()}</div>
+    ${run?`<p class="small"><span>Last run</span> <b data-notr>${cpAgo(run.at)}</b> · <span>lessons read</span> <b data-notr>${nf(run.lessonsRead||0)}</b>${run.replay?` · <span>past mistakes replayed</span> <b data-notr>${nf((run.replay.pass||0)+(run.replay.fail||0))}</b>, <span class="pill ${run.replay.fail?'bad':'ok'}" data-notr>${nf(run.replay.fail||0)} failed</span>`:''}</p>${run.summary?`<p class="small" data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(String(run.summary).slice(0,1500))}</p>`:''}${(run.watchdog||[]).length?`<div class="notice warn small"><b>Watchdog</b><br><span data-notr style="white-space:pre-wrap">${run.watchdog.slice(0,8).map(x=>esc(typeof x==='string'?x:JSON.stringify(x))).join('<br>')}</span></div>`:''}`:'<p class="small muted">No run report from the checker yet.</p>'}
+    <div class="tiles" style="margin-top:8px">
+      ${cpTile(tot?Math.round(100*fb.approved/tot)+'%':'—','Fixes you approved',tot?nf(fb.approved)+' approved · '+nf(fb.rejected)+' rejected':'nothing decided yet','data-cp="adm" data-t="rep"')}
+      ${cpTile(nf(les),'Lessons learned','rules from past mistakes','data-cp="lessons"')}</div>
+    ${(fb.last||[]).length?`<details style="margin-top:8px"><summary class="small"><b>Your latest rejections and why</b></summary><ul class="small" style="margin:6px 0 0 18px">${fb.last.map(x=>`<li data-notr>${esc((x.g||x.k||'')+(x.num?' Q'+x.num:''))}: ${esc(x.reason||'no reason given')}</li>`).join('')}</ul></details>`:''}</div>`},
+};
+/* ---- All questions: every book of every specialty, read only unless you press Edit ---- */
+const QA={q:'',sp:'',f:'',n:30};
+function qaSpList(){const m=new Map();for(const b of M.books.values()){if(b.dep)continue;const s=bookSpGuess(b)||'';if(!m.has(s))m.set(s,s?spName(s):'No specialty')}return[...m]}
+function qaMatch(){const q=QA.q.trim().toLowerCase(),qn=q.replace(/^q\s*/,''),num=/^\d{1,4}$/.test(qn)?qn:'',fl=AUTO.byQ||new Map(),out=[];
+  for(const o of M.Q.values()){const b=M.books.get(o.b);if(!b)continue;
+    if(QA.sp&&(bookSpGuess(b)||'')!==QA.sp)continue;
+    if(QA.f==='w'&&!o.w||QA.f==='ne'&&o.e||QA.f==='fl'&&!fl.has(o.id))continue;
+    if(q){if(num){if(String(o.num||'')!==num)continue}else{const t=(o.s+' '+(o.o||[]).join(' ')+' '+(o.e||'')+' '+(o.v||'')+' '+b.name).toLowerCase();if(!t.includes(q))continue}}
+    out.push(o)}return out}
+function qaCard(o){const b=M.books.get(o.b)||{},L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',fl=AUTO.byQ&&AUTO.byQ.get(o.id);
+  return`<div class="panel qacard" data-q="${esc(o.id)}" style="padding:12px 14px"><div class="spread small muted"><span data-notr>${esc(b.name||'')}${o.num?' · Q'+esc(o.num):''}${o.p?' · p.'+esc(o.p):''}</span>${fl?`<span class="pill warn" data-notr>${esc(fl)}</span>`:''}</div>
+    ${qWarnHTML(o)}${o.v?`<p class="small muted" data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(o.v)}</p>`:''}<p data-notr style="white-space:pre-wrap;overflow-wrap:anywhere;font-weight:600;margin:6px 0">${esc(o.s)}</p>
+    <ol type="A" data-notr style="margin:4px 0 8px 20px">${(o.o||[]).map((x,i)=>`<li${(o.a||[]).includes(i)?' style="font-weight:700;color:var(--ok,#2ea043)"':''}>${esc(x)}${(o.a||[]).includes(i)?' ✓':''}</li>`).join('')}</ol>
+    <p class="small"><span class="muted">Answer:</span> <b data-notr>${(o.a||[]).map(i=>L[i]).join(', ')||'—'}</b></p>
+    ${o.e?`<details class="small"><summary>Explanation</summary><p data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(o.e)}</p>${o.esrc||o.ce?`<p class="muted" data-notr>${esc(o.esrc||o.ce)}</p>`:''}</details>`:'<p class="small muted">No explanation.</p>'}
+    <div class="row" style="margin-top:6px"><button class="btn sm pri" data-a="editQ" data-id="${esc(o.id)}">Edit</button>${qWarnBtn(o)}<button class="btn sm ghost" data-cp="qnote" data-b="${esc(o.b)}" data-n="${esc(o.num||'')}" data-p="${esc(o.p||'')}">Note to the checker</button></div></div>`}
+function qaListHTML(){const L=qaMatch(),sh=L.slice(0,QA.n);
+  return`<p class="small muted"><span data-notr>${nf(L.length)}</span> <span>${L.length===1?'question':'questions'}</span></p>${sh.map(qaCard).join('')}${L.length>sh.length?`<div class="row" style="justify-content:center"><button class="btn" data-cp="more">Show ${nf(Math.min(30,L.length-sh.length))} more</button></div>`:''}`}
+const QAll={view(){const sps=qaSpList();if(!AUTO.byQ&&!AUTO.l&&S.on){AUTO.l=1;autoLoad().then(()=>{AUTO.l=0;const l=$('#qa-list');if(l)l.innerHTML=qaListHTML()})}
+  return`<h1>All questions</h1><p class="muted small" style="max-width:76ch">Every question, answer and explanation of every library book and specialty. Search by words or by question number (for example Q141). Nothing here counts as studying.</p>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin:8px 0"><input type="search" id="qaq" placeholder="Search words, or Q141" aria-label="Search questions" value="${esc(QA.q)}" style="flex:1;min-width:200px">
+    <select id="qasp" aria-label="Specialty"><option value="">All specialties</option>${sps.map(([k,n])=>`<option value="${esc(k)}" ${QA.sp===k?'selected':''} data-notr>${esc(n)}</option>`).join('')}</select>
+    <select id="qaf" aria-label="Show"><option value="">All questions</option><option value="fl" ${QA.f==='fl'?'selected':''}>Found by the automatic check</option><option value="w" ${QA.f==='w'?'selected':''}>With a warning</option><option value="ne" ${QA.f==='ne'?'selected':''}>No explanation</option></select></div>
+  <div id="qa-list">${M.Q.size?qaListHTML():'<p class="muted">The questions are still downloading…</p>'}</div>`}};
+/* ---- Layer 1: the automatic check. Runs on this device over every library question, then the server keeps the result. ---- */
+const AUTO={byQ:null};
+function autoNorm(s){return String(s||'').toLowerCase().replace(/[^a-z0-9؀-ۿ]+/g,' ').trim()}
+const AUTO_K={letter:'Answer not in the options',opts:'Options missing',short:'Question cut',glued:'Glued text',explOther:'Explanation names another answer',dup:'Same question twice',numgap:'Number missing',noE:'No explanation'};
+function autoScan(){const flags=[],L='ABCDEFGHIJKLMNOPQRSTUVWXYZ';let scanned=0;
+  for(const [bid,ids] of M.bookQ){const b=M.books.get(bid);if(!b||b.dep||!ids.length)continue;const qs=ids.map(i=>M.Q.get(i)).filter(Boolean);if(!qs.length)continue;scanned+=qs.length;
+    const cnt={};qs.forEach(q=>{const n=(q.o||[]).length;cnt[n]=(cnt[n]||0)+1});let mode=0,modeN=0;for(const k in cnt)if(cnt[k]>modeN){modeN=cnt[k];mode=+k}
+    const eShare=qs.filter(q=>q.e).length/qs.length,seen=new Map(),nums=new Set(qs.map(q=>String(q.num||'').trim()));let prevNum=null;
+    for(const q of qs){const k=[],det=[],o=q.o||[],a=q.a||[],tf=q.k==='tf';
+      if(o.length<2&&!tf){k.push('opts');det.push('It has '+o.length+' option'+(o.length===1?'':'s')+'.')}
+      else{if(o.some(x=>!String(x||'').trim())){k.push('opts');det.push('An option is empty.')}
+        else if(!tf&&modeN/qs.length>=0.9&&mode>=4&&o.length<mode){k.push('opts');det.push('It has '+o.length+' options while the book has '+mode+'.')}}
+      if(!a.length||a.some(i=>i<0||i>=o.length)){k.push('letter');det.push(a.length?'The answer '+a.map(i=>L[i]||'?').join('')+' is not one of the options.':'It has no answer.')}
+      const s=String(q.s||'').trim();if(s.length<15&&!q.v&&!/[?:]$/.test(s)&&!/^about\b/i.test(s)){k.push('short');det.push(s?'The question text is very short.':'The question text is empty.')}
+      const gl=/\b(answer|ans)\s*[:\-]\s*\(?[a-e]\b|\n\s*\d{1,3}[.)]\s+[A-Z][a-z]/i;
+      if(gl.test(s)||o.some(x=>gl.test(String(x))||String(x).length>500)){k.push('glued');det.push('Text from another question or an answer line is glued in.')}
+      const em=String(q.e||'').match(/\b(?:correct answer|the answer|answer)\s*(?:is|:)\s*\(?([A-Ea-e])\)?(?![a-z])/);
+      if(em&&a.length&&!a.includes(L.indexOf(em[1].toUpperCase()))&&L.indexOf(em[1].toUpperCase())<o.length){k.push('explOther');det.push('The explanation says '+em[1].toUpperCase()+', the answer is '+a.map(i=>L[i]).join('')+'.')}
+      const key=autoNorm(s)+'|'+o.map(autoNorm).join('|');if(autoNorm(s).length>=30){if(seen.has(key)){k.push('dup');det.push('Same as Q'+(seen.get(key)||'?')+' in this book.')}else seen.set(key,q.num||'')}
+      const n=/^\d{1,4}$/.test(String(q.num||'').trim())?+q.num:0;if(n>0&&prevNum!=null&&n-prevNum>=2&&n-prevNum<=4&&![...Array(n-prevNum-1)].some((_,j)=>nums.has(String(prevNum+1+j)))){k.push('numgap');det.push('Question'+(n-prevNum>2?'s':'')+' '+(prevNum+1)+(n-prevNum>2?' to '+(n-1):'')+' seem'+(n-prevNum>2?'':'s')+' to be missing before this one.')}if(n>0)prevNum=n;
+      if(!q.e&&eShare>=0.9){k.push('noE');det.push('No explanation, while the book has them.')}
+      if(k.length)flags.push({id:q.id,book:bid,bookName:b.name||'',num:String(q.num||''),p:q.p||0,kinds:k,detail:det.join(' ')})}}
+  return{scanned,flags}}
+function autoIndex(list){AUTO.byQ=new Map();(list||[]).forEach(f=>{if(f.st==='open'||!f.st)AUTO.byQ.set(f.id,(f.kinds||[]).map(k=>AUTO_K[k]||k).join(', '))})}
+function autoMaybe(){if(CP.autoBusy||!CP.d||!S.on||S.pulling||!M.Q.size||CP.autoTried)return;const at=(CP.d.auto||{}).at||0;if(Date.now()-at<20*3600000)return;CP.autoTried=1;setTimeout(()=>autoRun(false),1500)}
+async function autoRun(loud){if(CP.autoBusy)return;CP.autoBusy=true;if(S.view==='panel')softRender();
+  try{const r=autoScan();const res=await gas('adm_autoSave',{scanned:r.scanned,flags:r.flags.slice(0,3000)});if(CP.d)CP.d.auto=res.auto;if(Admin.A)Admin.A.auto=null;AUTO.byQ=null;
+    if(loud)toast(`Checked ${nf(r.scanned)} questions: ${nf(res.auto.open)} to look at.`,6000)}catch(e){if(loud)toast('The automatic check could not finish: '+cleanErr(e))}
+  CP.autoBusy=false;if(S.view==='panel'||S.view==='admin')softRender()}
+function lessonsOpen(){const L=((CP.d&&CP.d.lessons)||[]).slice().reverse();
+  modal(`<h3>What the checker has learned</h3><p class="small muted">Each lesson comes from a mistake. The checker reads all of them before every run and replays the old mistakes as tests.</p>
+    ${L.length?`<div class="nlist" style="max-height:60vh">${L.map(l=>`<div class="nitem"><div class="spread"><b data-notr>#${esc(l.n||'')} ${esc(l.book||'')}</b><span class="muted small" data-notr>${esc(l.date||'')}</span></div><p class="small" style="margin:4px 0"><span class="muted">Mistake:</span> <span data-notr>${esc(l.mistake||'')}</span></p><p class="small" style="margin:4px 0"><span class="muted">Rule now:</span> <span data-notr>${esc(l.rule||'')}</span></p></div>`).join('')}</div>`:'<p class="muted">No lessons written yet.</p>'}
+    <div class="row" style="justify-content:flex-end"><button class="btn pri" data-a="closeModal">Close</button></div>`)}
+/* the automatic check in Admin, Reports */
+async function autoLoad(){try{const r=await gas('adm_autoList',{});Admin.A.auto=r;autoIndex(r.flags);if(S.view==='admin')softRender()}catch(e){}}
+function autoPanel(){const A=Admin.A;if(!A.auto){if(!A.autoL){A.autoL=1;autoLoad().then(()=>{A.autoL=0})}return''}
+  const op=(A.auto.flags||[]).filter(f=>!f.st||f.st==='open');if(!op.length)return A.auto.at?`<div class="panel"><h3>Found by the automatic check</h3><p class="small muted">Nothing open. Last check <span data-notr>${cpAgo(A.auto.at)}</span>.</p></div>`:'';
+  const G=new Map();op.forEach(f=>{const g=f.bookName||f.book;if(!G.has(g))G.set(g,[]);G.get(g).push(f)});
+  return`<div class="panel" id="autopanel"><h3>Found by the automatic check <span class="pill warn">${nf(op.length)}</span></h3><p class="small" style="max-width:76ch">The app found these in the questions. The checker looks at each one in the book and prepares a fix (above, Found by the checker). You can also open a question and fix it yourself, or say it is not a problem. Your reasons teach the checker.</p>
+    ${[...G].map(([g,fs])=>`<details class="chkgrp" data-g="${esc(g)}" ${A.autoOpen===g?'open':''} style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0"><summary><b data-notr>${esc(g)}</b> <span class="pill">${nf(fs.length)}</span></summary><div class="nlist" style="max-height:none">${fs.slice(0,80).map(f=>`<div class="nitem"><div class="spread"><span>${(f.kinds||[]).map(k=>`<span class="pill warn">${AUTO_K[k]||esc(k)}</span>`).join(' ')}</span><span class="small muted" data-notr>${f.num?'Q'+esc(f.num):''}${f.p?' · p.'+esc(f.p):''}</span></div>
+      <p class="small" data-notr style="margin:4px 0">${esc(f.detail||'')}</p>${M.Q.has(f.id)?`<p class="small muted" data-notr style="margin:0 0 4px;overflow-wrap:anywhere">${esc(String(M.Q.get(f.id).s||'').slice(0,200))}</p>`:''}
+      <div class="row">${M.Q.has(f.id)?`<button class="btn sm" data-a="editQ" data-id="${esc(f.id)}">Open and edit</button>`:''}<button class="btn sm" data-cp="autoFixed" data-k="${esc(f.key)}">I fixed it</button><button class="btn sm ghost" data-cp="autoNo" data-k="${esc(f.key)}">Not a problem</button></div></div>`).join('')}${fs.length>80?`<p class="small muted">and ${nf(fs.length-80)} more in this book.</p>`:''}</div></details>`).join('')}</div>`}
+const REJ_PRE=['The book says otherwise','Wrong question matched','The change is not needed','The new text is worse'];
+function rejAsk(kind,key){modal(`<h3>${kind==='auto'?'Not a problem':'Reject this fix'}</h3><p class="small">Why? The checker reads your reason and learns from it.</p>
+  <div class="stack" style="gap:6px">${(kind==='auto'?['The question is right in the book','The book itself prints it this way','The check is wrong here']:REJ_PRE).map(t=>`<button class="btn" data-cp="rejGo" data-kind="${kind}" data-k="${esc(key)}" data-why="${esc(t)}">${esc(t)}</button>`).join('')}</div>
+  <label class="field" style="margin-top:8px"><span>Or in your own words</span><textarea id="rej-why" rows="2" maxlength="600"></textarea></label>
+  <div class="row" style="justify-content:flex-end"><button class="btn" data-a="closeModal">Cancel</button><button class="btn pri" data-cp="rejGo" data-kind="${kind}" data-k="${esc(key)}">Send</button></div>`)}
+async function rejGo(d){const why=(d.why||(($('#rej-why')||{}).value||'')).trim();if(!why)return toast('Choose a reason or type one.');closeModal();
+  try{if(d.kind==='auto'){const r=await gas('adm_autoSet',{key:d.k,st:'no',why});Admin.A.auto=r;autoIndex(r.flags)}
+    else{const res=await gas('adm_rep',{id:d.k,rej:1,why});const L=Admin.A.reps||[],i=L.findIndex(x=>x.id===d.k);if(i>=0&&res.r)L[i]=res.r}
+    toast('Thank you. The checker will read your reason.');render()}catch(e){toast('Could not send: '+cleanErr(e))}}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-cp]');if(!el||el.disabled)return;e.preventDefault();const k=el.dataset.cp,d=el.dataset;{const dt=el.closest('#autopanel details');if(dt)Admin.A.autoOpen=dt.dataset.g}
+  if(k==='reload'){CP.d=null;CP.err='';cpLoad(true);return}
+  if(k==='go')return go(d.v);
+  if(k==='adm'){Admin.A.tab=d.t;return go('admin')}
+  if(k==='find'){QA.q=(($('#cpq')||{}).value||'').trim();QA.n=30;return go('qall')}
+  if(k==='qf'){QA.f=d.f;QA.q='';QA.n=30;return go('qall')}
+  if(k==='more'){QA.n+=30;const l=$('#qa-list');if(l)l.innerHTML=qaListHTML();return}
+  if(k==='qnote')return chkNoteOpen(d.b,d.n,d.p);
+  if(k==='autoRun')return autoRun(true);
+  if(k==='lessons')return lessonsOpen();
+  if(k==='autoFixed'){gas('adm_autoSet',{key:d.k,st:'fixed'}).then(r=>{Admin.A.auto=r;autoIndex(r.flags);toast('Marked as fixed.');render()}).catch(er=>toast('Could not save: '+cleanErr(er)));return}
+  if(k==='autoNo')return rejAsk('auto',d.k);
+  if(k==='rejGo')return rejGo(d);
+  if(k==='rej')return rejAsk('chk',d.k);
+},true);
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='cpq'){e.preventDefault();QA.q=e.target.value.trim();QA.n=30;go('qall')}});
+document.addEventListener('input',e=>{const t=e.target;if(!t||t.id!=='qaq')return;QA.q=t.value;QA.n=30;clearTimeout(QA.t);QA.t=setTimeout(()=>{const l=$('#qa-list');if(l)l.innerHTML=qaListHTML()},250)});
+document.addEventListener('change',e=>{const t=e.target;if(!t)return;if(t.id==='qasp'||t.id==='qaf'){if(t.id==='qasp')QA.sp=t.value;else QA.f=t.value;QA.n=30;if(QA.f==='fl'&&!AUTO.byQ)autoLoad().then(()=>{const l=$('#qa-list');if(l)l.innerHTML=qaListHTML()});const l=$('#qa-list');if(l)l.innerHTML=qaListHTML()}});
 (async()=>{S.lastBackup=null;try{apiSetupFromHash()}catch(e){}if(!await accGate())return;AUTH.booted=true;S.bootUser=ACC&&ACC.u;await testSeed();await boot();try{I18N.sendLang()}catch(e){}S.lastBackup=(await kvGet('lastBackup'))||null})();
 </script>
