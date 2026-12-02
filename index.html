@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{var c=JSON.parse(localStorage.getItem("mv-api")||"null");if(!c||!c.u||c.u!=="https://script.google.com/macros/s/AKfycbzCg7o759saqSDrObd5IEQZWt0HFjCU6PaLIZwJmg36DIfEe3c8VjfbGwbAvf3vYfO8/exec"&&!c.k)localStorage.setItem("mv-api",JSON.stringify({u:"https://script.google.com/macros/s/AKfycbzCg7o759saqSDrObd5IEQZWt0HFjCU6PaLIZwJmg36DIfEe3c8VjfbGwbAvf3vYfO8/exec"}))}catch(e){}</script>
+<script>try{var c=JSON.parse(localStorage.getItem("mv-api")||"null");if(!c||!c.u||c.u!=="https://api.mcqvault.net"&&!c.k)localStorage.setItem("mv-api",JSON.stringify({u:"https://api.mcqvault.net"}))}catch(e){}</script><script>/* moved here from the old address: take this device's sign-in, device id and settings */try{var mm=/[#&]mvmove=([^&]+)/.exec(location.hash||"");if(mm){var o=JSON.parse(decodeURIComponent(escape(atob(mm[1].replace(/-/g,"+").replace(/_/g,"/")))));for(var k in o)if(/^mv-/.test(k)&&k!=="mv-api"&&localStorage.getItem(k)===null)localStorage.setItem(k,o[k]);localStorage.setItem("mv-moved-in",String(Date.now()));history.replaceState(null,"",location.pathname+location.search)}}catch(e){}
+window.MV_MOVE_TO=(["mtjsam2006-oss.github.io"].indexOf(location.hostname)>=0)?"https://mcqvault.net/":"";</script>
 
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -447,7 +448,7 @@ body.role-user [data-a="delBook"],body.role-user [data-a="depBack"],body.role-us
 <header class="top">
   <div class="top-in">
     <div class="brandrow">
-      <div class="brand"><button class="backbtn" id="backbtn" data-a="back" aria-label="Back" title="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mark bulb mvmark"><svg viewBox="0 0 512 512" width="28" height="28" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#141821"/><rect x="34" y="34" width="444" height="444" rx="94" fill="none" stroke="#F2B544" stroke-width="14"/><rect x="58" y="58" width="396" height="396" rx="72" fill="none" stroke="#F2B544" stroke-width="4" opacity=".8"/><g transform="translate(62 80) scale(.74)" fill="none" stroke="#F2B544" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M96 352V176l78 110 78-110v176"/><path d="M304 184l54 168 100-212"/></g></svg></span><span class="brandname">MCQ Vault</span><span class="appver" id="appver" title="App version on this device">v3.7</span><span class="pill bad testtag" id="testtag" hidden>TEST COPY</span></div>
+      <div class="brand"><button class="backbtn" id="backbtn" data-a="back" aria-label="Back" title="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mark bulb mvmark"><svg viewBox="0 0 512 512" width="28" height="28" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#141821"/><rect x="34" y="34" width="444" height="444" rx="94" fill="none" stroke="#F2B544" stroke-width="14"/><rect x="58" y="58" width="396" height="396" rx="72" fill="none" stroke="#F2B544" stroke-width="4" opacity=".8"/><g transform="translate(62 80) scale(.74)" fill="none" stroke="#F2B544" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M96 352V176l78 110 78-110v176"/><path d="M304 184l54 168 100-212"/></g></svg></span><span class="brandname">MCQ Vault</span><span class="appver" id="appver" title="App version on this device">v4</span><span class="pill bad testtag" id="testtag" hidden>TEST COPY</span></div>
       <div class="right"><button class="accbtn" id="accbtn" data-a="nav" data-v="settings" hidden></button><button class="sync" id="sync" data-a="nav" data-v="settings" title="Sync status"><span class="dot"></span><span id="synctxt">Starting…</span></button>
       <button class="themebtn bellbtn" id="bellbtn" data-ad="bell" aria-label="Notifications" title="Notifications" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span class="belln" hidden></span></button>
       <button class="themebtn langbtn" id="langbtn" data-a="lang" title="العربية" aria-label="التبديل إلى العربية" data-notr>ع</button>
@@ -3095,10 +3096,11 @@ function setSync(){
   else if(S.cloud==='off'){const w=waitCount();el.classList.add('busy');msg=w?`Reaching the server… · ${waitLabel()} waiting`:'Reaching the server…'} // 3.7: the network works, the server did not answer yet (it retries by itself)
   else if(S.cloud==='connecting'){el.classList.add('busy');msg='Connecting…'}
   else if(S.cloud==='full'){el.classList.add('err');msg='Cloud storage full'}
-  else if(waitCount()){el.classList.add('busy');msg=S.syncErr?`Server slow · ${waitLabel()} waiting, trying again`:'Saving to cloud…'}
+  else if(waitCount()&&S.syncErr&&S.syncErr.code==='resource_exhausted'){el.classList.add('busy');msg=`Saved on this device · ${waitLabel()} waiting, the server is at its limit`}
+  else if(waitCount()){el.classList.add(S.syncErr||S.flushing?'busy':'ok');msg=S.syncErr?`Server slow · ${waitLabel()} waiting, trying again`:S.flushing?'Saving to cloud…':'Saved on this device · sent every minute'}
   else if(S.pullFail>=2){el.classList.add('busy');msg='Saved · checking your other devices…'}
   else{el.classList.add('ok');msg='All answers synced'}
-  el.title=msg;t.textContent=innerWidth<560&&/^Offline · .+ waiting$/.test(msg)?`Offline · ${waitCount()} waiting`:innerWidth<560&&msg==='Offline · saved on this device'?'Offline':innerWidth<560&&/^Reaching the server/.test(msg)?'Connecting…':innerWidth<560&&/^Server slow/.test(msg)?`Saving · ${waitCount()} waiting`:innerWidth<560&&/^Saved · checking/.test(msg)?'Checking…':msg; // short on phones, full text on hover/Settings
+  el.title=msg;t.textContent=innerWidth<560&&/^Offline · .+ waiting$/.test(msg)?`Offline · ${waitCount()} waiting`:innerWidth<560&&msg==='Offline · saved on this device'?'Offline':innerWidth<560&&/^Reaching the server/.test(msg)?'Connecting…':innerWidth<560&&/^Server slow/.test(msg)?`Saving · ${waitCount()} waiting`:innerWidth<560&&/^Saved on this device · sent/.test(msg)?'Saved':innerWidth<560&&/^Saved on this device · .+ limit$/.test(msg)?`Saved · ${waitCount()} waiting`:innerWidth<560&&/^Saved · checking/.test(msg)?'Checking…':msg; // short on phones, full text on hover/Settings
 }
 function curLogDoc(){
   const day=dayKey(now());let c=S.cur;
@@ -3148,8 +3150,8 @@ function goalNow(){return {...GOAL_DEF,...(M.goals[M.goals.length-1]||{})}}
 const phoneApp=()=>{const B=window.MCQApp;return B&&typeof B.setReminders==='function'?B:null};
 // 3.7: reminders (phone, email, calendar) say what the Daily target card says: answers that carry on an older day's session count for that day
 function goalTodayN(){try{const t=goalDays().slice(-1)[0];return t&&t.k===dayKey(now())?t.n:0}catch(e){return 0}}
-function goalCountOut(day,n){const k=day+'|'+n;if(goalCountOut._k===k||goalCountOut._w===k)return;goalCountOut._w=k;clearTimeout(goalCountOut._t);
-  goalCountOut._t=setTimeout(()=>{if(!S.on||Cloud.mode!=='gas'||navigator.onLine===false||!ACC){goalCountOut._w='';return}gas('api_goalCount',day,n).then(()=>{goalCountOut._k=k}).catch(()=>{}).finally(()=>{goalCountOut._w=''})},15000)}
+function goalCountOut(day,n){const k=day+'|'+n;if(goalCountOut._k===k||goalCountOut._w===k)return;goalCountOut._w=k;if(goalCountOut._t)return;
+  goalCountOut._t=setTimeout(()=>{goalCountOut._t=null;const w=(goalCountOut._w||'').split('|');day=w[0]||day;n=+w[1]||n;if(!S.on||Cloud.mode!=='gas'||navigator.onLine===false||!ACC){goalCountOut._w='';return}const k=day+'|'+n;gas('api_goalCount',day,n).then(()=>{goalCountOut._k=k}).catch(()=>{}).finally(()=>{goalCountOut._w=''})},SAVE_MS)}
 function phoneRem(){try{const today=dayKey(now()),done=goalTodayN();if(M.att.length||(M.exAtt||[]).length)goalCountOut(today,done);const B=phoneApp();if(!B)return;const g=goalNow();
   const times=g.mail?(g.rem||[]).filter(Boolean).join(','):'',lang=typeof I18N!=='undefined'&&I18N.lang==='ar'?'ar':'en';
   const key=[times,g.n,done,today,lang].join('|');if(phoneRem._k===key)return;phoneRem._k=key;B.setReminders(times,+g.n||100,done,today,lang)}catch(e){console.warn('phone reminders',e)}}
@@ -3313,7 +3315,8 @@ function resetStep(n){
 function undoBanner(){const ms=undoLeft();if(!ms)return'';return`<div class="notice info undo-bar"><span>Progress was cleared at ${fmtDate(M.reset.at)}. <span id="undoleft">${fmtClock(ms)}</span> left to undo.</span><button class="btn sm pri" data-a="resetUndo">Undo start over</button></div>`}
 setInterval(()=>{const el=$('#undoleft');if(!el)return;const ms=undoLeft();if(ms)el.textContent=fmtClock(ms);else render()},1000);
 async function recordSession(meta){const d=curLogDoc();meta.upd=now();d.ss[meta.id]=(({id,dev,...m})=>m)(meta);d._size=(d._size||0)+260;d.updatedAt=now();M.sessions.set(meta.id,{...meta,dev:S.dev});await persistLog(d)}
-function scheduleFlush(ms=1500){clearTimeout(scheduleFlush._t);scheduleFlush._t=setTimeout(flush,ms);setSync()}
+function scheduleFlush(ms=SAVE_MS){const due=Date.now()+ms;if(scheduleFlush._t&&scheduleFlush._due<=due){setSync();return}
+  clearTimeout(scheduleFlush._t);scheduleFlush._due=due;scheduleFlush._t=setTimeout(()=>{scheduleFlush._t=null;flush()},ms);setSync()}
 async function flush(){
   if(S.on&&!S.flushing&&!S.pending.size&&(S.outbox||[]).length)flushOut();
   if(!S.on||S.flushing||!S.pending.size){setSync();return}
@@ -3474,9 +3477,10 @@ function qidsJoin(out,o,base){const w=qidsWin(o,base)||base;if(!w.qids)return;
 // the session in progress also lives in the cloud, so every device continues the same one
 function activeDoc(A){const{_submitting,rv,rsel,rvAt,sel,revealed,qShownAt,pausedAt,shelf,closed,closedV,...o}=A;return clone(isExam(A)?{...o,qAt:qShownAt}:o)}
 function activeLocal(w){const A=clone(w);A.sel=[];A.rv=null;if(isExam(A)){A.qShownAt=A.qShownAt||A.qAt||now();A.revealed=false;delete A.pausedAt;return A}A.qShownAt=now();A.revealed=!!A.ans[A.qids[A.idx]]&&A.cfg.feedback==='instant';if(S.view!=='quiz')A.pausedAt=now();return A}
-async function saveActive(A){if(A.pv){A.upd=now();await kvPut('active',A);return}A.upd=now();await kvPut('active',A);S.activeOut=activeDoc(A);kvPut('activeOut',S.activeOut);clearTimeout(saveActive._t);saveActive._t=setTimeout(syncActive,600)}
+async function saveActive(A){if(A.pv){A.upd=now();await kvPut('active',A);return}A.upd=now();await kvPut('active',A);S.activeOut=activeDoc(A);kvPut('activeOut',S.activeOut);if(S.sharedSid!==A.sid){S.sharedSid=A.sid;clearTimeout(saveActive._t);saveActive._t=setTimeout(()=>{saveActive._t=null;syncActive()},600)}
+  else if(!saveActive._t)saveActive._t=setTimeout(()=>{saveActive._t=null;syncActive()},SAVE_MS)}
 async function endActive(A){if(A.pv)return;S.doneSids=[...(S.doneSids||[]).filter(s=>s!==A.sid),A.sid].slice(-30);kvPut('doneSids',S.doneSids);
-  S.activeOut={sid:A.sid,startedAt:A.startedAt,ended:true,upd:now()};await kvPut('activeOut',S.activeOut);clearTimeout(saveActive._t);syncActive()}
+  S.activeOut={sid:A.sid,startedAt:A.startedAt,ended:true,upd:now()};await kvPut('activeOut',S.activeOut);clearTimeout(saveActive._t);saveActive._t=null;syncActive();scheduleFlush(300)}
 async function syncActive(boot){
   if(!S.on||!C().activeGet)return;if(S.activeBusy){S.activeAgain=true;return}S.activeBusy=true;
   if(S.activeOut&&S.activeOut.pv){S.activeOut=null;IDB.del('kv','activeOut').catch(()=>{})} // an Admin view preview stays on this device
@@ -3505,6 +3509,7 @@ function adoptActive_(w,boot){
   if(S.active&&S.active.pv&&w&&w.sid===S.active.sid)delete S.active.pv; // the same session is real elsewhere: it is real here too
   const A=S.active,done=new Set(S.doneSids||[]);
   if(w&&w.shelf){S.shelf=w.shelf.filter(x=>!sessClosed(x));kvPut('shelf',S.shelf)}
+  if(w&&!w.sid)w=null; // Version 4: marks only, no session
   if(A&&A.pv)return; // an Admin view preview on this device: the cloud is not touched
   // never drop an unfinished session the cloud has not kept: hand it over first, it is kept under "Other unfinished sessions"
   if(w&&A&&A.sid!==w.sid&&!A._submitting&&Object.keys(A.ans||{}).length&&!(w.shelf||[]).some(x=>x.sid===A.sid)){if(!S.activeOut){S.activeOut=activeDoc(A);setTimeout(syncActive,50)}return}
@@ -3540,7 +3545,8 @@ function adoptActive_(w,boot){
 }
 
 // every device shows its version; when the server has a newer one, say so and offer a reload
-const APP_VER=56;
+const APP_VER=57;
+const SAVE_MS=60000; // Version 4: answers, session sharing and the target count reach the server once a minute (and at once when it matters)
 async function verCheck(){if(Cloud.mode!=='gas'||!S.on)return;meLoad();try{const v=await gas('api_ver');if(v&&v.nt&&v.nt>(NOTES.nt||0))notesLoad();if(v&&v.ver>APP_VER){const el=$('#newver');el.innerHTML=`<span>A newer version (v${verName(v.ver)}) is available. This device has v${verName(APP_VER)}.</span><a href="${Cloud.via==='api'?'./':esc(v.url||'')}" target="${Cloud.via==='api'?'_self':'_top'}">Reload now</a>${inApp()?` <a href="${SITE_APK}" download="MCQ-Vault.apk" target="_blank" rel="noopener">Download the new app</a>`:''}`;el.hidden=false}}catch(e){}}
 
 /*ACCOUNTS-START*/
@@ -3913,7 +3919,7 @@ setTimeout(()=>{if(ERR.q.length)errSend()},15000);
 /* ----- free questions, then the activation code ----- */
 function trialUsed(){if(!ME||!ME.trial)return 0;return Math.max(ME.trial.used||0,(M.att?M.att.length:0)+(M.exAtt?M.exAtt.length:0))}
 function gateNeed(){if(isAdm()||!ME||!ME.trial||!ME.trial.on)return'';if(leaseBad())return'offline';if(ME.lock)return ME.lock;if(ME.act)return ME.sub&&ME.sub<Date.now()?'sub':'';return trialUsed()>=ME.trial.n?'trial':''}
-const verName=n=>n>=48?'3.'+(n-48):n>=47?'2.'+(n-46):''+n;
+const verName=n=>n>=57?(n===57?'4':'4.'+(n-57)):n>=48?'3.'+(n-48):n>=47?'2.'+(n-46):''+n;
 const GATE={busy:false,err:''};
 function gateCheck(){const k=gateNeed(),ov=$('#gateov');
   if(!k){if(ov)ov.remove();return false}
@@ -4772,17 +4778,30 @@ async function boot(){
   if(!M.goals.length&&(S.on||!Cloud.mode)){await writeGoal(GOAL_DEF,true);softRender()}
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&isExam(S.active)){S.active.away=(S.active.away||0)+1;kvPut('active',S.active)}if(document.hidden){flush();if(S.activeOut)syncActive()}else if(S.on){pull(false);syncActive()}});
   let LASTIN=Date.now(),IDLE_N=0;const idleFor=ms=>Date.now()-LASTIN>ms;['pointerdown','keydown','touchstart','wheel'].forEach(ev=>addEventListener(ev,()=>{const was=idleFor(120000);LASTIN=Date.now();if(was&&S.on&&!document.hidden){pull(false);syncActive()}},{passive:true,capture:true}));
-  setInterval(()=>{IDLE_N++;if(S.on&&!document.hidden&&(!idleFor(120000)||IDLE_N%4===0))syncActive()},15000);
+  setInterval(()=>{IDLE_N++;if(S.on&&!document.hidden&&(!idleFor(240000)||IDLE_N%4===0))syncActive()},SAVE_MS);
   addEventListener('pagehide',()=>flush());
   addEventListener('online',()=>{S.retry=0;S.outRetry=0;setSync();scheduleFlush(300);scheduleOut(1200);if(S.on){pull(false);syncActive();Focus.sync()}});
   addEventListener('offline',()=>setSync());
-  setInterval(()=>{if(S.pending.size&&!S.flushing)flush();else if((S.outbox||[]).length)flushOut()},45000);
+  setInterval(()=>{if(S.pending.size&&!S.flushing)flush();else if((S.outbox||[]).length)flushOut()},SAVE_MS);
   setInterval(()=>{if(S.on&&!document.hidden&&S.view!=='quiz'&&(!idleFor(120000)||IDLE_N%8===0))pull(false)},20000);
   setInterval(reconnect,20000);addEventListener('online',reconnect);
   setInterval(()=>{if(S.on&&!document.hidden)reconcile()},15*60000);
   try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
   if(S.on)setTimeout(reconcile,4000);
+  if(window.MV_MOVE_TO)setTimeout(moveOut,1500);
 }
+/* Version 4 move: opened at the old address -> send what is waiting, then continue at the new address with the same sign-in */
+async function moveOut(){
+  if(!window.MV_MOVE_TO||moveOut.busy)return;moveOut.busy=true;
+  try{const t0=Date.now();
+    if(ACC&&!S.on){reconnect();while(Date.now()-t0<15000&&!S.on)await new Promise(r=>setTimeout(r,400))}
+    if(S.on){scheduleFlush(0);scheduleOut(0);try{if(S.activeOut||S.active)await syncActive(true)}catch(e){}
+      while(Date.now()-t0<20000&&(S.pending.size||(S.outbox||[]).length||S.flushing||S.outBusy)){await new Promise(r=>setTimeout(r,400));if(!S.flushing&&S.pending.size)flush();if(!S.outBusy&&(S.outbox||[]).length)flushOut()}}
+    if(S.pending.size||(S.outbox||[]).length||(ACC&&!S.on)){moveOut.busy=false;setTimeout(moveOut,60000);return} // answers not sent yet: stay here (it keeps working) and try again
+    const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^mv-/.test(k)&&k!=='mv-api'&&k!=='mv-errq'&&!/-test$/.test(k))o[k]=localStorage.getItem(k)}
+    const enc=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    location.replace(window.MV_MOVE_TO+'#mvmove='+enc)}
+  catch(e){console.warn('move',e);moveOut.busy=false}}
 // opened without a connection: keep trying until the cloud answers, then upload what is waiting
 async function reconnect(){
   if(S.on||!Cloud.mode||S.reconnecting)return;S.reconnecting=true;
@@ -8244,6 +8263,36 @@ function tabMain(){return ctl()?CTL_MAIN:TAB_MAIN}
 function appBlocked(){return appView()==='admin'&&!!ACC&&!!ME&&!isAdm()}
 function adminOnlyPaint(){const m=$('#main');if(!m)return;$('#tabs').innerHTML='';
   m.innerHTML=`<div class="panel" style="max-width:520px;margin:40px auto;text-align:center"><h1>This app is for admins</h1><p>MV Admin manages MCQ Vault. To study, install and open the MCQ Vault app, or use the website.</p><div class="row" style="justify-content:center"><button class="btn pri" data-a="accOut">Sign out</button></div></div>`}
+/* ----- Version 4: the server dashboard (control panel). The new server counts its own use against its Cloudflare plan. ----- */
+const SRV={d:null,busy:false,err:'',t:0,open:false};
+async function srvLoad(force){if(SRV.busy||!S.on||!isAdm())return;if(!force&&Date.now()-SRV.t<10000)return;SRV.busy=true;
+  try{SRV.d=await gas('adm_server',{});SRV.err=''}catch(e){SRV.err=cleanErr(e)||'error'}SRV.busy=false;SRV.t=Date.now();const el=$('#cp-srv');if(el&&S.view==='panel')el.outerHTML=srvHTML()}
+setInterval(()=>{if(S.view==='panel'&&!document.hidden&&S.on)srvLoad()},15000);
+function srvN(n){n=+n||0;return n>=1e9?(n/1e9).toFixed(1)+' B':n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+' M':n>=1e4?Math.round(n/1e3)+' k':nf(Math.round(n))}
+function srvAt(t){if(!t)return'';const d=new Date(t),td=new Date();const hm=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});return d.toDateString()===td.toDateString()?hm:d.toLocaleDateString(undefined,{weekday:'short'})+' '+hm}
+function srvBar(lbl,used,lim,eta,per){const p=lim?Math.min(100,100*used/lim):0,c=p>=90?'#d0453c':p>=75?'#e07b20':p>=50?'#d9a21e':'#2e9d5b';
+  return`<div class="srvbar"><div class="spread small"><span><b>${lbl}</b></span><span data-notr>${srvN(used)} / ${srvN(lim)} · <b style="color:${c}">${p<1&&used?'<1':Math.round(p)}%</b></span></div>
+  <div style="height:9px;border-radius:5px;background:var(--line,#8883);overflow:hidden;margin:3px 0"><div style="height:100%;width:${p.toFixed(1)}%;background:${c}"></div></div>
+  <div class="small muted">${eta?`<span>At this pace it runs out at</span> <b data-notr>${srvAt(eta)}</b>`:`<span>${per==='day'?'Enough for today at this pace':'Enough for this month at this pace'}</span>`}</div></div>`}
+function srvSpark(mins){if(!mins||!mins.length)return'';const W=300,H=46,mx=Math.max(1,...mins.map(x=>x.req)),bw=W/60;
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%" height="${H}" preserveAspectRatio="none" role="img" aria-label="Calls per minute, last hour">${mins.slice(-60).map((x,i,a)=>{const h=Math.max(1,Math.round((H-2)*x.req/mx));
+    return`<rect x="${(60-a.length+i)*bw}" y="${H-h}" width="${Math.max(1,bw-1)}" height="${h}" fill="${x.err?'#d0453c':'#3b82c4'}"><title>${new Date(x.m*60000).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}: ${x.req} calls, ${x.avg} ms average, ${x.max} ms slowest${x.err?', '+x.err+' errors':''}</title></rect>`}).join('')}</svg>`}
+function srvHTML(){const d=SRV.d;if(!d&&!SRV.busy&&S.on)setTimeout(()=>srvLoad(true),0);
+  if(!d)return`<div class="panel" id="cp-srv"><h3>Server</h3><p class="small muted">${SRV.err?'Could not load: <span data-notr>'+esc(SRV.err)+'</span>':S.on?'Loading…':'Needs an internet connection.'}</p></div>`;
+  if(d.google)return`<div class="panel" id="cp-srv"><h3>Server</h3><p class="small muted">MCQ Vault runs on Google right now. The use counters, alerts and safety mode work on the new server.</p></div>`;
+  const L=d.limits||{},U=d.used||{},E=d.eta||{},lv=d.live||{},free=d.plan==='free',top=Math.max(d.pct.rw||0,d.pct.req||0,d.pct.rr||0);
+  const tc=top>=90?'bad':top>=50?'warn':'ok';
+  return`<div class="panel" id="cp-srv"><div class="spread"><h3>Server <span class="pill ${free?tc:'ok'}" style="vertical-align:middle">${free?'Free plan':'$5 plan'}</span>${d.safe?' <span class="pill bad" style="vertical-align:middle">Safety mode: only answers are saved</span>':''}</h3><button class="btn sm" data-cp="srv">${SRV.open?'Less':'More'}</button></div>
+  ${d.safe?`<div class="notice bad small">The server is above 95% of a free daily limit, so only answers are stored now. If the limit is reached, students keep studying and their answers stay on their devices until <b data-notr>${srvAt(d.resetAt)}</b>, or until the plan is upgraded to $5 (Cloudflare dashboard: Workers &amp; Pages, Plans).</div>`:top>=50&&free?`<div class="notice warn small">More than half of a free daily limit is used. The $5 plan has no daily limit (Cloudflare dashboard: Workers &amp; Pages, Plans).</div>`:''}
+  <div class="tiles" style="margin:6px 0 10px">${cpTile(nf(lv.active5||0),'Studying now','different students, last 5 min','data-cp="srv"')}${cpTile(nf(lv.perMin||0),'Calls this minute','to the server','data-cp="srv"')}${cpTile((lv.avgMs||0)+' ms','Average response','last 15 min, slowest '+nf(lv.maxMs||0)+' ms','data-cp="srv"')}${cpTile(nf(lv.err60||0),'Errors','last hour','data-cp="srv"')}</div>
+  <p class="small muted" style="margin:0 0 6px">${free?'Today (the free limits count from 3 AM Baghdad time to 3 AM)':'This month (included in $5)'} · <span>counting restarts</span> <span data-notr>${srvAt(d.resetAt)}</span></p>
+  ${srvBar('Saves',U.rw,L.rw,E.rw,d.per)}${srvBar('Requests',U.req,L.req,E.req,d.per)}${srvBar('Database reads',U.rr,L.rr,E.rr,d.per)}
+  ${d.cost!=null?`<p class="small"><span>Cost so far this month:</span> <b data-notr>$${(+d.cost).toFixed(2)}</b></p>`:''}
+  <p class="small muted" style="margin:10px 0 2px">Calls per minute, last hour (red = errors)</p>${srvSpark(d.mins)}
+  ${SRV.open?`<div class="small" style="margin-top:8px"><p><span>Database size:</span> <b data-notr>${(d.store/1048576).toFixed(1)} MB</b> <span>of</span> <span data-notr>${srvN(L.store/1048576)} MB</span> · <span>Server running since</span> <span data-notr>${srvAt(d.born)}</span> · <span>Studying in the last 15 min:</span> <b data-notr>${nf(lv.active15||0)}</b></p>
+    <p><span>Alerts sent ${free?'today':'this month'}:</span> <span data-notr>${(d.alerts||[]).length?d.alerts.map(x=>x+'%').join(', '):'none'}</span>. <span>Alerts go to every admin (bell and email) at 50, 75 and 90%; at 95% safety mode starts by itself.</span></p>
+    <table class="small" style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">Day (UTC)</th><th style="text-align:right">Saves</th><th style="text-align:right">Requests</th><th style="text-align:right">Reads</th><th style="text-align:right">Errors</th></tr>${(d.days||[]).slice(0,10).map(x=>`<tr data-notr><td>${esc(x.day)}</td><td style="text-align:right">${srvN(x.rw)}</td><td style="text-align:right">${srvN(x.req)}</td><td style="text-align:right">${srvN(x.rr)}</td><td style="text-align:right">${nf(x.err||0)}</td></tr>`).join('')}</table></div>`:''}
+  <p class="small muted" style="margin:6px 0 0"><span>Updated</span> <span data-notr>${srvAt(SRV.t||d.now)}</span>, <span>every 15 seconds while this page is open.</span></p></div>`}
 const CP={d:null,busy:false,err:'',auto:null,autoBusy:false,autoTried:0};
 async function cpLoad(force){if(CP.busy||(!force&&CP.d))return;if(!S.on){CP.err='offline';return}CP.busy=true;CP.err='';
   try{CP.d=await gas('adm_panel',{})}catch(e){CP.err=cleanErr(e)||'error'}CP.busy=false;if(S.view==='panel')softRender()}
@@ -8258,6 +8307,7 @@ const Panel={view(){
   <p class="muted small" style="max-width:76ch">Manage MCQ Vault here. Nothing on this side is studying: no sessions, scores, statistics, wrong bank or daily target. ${appView()?'To study, use the MCQ Vault app with the same username.':'To study, switch to Student view with the button at the top.'}</p>
   ${CP.err?`<div class="notice bad">${CP.err==='offline'?'The control panel needs an internet connection.':'Could not load: <span data-notr>'+esc(CP.err)+'</span>'} <button class="linkbtn" data-cp="reload">Try again</button></div>`:''}
   <div class="row" style="margin:8px 0 14px"><input type="search" id="cpq" placeholder="Search all questions of every book" aria-label="Search all questions" style="flex:1;min-width:200px"><button class="btn pri" data-cp="find">Search</button></div>
+  ${srvHTML()}
   <h3 style="margin:6px 0">Needs you</h3>
   <div class="tiles">
     ${cpTile(nf(repN()),'Reports waiting','reports and checker fixes','data-cp="adm" data-t="rep"')}
@@ -8356,7 +8406,8 @@ async function rejGo(d){const why=(d.why||(($('#rej-why')||{}).value||'')).trim(
     else{const res=await gas('adm_rep',{id:d.k,rej:1,why});const L=Admin.A.reps||[],i=L.findIndex(x=>x.id===d.k);if(i>=0&&res.r)L[i]=res.r}
     toast('Thank you. The checker will read your reason.');render()}catch(e){toast('Could not send: '+cleanErr(e))}}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-cp]');if(!el||el.disabled)return;e.preventDefault();const k=el.dataset.cp,d=el.dataset;{const dt=el.closest('#autopanel details');if(dt)Admin.A.autoOpen=dt.dataset.g}
-  if(k==='reload'){CP.d=null;CP.err='';cpLoad(true);return}
+  if(k==='reload'){CP.d=null;CP.err='';cpLoad(true);srvLoad(true);return}
+  if(k==='srv'){SRV.open=!SRV.open;const el=$('#cp-srv');if(el)el.outerHTML=srvHTML();return}
   if(k==='go')return go(d.v);
   if(k==='adm'){Admin.A.tab=d.t;return go('admin')}
   if(k==='find'){QA.q=(($('#cpq')||{}).value||'').trim();QA.n=30;return go('qall')}
