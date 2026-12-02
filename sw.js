@@ -1,7 +1,7 @@
 // MCQ Vault offline copy: keeps the app on this device so it opens with no internet.
 // The page itself is fetched fresh when online (so updates arrive), and taken from this cache when offline.
 // Calls to the Apps Script server are never cached: they go straight to the network.
-const CACHE = 'mcqvault-app-v49a';
+const CACHE = 'mcqvault-app-v49b';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 const LIBS = ['https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js',
   'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js',
@@ -24,6 +24,7 @@ function timeout(ms) { return new Promise((_, rej) => setTimeout(() => rej(new E
 self.addEventListener('fetch', e => {
   const req = e.request, url = new URL(req.url);
   if (req.method !== 'GET') return;
+  if (/\.apk$|^\/(app|admin-app)\/?$/.test(url.pathname)) return; // app downloads: never cached, never stored as the page
   if (/(^|\.)script\.google\.com$|script\.googleusercontent\.com$/.test(url.hostname)) return;
   const page = req.mode === 'navigate' || (url.origin === location.origin && /\/(index\.html)?$/.test(url.pathname));
   if (page) {

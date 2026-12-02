@@ -4602,7 +4602,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-ad=bookGo
 
 /* ---- 17 Nov: opened in a browser: study here, or download the Android app */
 const isIOS=()=>/iPhone|iPad|iPod/i.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const SITE_APK='https:\x2f\x2fmtjsam2006-oss.github.io\x2fmcq-vault\x2fMCQ-Vault.apk'; // 3.7: the app file lives on the website itself (no Google Drive page)
+const SITE_APK='https:\x2f\x2fmcqvault.net\x2fMCQ-Vault.apk'; // 3.7: the app file lives on the website itself (no Google Drive page)
 function apkLink(st){return st&&st.apk?SITE_APK:''} // shown when Admin > Settings has an app link; the file itself always comes from the website
 async function appChoice(){if(inApp()||S.appAsked||window.MV_TEST)return;S.appAsked=1;
   try{if(localStorage.getItem('mv-noapp'))return}catch(e){}
