@@ -448,7 +448,7 @@ body.role-user [data-a="delBook"],body.role-user [data-a="depBack"],body.role-us
 <header class="top">
   <div class="top-in">
     <div class="brandrow">
-      <div class="brand"><button class="backbtn" id="backbtn" data-a="back" aria-label="Back" title="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mark bulb mvmark"><svg viewBox="0 0 512 512" width="28" height="28" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#141821"/><rect x="34" y="34" width="444" height="444" rx="94" fill="none" stroke="#F2B544" stroke-width="14"/><rect x="58" y="58" width="396" height="396" rx="72" fill="none" stroke="#F2B544" stroke-width="4" opacity=".8"/><g transform="translate(62 80) scale(.74)" fill="none" stroke="#F2B544" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M96 352V176l78 110 78-110v176"/><path d="M304 184l54 168 100-212"/></g></svg></span><span class="brandname">MCQ Vault</span><span class="appver" id="appver" title="App version on this device">v4</span><span class="pill bad testtag" id="testtag" hidden>TEST COPY</span></div>
+      <div class="brand"><button class="backbtn" id="backbtn" data-a="back" aria-label="Back" title="Back" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="mark bulb mvmark"><svg viewBox="0 0 512 512" width="28" height="28" aria-hidden="true"><rect width="512" height="512" rx="120" fill="#141821"/><rect x="34" y="34" width="444" height="444" rx="94" fill="none" stroke="#F2B544" stroke-width="14"/><rect x="58" y="58" width="396" height="396" rx="72" fill="none" stroke="#F2B544" stroke-width="4" opacity=".8"/><g transform="translate(62 80) scale(.74)" fill="none" stroke="#F2B544" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"><path d="M96 352V176l78 110 78-110v176"/><path d="M304 184l54 168 100-212"/></g></svg></span><span class="brandname">MCQ Vault</span><span class="appver" id="appver" title="App version on this device">v4.1</span><span class="pill bad testtag" id="testtag" hidden>TEST COPY</span></div>
       <div class="right"><button class="accbtn" id="accbtn" data-a="nav" data-v="settings" hidden></button><button class="sync" id="sync" data-a="nav" data-v="settings" title="Sync status"><span class="dot"></span><span id="synctxt">Starting…</span></button>
       <button class="themebtn bellbtn" id="bellbtn" data-ad="bell" aria-label="Notifications" title="Notifications" hidden><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.300 21a1.940 1.940 0 0 0 3.400 0"/></svg><span class="belln" hidden></span></button>
       <button class="themebtn langbtn" id="langbtn" data-a="lang" title="العربية" aria-label="التبديل إلى العربية" data-notr>ع</button>
@@ -597,7 +597,7 @@ const I18N=(()=>{
 "Switched off":"موقوف",
 "Press":"اضغط",
 "Manage":"إدارة",
-"on an account to make its activation code, set a new password or recovery word, sign it out, or switch it off. A code works once, for that account, on one device. A new code moves the account to another device.":"على أي حساب لإنشاء رمز تفعيله، أو تعيين كلمة مرور أو كلمة استرداد جديدة، أو تسجيل خروجه، أو إيقافه. الرمز يعمل مرة واحدة، لذلك الحساب، وعلى جهاز واحد. الرمز الجديد ينقل الحساب إلى جهاز آخر.",
+"on an account to make its activation code, set a new password or recovery word, sign it out, or switch it off. A code works once, for that account. An account works on one device at a time: signing in on another device signs the other one out.":"على أي حساب لإنشاء رمز تفعيله، أو تعيين كلمة مرور أو كلمة استرداد جديدة، أو تسجيل خروجه، أو إيقافه. الرمز يعمل مرة واحدة، لذلك الحساب. يعمل الحساب على جهاز واحد في كل مرة: الدخول من جهاز آخر يُخرج الجهاز الأول.",
 "No accounts match.":"لا توجد حسابات مطابقة.",
 "Code":"الرمز",
 "main admin":"المشرف الرئيسي",
@@ -1726,6 +1726,7 @@ const I18N=(()=>{
 "Correct letter(s)":"الحرف (الحروف) الصحيح",
 "Need at least two options and a correct letter that exists":"يلزم خياران على الأقل وحرف صحيح موجود",
 "Saved":"تم الحفظ",
+"Synced":"تمت المزامنة",
 "Rename":"إعادة تسمية",
 "Book name":"اسم الكتاب",
 "The book's files go to your Google Drive bin, where they can be recovered for 30 days.":"تذهب ملفات الكتاب إلى سلة المحذوفات في Google Drive، حيث يمكن استعادتها خلال 30 يومًا.",
@@ -2161,7 +2162,7 @@ const I18N=(()=>{
 "This app is for admins":"هذا التطبيق للمشرفين",
 "MV Admin manages MCQ Vault. To study, install and open the MCQ Vault app, or use the website.":"تطبيق MV Admin لإدارة MCQ Vault. للدراسة، ثبّت تطبيق MCQ Vault وافتحه، أو استخدم الموقع.",
 "Reaching the server…":"جارٍ الوصول إلى الخادم…",
-"Saved · checking your other devices…":"محفوظ · جارٍ التحقق من أجهزتك الأخرى…",
+"Saved · checking for updates…":"محفوظ · جارٍ التحقق من التحديثات…",
 "Waiting for the question…":"بانتظار السؤال…",
 "Take it out of this session":"أخرجه من هذه الجلسة",
 "Not answered yet. Choose an answer and press Submit to answer it now.":"لم تتم الإجابة بعد. اختر إجابة واضغط إرسال للإجابة الآن.",
@@ -2172,6 +2173,17 @@ const I18N=(()=>{
 "Add warning":"إضافة تنبيه",
 "Edit warning":"تعديل التنبيه",
 "Note to the checker":"ملاحظة للمدقق",
+"Contact us to activate your account":"تواصل معنا لتفعيل حسابك",
+"Contact us":"تواصل معنا",
+"One device at a time":"جهاز واحد في كل مرة",
+"Your account works on any phone, tablet, browser or the app, one at a time. Signing in on another device signs out the one before. Your answers are always kept.":"يعمل حسابك على أي هاتف أو جهاز لوحي أو متصفح أو التطبيق، جهازًا واحدًا في كل مرة. الدخول من جهاز آخر يُخرج الجهاز السابق. إجاباتك محفوظة دائمًا.",
+"Type the activation code an admin made for your account. The code works once.":"اكتب رمز التفعيل الذي أنشأه المشرف لحسابك. الرمز يعمل مرة واحدة.",
+"Message about activation (shown on the Subscription tab and when the free questions are finished, with the contact logos from Help contacts below)":"رسالة التفعيل (تظهر في تبويب الاشتراك وعند انتهاء الأسئلة المجانية، مع شعارات التواصل من معلومات المساعدة تحتها)",
+"Note to the checker ✓":"ملاحظة للمدقق ✓",
+"About this question only. The checker reads it on its next run (or right away after Check now) and says what it did. Nothing changes until you approve a fix.":"عن هذا السؤال فقط. يقرؤها المدقق في جولته التالية (أو فورًا بعد «افحص الآن») ويذكر ما فعله. لا يتغير شيء حتى توافق على إصلاح.",
+"Remove the note":"احذف الملاحظة",
+"Save the note":"احفظ الملاحظة",
+"This question has no book.":"هذا السؤال ليس له كتاب.",
 "Notes to the checker":"ملاحظات للمدقق",
 "Search books in the Depository":"ابحث في كتب المستودع",
 "One code works on one device":"الرمز يعمل على جهاز واحد",
@@ -2544,6 +2556,14 @@ const I18N=(()=>{
 "Save an email address for the reminders first.":"احفظ عنوان بريد للتذكيرات أولًا.",
 "Copying the data":"نسخ البيانات",
 "signed_out":"تم تسجيل الخروج",
+"This account was signed in on another device, so this device was signed out. Your answers here were saved.":"تم الدخول إلى هذا الحساب من جهاز آخر، لذلك سُجّل خروج هذا الجهاز. إجاباتك هنا محفوظة.",
+"This account was signed in on another device, so this device was signed out. Some answers are still waiting here and will be sent after you sign in again.":"تم الدخول إلى هذا الحساب من جهاز آخر، لذلك سُجّل خروج هذا الجهاز. بعض الإجابات ما زالت بانتظار الإرسال وستُرسل بعد أن تسجّل الدخول مجددًا.",
+"Signed in on a new device {} time in the last 7 days, last on {}":"تم الدخول من جهاز جديد مرة واحدة ({1}) خلال آخر 7 أيام، آخرها {2}",
+"Signed in on a new device {} times in the last 7 days, last on {}":"تم الدخول من جهاز جديد {1} مرات خلال آخر 7 أيام، آخرها {2}",
+". Each time the other device was signed out.":". في كل مرة سُجّل خروج الجهاز الآخر.",
+"Many changes can mean the account is shared.":"كثرة التغيير قد تعني أن الحساب مشترك.",
+"Signed in on a new device often: the account may be shared":"دخول متكرر من أجهزة جديدة: قد يكون الحساب مشتركًا",
+"New device ×{}":"جهاز جديد ×{1}",
 "rate_limited":"بلغت حد الاستخدام",
 "Failed to fetch":"تعذّر الاتصال",
 "Network error":"خطأ في الشبكة",
@@ -2771,18 +2791,25 @@ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>app
 const IDB={db:null,ok:false,
   open(){return new Promise(res=>{try{const r=indexedDB.open('mcq-vault'+accDb(),1);
     r.onupgradeneeded=()=>{const d=r.result;for(const s of['kv','chunks','logs','jobs'])if(!d.objectStoreNames.contains(s))d.createObjectStore(s)};
-    r.onsuccess=()=>{this.db=r.result;this.ok=true;res(true)};r.onerror=()=>res(false);r.onblocked=()=>res(false);}catch(e){res(false)}})},
-  req(store,mode,fn){if(!this.ok)return Promise.resolve(undefined);return new Promise((res,rej)=>{try{const t=this.db.transaction(store,mode);const q=fn(t.objectStore(store));t.oncomplete=()=>res(q&&'result'in q?q.result:undefined);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})},
+    r.onsuccess=()=>{const d=r.result;this.db=d;this.ok=true;d.onclose=()=>{if(this.db===d)this.ok=false};d.onversionchange=()=>{try{d.close()}catch(e){}if(this.db===d)this.ok=false};res(true)};r.onerror=()=>res(false);r.onblocked=()=>res(false);}catch(e){res(false)}})},
+  // 4.1: Android can close the storage under the app (background, low memory): open it again and try once more
+  closing(e){return !!e&&(e.name==='InvalidStateError'||/clos(ing|ed)/i.test(String(e.message||e)))},
+  reopen(){if(!this._re)this._re=this.open().finally(()=>{this._re=null});return this._re},
+  retry(run){const pre=!this.ok&&this.db?this.reopen():Promise.resolve();return pre.then(run).catch(e=>{if(!this.closing(e))throw e;return this.reopen().then(run)})},
+  req(store,mode,fn){return this.retry(()=>this.req0(store,mode,fn))},
+  req0(store,mode,fn){if(!this.ok)return Promise.resolve(undefined);return new Promise((res,rej)=>{try{const t=this.db.transaction(store,mode);const q=fn(t.objectStore(store));t.oncomplete=()=>res(q&&'result'in q?q.result:undefined);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})},
   get(s,k){return this.req(s,'readonly',o=>o.get(k)).catch(()=>undefined)},
   put(s,k,v){return this.req(s,'readwrite',o=>o.put(v,k))},
   del(s,k){return this.req(s,'readwrite',o=>o.delete(k)).catch(()=>{})},
   clear(s){return this.req(s,'readwrite',o=>o.clear()).catch(()=>{})},
   // read and write one record in a single transaction, so two open tabs cannot overwrite each other
-  merge(s,k,fn){if(!this.ok)return Promise.resolve(undefined);return new Promise((res,rej)=>{try{const t=this.db.transaction(s,'readwrite');const o=t.objectStore(s);let out;const g=o.get(k);
+  merge(s,k,fn){return this.retry(()=>this.merge0(s,k,fn))},
+  merge0(s,k,fn){if(!this.ok)return Promise.resolve(undefined);return new Promise((res,rej)=>{try{const t=this.db.transaction(s,'readwrite');const o=t.objectStore(s);let out;const g=o.get(k);
     g.onsuccess=()=>{out=fn(g.result);if(out!==undefined)o.put(out,k)};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})},
   async all(s){if(!this.ok)return[];try{const[keys,vals]=await Promise.all([this.req(s,'readonly',o=>o.getAllKeys()),this.req(s,'readonly',o=>o.getAll())]);return keys.map((k,i)=>[k,vals[i]])}catch(e){console.warn('idb all',s,e);try{return await this.walk(s)}catch(e2){IDB.lastErr=String((e2&&e2.message)||e2);return[]}}},
   // one record at a time: a single getAll of a big store (books with pictures) can fail on phones, and then every book looked new each time the app opened
-  walk(s){if(!this.ok)return Promise.resolve([]);return new Promise((res,rej)=>{const out=[];try{const t=this.db.transaction(s,'readonly'),c=t.objectStore(s).openCursor();c.onsuccess=()=>{const k=c.result;if(k){out.push([k.key,k.value]);k.continue()}};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})}
+  walk(s){return this.retry(()=>this.walk0(s))},
+  walk0(s){if(!this.ok)return Promise.resolve([]);return new Promise((res,rej)=>{const out=[];try{const t=this.db.transaction(s,'readonly'),c=t.objectStore(s).openCursor();c.onsuccess=()=>{const k=c.result;if(k){out.push([k.key,k.value]);k.continue()}};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)}catch(e){rej(e)}})}
 };
 const kvGet=k=>IDB.get('kv',k);
 const kvPut=(k,v)=>IDB.put('kv',k,v).catch(()=>{});
@@ -3013,7 +3040,7 @@ function derive(){M.qs.clear();for(const r of M.att)applyAtt(r)}
    - "claude": the claude.ai artifact, data in the artifact's database
    Every call rejects with {code,message}. */
 const Cloud={mode:null,ai:false,info:null};
-const gas=(fn,...args)=>S.dead?Promise.reject({code:'unavailable',message:'Restart needed'}):Cloud.via==='api'?apiCall(fn,args):new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>{const m=(e&&e.message)||String(e);if(/need_code/.test(m)){gateFromServer();return rej({code:'locked',message:'activation needed'})}if(/signed_out/.test(m)){accLost();return rej({code:'signed_out',message:'signed out'})}rej({code:/rate_limited/.test(m)?'rate_limited':/quota|Service invoked too many times/i.test(m)?'resource_exhausted':'unavailable',message:m})}).acc_call(ACC?ACC.t:'',fn,args));
+const gas=(fn,...args)=>S.dead?Promise.reject({code:'unavailable',message:'Restart needed'}):Cloud.via==='api'?apiCall(fn,args):new Promise((res,rej)=>google.script.run.withSuccessHandler(res).withFailureHandler(e=>{const m=(e&&e.message)||String(e);if(/need_code/.test(m)){gateFromServer();return rej({code:'locked',message:'activation needed'})}if(/moved_out/.test(m)){movedOut();return rej({code:'signed_out',message:'signed out'})}if(/signed_out/.test(m)){accLost();return rej({code:'signed_out',message:'signed out'})}rej({code:/rate_limited/.test(m)?'rate_limited':/quota|Service invoked too many times/i.test(m)?'resource_exhausted':'unavailable',message:m})}).acc_call(ACC?ACC.t:'',fn,args));
 /* The installable offline copy (and a saved file) has no google.script.run: it reaches the same Apps Script
    through a second deployment ("Who has access: Anyone") that answers only calls carrying this device's secret key. */
 const API_CFG_KEY='mv-api';
@@ -3030,7 +3057,7 @@ async function apiCall1(fn,args){
   try{res=await fetch(c.u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:c.k||undefined,tok:ACC&&ACC.t||undefined,fn,args}),redirect:'follow',signal:ctl?ctl.signal:undefined})}
   catch(e){throw{code:'offline',message:'network: '+((e&&e.message)||e)}}finally{clearTimeout(t)}
   let j;try{j=await res.json()}catch(e){throw{code:'unavailable',message:'the server reply was not readable ('+res.status+')'}}
-  if(!j||!j.ok){const m=String((j&&j.error)||'error');if(/need_code/.test(m)){gateFromServer();throw{code:'locked',message:'activation needed'}}if(/signed_out/.test(m)){accLost();throw{code:'signed_out',message:'signed out'}}throw{code:/bad_key/.test(m)?'revoked':/rate_limited/.test(m)?'rate_limited':/quota|too many times/i.test(m)?'resource_exhausted':'unavailable',message:m}}
+  if(!j||!j.ok){const m=String((j&&j.error)||'error');if(/need_code/.test(m)){gateFromServer();throw{code:'locked',message:'activation needed'}}if(/moved_out/.test(m)){movedOut();throw{code:'signed_out',message:'signed out'}}if(/signed_out/.test(m)){accLost();throw{code:'signed_out',message:'signed out'}}throw{code:/bad_key/.test(m)?'revoked':/rate_limited/.test(m)?'rate_limited':/quota|too many times/i.test(m)?'resource_exhausted':'unavailable',message:m}}
   return j.r===null?undefined:j.r}
 // an error that only means "no connection right now" (worth keeping the change and trying again later)
 const isNetErr=e=>navigator.onLine===false||!!e&&(e.code==='offline'||(/network|HTTP 0|failed to fetch|load failed|timed? ?out|connection|offline|aborted/i.test(e.message||'')&&!/^(Exception|Error):/.test(e.message||'')));
@@ -3098,8 +3125,10 @@ function setSync(){
   else if(S.cloud==='full'){el.classList.add('err');msg='Cloud storage full'}
   else if(waitCount()&&S.syncErr&&S.syncErr.code==='resource_exhausted'){el.classList.add('busy');msg=`Saved on this device · ${waitLabel()} waiting, the server is at its limit`}
   else if(waitCount()){el.classList.add(S.syncErr||S.flushing?'busy':'ok');msg=S.syncErr?`Server slow · ${waitLabel()} waiting, trying again`:S.flushing?'Saving to cloud…':'Saved on this device · sent every minute'}
-  else if(S.pullFail>=2){el.classList.add('busy');msg='Saved · checking your other devices…'}
+  else if(S.pullFail>=2){el.classList.add('busy');msg='Saved · checking for updates…'}
   else{el.classList.add('ok');msg='All answers synced'}
+  let adm=true;try{adm=isAdm()}catch(e){}
+  if(!adm){const sy=msg==='All answers synced'||/^Saved · checking/.test(msg);el.className='sync '+(sy?'ok':'busy');msg=sy?'Synced':'Saved'} // 4.1: Mohammed: students see only Saved / Synced
   el.title=msg;t.textContent=innerWidth<560&&/^Offline · .+ waiting$/.test(msg)?`Offline · ${waitCount()} waiting`:innerWidth<560&&msg==='Offline · saved on this device'?'Offline':innerWidth<560&&/^Reaching the server/.test(msg)?'Connecting…':innerWidth<560&&/^Server slow/.test(msg)?`Saving · ${waitCount()} waiting`:innerWidth<560&&/^Saved on this device · sent/.test(msg)?'Saved':innerWidth<560&&/^Saved on this device · .+ limit$/.test(msg)?`Saved · ${waitCount()} waiting`:innerWidth<560&&/^Saved · checking/.test(msg)?'Checking…':msg; // short on phones, full text on hover/Settings
 }
 function curLogDoc(){
@@ -3428,7 +3457,7 @@ async function ensureChunks(){
     done+=ids.length;S.dl=`Downloading questions ${Math.min(done,total)}/${total}`;setSync()}};
   await Promise.all(Cloud.mode==='gas'?[worker(),worker(),worker()]:[worker(),worker(),worker(),worker()]);
   S.dl=null;S.ensuring=false;rebuildQ();setSync();if(S.view==='quiz'&&S.qWait){S.qWait=0;render()}else softRender();
-  if(S.idbBad&&!S.idbTold){S.idbTold=1;toast('This device has no room to keep your books, so they download again each time. Free some space on the device.',9000);errNote('Storage: '+S.idbBad+' question blocks could not be kept on this device','store '+(IDB.lastErr||''),'')}
+  if(S.idbBad&&!S.idbTold){S.idbTold=1;const full=/quota|space|full|disk/i.test(IDB.lastErr||'');if(full)toast('This device has no room to keep your books, so they download again each time. Free some space on the device.',9000);errNote('Storage: '+S.idbBad+' question blocks could not be kept on this device'+(full?'':' this time (they download again)'),'store '+(IDB.lastErr||''),'')}
   else if(!S.idbBad)kvPut('chunkN',M.chunks.size);
 }
 async function verifyCloud(){
@@ -3545,7 +3574,7 @@ function adoptActive_(w,boot){
 }
 
 // every device shows its version; when the server has a newer one, say so and offer a reload
-const APP_VER=57;
+const APP_VER=58;
 const SAVE_MS=60000; // Version 4: answers, session sharing and the target count reach the server once a minute (and at once when it matters)
 async function verCheck(){if(Cloud.mode!=='gas'||!S.on)return;meLoad();try{const v=await gas('api_ver');if(v&&v.nt&&v.nt>(NOTES.nt||0))notesLoad();if(v&&v.ver>APP_VER){const el=$('#newver');el.innerHTML=`<span>A newer version (v${verName(v.ver)}) is available. This device has v${verName(APP_VER)}.</span><a href="${Cloud.via==='api'?'./':esc(v.url||'')}" target="${Cloud.via==='api'?'_self':'_top'}">Reload now</a>${inApp()?` <a href="${SITE_APK}" download="MCQ-Vault.apk" target="_blank" rel="noopener">Download the new app</a>`:''}`;el.hidden=false}}catch(e){}}
 
@@ -3585,7 +3614,10 @@ async function authOpen(mode){
   catch(e){AUTH.st=null;AUTH.err=navigator.onLine===false||isNetErr(e)?'No internet connection. Connect once to sign in; after that MCQ Vault opens on this device even offline.':cleanErr(e)}
   authPaint()}
 // the server no longer knows this device's sign-in (password reset, or "sign out on every device")
-function accLost(){if(S.authLost||$('#authov'))return;S.authLost=true;AUTH.prevUser=ACC&&ACC.u;authOpen('in')}
+function accLost(note){if(S.authLost||$('#authov'))return;S.authLost=true;AUTH.prevUser=ACC&&ACC.u;Promise.resolve(authOpen('in')).then(()=>{if(note){AUTH.ok=note;authPaint()}})}
+// 4.1 one device at a time: this account was signed in on another device. The answers still waiting here are sent first (the server still takes them), then this device signs out.
+function movedOut(){if(S.movedOut||S.authLost)return;S.movedOut=true;(async()=>{try{for(let i=0;i<3&&S.pending.size;i++){while(S.flushing)await new Promise(r=>setTimeout(r,100));await flush()}}catch(e){}
+  accLost(S.pending.size?'This account was signed in on another device, so this device was signed out. Some answers are still waiting here and will be sent after you sign in again.':'This account was signed in on another device, so this device was signed out. Your answers here were saved.')})()}
 function authField(id,label,type,o={}){return`<label class="field"><span>${label}</span><input id="${id}" type="${type}" ${o.ac?`autocomplete="${o.ac}"`:''} ${o.v!=null?`value="${esc(o.v)}"`:''} autocapitalize="none" spellcheck="false" ${o.ph?`placeholder="${esc(o.ph)}"`:''}></label>${o.hint?`<p class="muted small">${o.hint}</p>`:''}`}
 function authPaint(msg){
   let ov=$('#authov');if(!ov){ov=document.createElement('div');ov.id='authov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Sign in');document.body.appendChild(ov)}
@@ -3640,7 +3672,7 @@ function authDone(r){
   if(AUTH.booted&&(S.dead||before&&r.u!==before)){memWipe();AUTH.switchTo=r.n||r.u;authPaint();setTimeout(accReload,300);return} // another person: open their library fresh
   const ov=$('#authov');if(ov)ov.remove();
   if(AUTH.done){AUTH.booted=true;S.bootUser=r.u;const d=AUTH.done;AUTH.done=null;d(true);return}
-  S.authLost=false;AUTH.prevUser=null;S.retry=0;toast('Signed in. Uploading what was waiting…');meBoot();meLoad();
+  S.authLost=false;S.movedOut=false;AUTH.prevUser=null;S.retry=0;toast('Signed in. Uploading what was waiting…');meBoot();meLoad();
   if(S.on){scheduleFlush(200);scheduleOut(800);pull(false);syncActive()}else reconnect()}
 function accReload(){reloadWatch();const u=ACC&&ACC.url;try{if(u&&hasGsr()){window.open(u,'_top');return}}catch(e){}try{location.reload()}catch(e){}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-auth-lang]');if(!b)return;I18N.set(I18N.lang==='ar'?'en':'ar');b.textContent=I18N.lang==='ar'?'English':'العربية'});
@@ -3942,12 +3974,12 @@ function gatePaint(k){let ov=$('#gateov');if(!ov){ov=document.createElement('div
     ${k==='device'?`<p>This account is activated on another device. Each account works on one device.</p><p class="muted small">To use it on this device, ask an admin for a new activation code and type it here. The other device is then signed out.</p>`
       :`<p><span>Your ${nf(ME.trial.n)} free questions are finished.</span> <span>Everything you answered is kept.</span></p>
       ${planCards(ME.plans)?`<h3 style="margin-top:10px">Choose a plan</h3><p class="muted small">To keep studying, choose a plan and press Request this plan. After you pay, an admin sends your activation code.</p>${planCards(ME.plans,true)}${planAsked()}${payBox()}<h3 style="margin-top:10px">Already have a code?</h3>`:''}
-      <p class="muted small">Type the activation code an admin made for your account. The code works once, on this device only.</p>`}
-    ${ME.contact?`<div class="notice info"><b>How to get a code</b><br><span data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(ME.contact)}</span></div>`:''}
+      <p class="muted small">Type the activation code an admin made for your account. The code works once.</p>`}
+    ${contactBox('How to get a code')}
     ${iosTab()?`<div class="notice info" id="gate-ios"><b>On iPhone or iPad</b><br>First add MCQ Vault to your home screen (Share, then Add to Home Screen), open it from that icon, and type the code there. A code typed here in Safari does not carry over to the icon.</div>`:''}
     <p class="small">Your username: <b data-notr>${esc(ACC?ACC.u:'')}</b></p>
     ${GATE.err?`<div class="notice bad">${esc(GATE.err)}</div>`:''}
-    <div class="notice onedev"><b>One code works on one device</b><br>The code activates MCQ Vault on the device where you type it, and only there. The Android app and a web browser count as two different devices, even on the same phone. Type the code where you plan to study.</div>
+    <div class="notice onedev"><b>One device at a time</b><br>Your account works on any phone, tablet, browser or the app, one at a time. Signing in on another device signs out the one before. Your answers are always kept.</div>
     <label class="field"><span>Activation code</span><input id="gate-code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" value="${esc(keep)}" style="font-size:18px;letter-spacing:.08em" data-notr></label>
     <div class="row"><button class="btn pri" data-ad="gateGo" ${GATE.busy?'disabled':''}>Activate</button><button class="btn ghost" data-ad="gateOut">Sign out</button></div></div></div>`}
 async function gateGo(){const c=($('#gate-code')||{}).value||'';if(!c.trim()){GATE.err='Type your activation code.';return gatePaint(gateNeed()||'trial')}
@@ -3977,13 +4009,14 @@ function viewPrices(){const adm=isAdm(),n=subLeft(),L=ME?ME.plans||[]:[];
     :`<p><span class="pill">Free trial</span> ${nf(Math.min(trialUsed(),ME.trial?ME.trial.n:0))} of ${nf(ME.trial?ME.trial.n:0)} free questions used.</p>`;
   const row=(a,b)=>`<div style="display:flex;flex-wrap:wrap;gap:4px 10px;padding:8px 0;border-top:1px solid var(--line,rgba(128,128,128,.25))"><span class="muted small" style="min-width:120px">${a}</span><span style="flex:1 1 180px;min-width:0">${b}</span></div>`;
   const info=!ME||adm||!ME.trial||!ME.trial.on?'':`<div id="sub-info" style="margin-top:8px">
-    ${row('Activation',ME.act?`<span class="pill ok">Activated</span> <span>on this device</span>, ${fmtDay(ME.act)}`:`<span class="pill warn">Not activated yet</span>`)}
+    ${row('Activation',ME.act?`<span class="pill ok">Activated</span> ${fmtDay(ME.act)}`:`<span class="pill warn">Not activated yet</span>`)}
     ${ME.plan?row('Plan',`<span data-notr>${esc(ME.plan)}</span>`):''}
     ${ME.act||ME.sub?row('Ends on',ME.sub?`<b>${fmtDay(ME.sub)}</b>`:'No end date'):''}
     ${ME.sub?row('Days left',`<b>${nf(Math.max(0,n))}</b>`):''}
     ${ME.act?'':row('Free questions',`${nf(Math.min(trialUsed(),ME.trial.n))} of ${nf(ME.trial.n)} used`)}
     </div>`;
   return`<h1>Subscription</h1><div class="panel"><h3>Your subscription</h3>${st}${info}</div>
+    ${contactBox('Contact us to activate your account')?`<div class="panel"><h3>Contact us</h3>${contactBox('Contact us to activate your account')}</div>`:''}
     <div class="panel"><h3>Plans</h3>${planCards(L,true)||`<p class="muted">The prices are not set yet.</p>`}${planAsked()}</div>
     <div class="panel"><h3>Payment</h3>${payBox()||`<p class="muted">The payment details are not set yet.</p>`}
       ${adm?'':`<p class="small" style="margin-top:8px">After you pay, send your username <b data-notr>${esc(ACC?ACC.u:'')}</b> to an admin. The admin then activates your subscription, and it shows on this page.</p><div class="row"><button class="btn" data-ad="repIssue">Report an issue</button></div>`}</div>`}
@@ -4201,8 +4234,8 @@ const Admin=(()=>{
       ${r.m?`<p data-notr style="white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0">${esc(r.m)}</p>`:''}
       ${r.re?`<div class="notice info" style="margin-top:6px"><b>Reply</b> <span class="muted small" data-notr>${esc(r.re.by||'')} · ${fmtDate(r.re.at)}</span><br><span data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.re.m)}</span></div>`:''}
       ${repAi(r)}
-      ${r.rej?`<p class="small muted" style="margin:4px 0 0"><span>Rejected:</span> <span data-notr>${esc(r.rej.why||'')}</span></p>`:''}${r.st!=='done'&&r.k==='chk'?`<div class="row"><button class="btn sm ghost" data-cp="rej" data-k="${esc(r.id)}">Reject, and say why</button><button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`:r.st!=='done'?`<label class="field" style="margin-top:6px"><span>Your reply</span><textarea id="rr-${esc(r.id)}" rows="2" maxlength="1500"></textarea></label>
-        <div class="row">${r.q&&M.Q.has(r.q.id)?`<button class="btn sm" data-a="editQ" data-id="${esc(r.q.id)}">Edit question</button>`:''}<button class="btn sm pri" data-ad="admRepSend" data-k="${esc(r.id)}">${r.ai&&r.ai.verdict==='fix'&&r.q?'Reply only, without changes':'Send reply and close'}</button><button class="btn sm" data-ad="admRepClose" data-k="${esc(r.id)}">Close without a reply</button><button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`
+      ${r.rej?`<p class="small muted" style="margin:4px 0 0"><span>Rejected:</span> <span data-notr>${esc(r.rej.why||'')}</span></p>`:''}${r.st!=='done'&&r.k==='chk'?`<div class="row"><button class="btn sm ghost" data-cp="rej" data-k="${esc(r.id)}">Reject, and say why</button>${r.q&&r.q.id?`<button class="btn sm ghost" data-cp="qnote" data-q="${esc(r.q.id)}" data-r="${esc(r.id)}">${qNoteLbl(r.q.id,'',(M.Q.get(r.q.id)||r.q).num,(M.Q.get(r.q.id)||r.q).p)}</button>`:''}<button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`:r.st!=='done'?`<label class="field" style="margin-top:6px"><span>Your reply</span><textarea id="rr-${esc(r.id)}" rows="2" maxlength="1500"></textarea></label>
+        <div class="row">${r.q&&M.Q.has(r.q.id)?`<button class="btn sm" data-a="editQ" data-id="${esc(r.q.id)}">Edit question</button>`:''}${r.q&&r.q.id?`<button class="btn sm ghost" data-cp="qnote" data-q="${esc(r.q.id)}" data-r="${esc(r.id)}">${qNoteLbl(r.q.id,'',(M.Q.get(r.q.id)||r.q).num,(M.Q.get(r.q.id)||r.q).p)}</button>`:''}<button class="btn sm pri" data-ad="admRepSend" data-k="${esc(r.id)}">${r.ai&&r.ai.verdict==='fix'&&r.q?'Reply only, without changes':'Send reply and close'}</button><button class="btn sm" data-ad="admRepClose" data-k="${esc(r.id)}">Close without a reply</button><button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`
       :`<div class="row" style="margin-top:6px"><button class="linkbtn" data-ad="admRepOpen" data-k="${esc(r.id)}">Open again</button><button class="linkbtn" data-ad="admRepDel" data-k="${esc(r.id)}">Delete</button></div>`}</div>`;
     const ckP=ck.length?`<div class="panel" id="chkpanel"><h3>Found by the checker</h3><p class="small" style="max-width:76ch">The checker compared these questions with the book and prepared a fix. Nothing changes until you approve. Open a question to see it after the edit, then Apply one, or Apply all in a group. Every fix can be undone.</p>
       ${[...G].map(([g,rs])=>`<details class="chkgrp" style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0"><summary><b data-notr>${esc(g)}</b> <span class="pill">${nf(rs.length)}</span> <span class="small muted" data-notr>${esc(rs[0].q?rs[0].q.bn:'')}</span></summary>
@@ -4240,12 +4273,12 @@ const Admin=(()=>{
     return`<div class="row" style="align-items:flex-end"><label class="field" style="flex:2;min-width:160px"><span>Search</span><input type="search" id="adm-q" value="${esc(A.q)}" placeholder="Name, username or email" autocomplete="off"></label>
       <label class="field" style="flex:1;min-width:150px"><span>Show</span><select id="adm-f">${[['all','All accounts'],['wait','Waiting for a code'],['want','Requested a plan'],['trial','Free trial'],['act','Activated'],['paid','Paid'],['unpaid','Not paid'],['subend','Subscription ended'],['subsoon','Ends within 7 days'],['admin','Admins'],['off','Switched off']].map(([k,l])=>`<option value="${k}" ${A.f===k?'selected':''}>${l}</option>`).join('')}</select></label></div>
     <div class="tbl-wrap" id="adm-ulist">${uTable(L)}</div>
-    <p class="muted small" style="max-width:76ch">Press <b>Manage</b> on an account to make its activation code, set a new password or recovery word, sign it out, or switch it off. A code works once, for that account, on one device. A new code moves the account to another device.</p>`}
+    <p class="muted small" style="max-width:76ch">Press <b>Manage</b> on an account to make its activation code, set a new password or recovery word, sign it out, or switch it off. A code works once, for that account. An account works on one device at a time: signing in on another device signs the other one out.</p>`}
   function uTable(L){if(!L.length)return`<p class="muted">No accounts match.</p>`;
     return`<table><thead><tr><th>Account</th><th>Specialty</th><th>Status</th><th>Payment</th><th>Code</th><th>Last active</th><th></th></tr></thead><tbody>${L.map(a=>{const s=stOf(a);
       return`<tr${a.del?' class="muted"':''}><td><b data-notr>${esc(a.n)}</b>${a.role==='main'?' <span class="pill acc">main admin</span>':a.role==='admin'?' <span class="pill acc">admin</span>':''}<br><span class="small muted" data-notr>${esc(a.u)}${a.e?' · '+esc(a.e):''}</span>${a.sn?`<br><span class="small muted admstat"><span>Different questions answered:</span> <span data-notr>${nf(a.sn)}</span> · <span data-notr>${fmtPct(a.sc,a.sn)}</span> <span>right first try</span></span>`:''}</td>
       <td><span data-notr>${esc(a.sp?spName(a.sp):'—')}</span></td>
-      <td><span class="pill ${ST[s][0]}">${ST[s][1]}</span>${s==='trial'||s==='wait'?`<br><span class="small muted">${nf(Math.min(a.used,A.data.cfg.trial))} of ${nf(A.data.cfg.trial)} questions</span>`:s==='act'?`<br><span class="small muted">${fmtDay(a.act)}</span>`:''}${a.want?`<br><span class="pill warn">Asks for <span data-notr>${esc(a.want)}</span></span>`:''}${a.alertN?`<br><span class="pill bad" title="Sign-in tried from another device">Other device ×${nf(a.alertN)}</span>`:''}</td>
+      <td><span class="pill ${ST[s][0]}">${ST[s][1]}</span>${s==='trial'||s==='wait'?`<br><span class="small muted">${nf(Math.min(a.used,A.data.cfg.trial))} of ${nf(A.data.cfg.trial)} questions</span>`:s==='act'?`<br><span class="small muted">${fmtDay(a.act)}</span>`:''}${a.want?`<br><span class="pill warn">Asks for <span data-notr>${esc(a.want)}</span></span>`:''}${a.alertN?`<br><span class="pill bad" title="Sign-in tried from another device">Other device ×${nf(a.alertN)}</span>`:''}${a.mv7>=5?`<br><span class="pill warn" title="Signed in on a new device often: the account may be shared">New device ×${nf(a.mv7)}</span>`:''}</td>
       <td>${a.role==='main'?'—':`<span class="pill ${a.paid?'ok':'bad'}">${a.paid?'Paid':'Not paid'}</span>${a.sub?`<br><span class="small ${a.sub<now()?'subend':'muted'}"><span>${a.sub<now()?'Ended':'Until'}</span> ${fmtDay(a.sub)}</span>${a.sub>=now()?` <span class="small muted">(${nf(Math.ceil((a.sub-now())/DAY))} days left)</span>`:''}${a.plan?`<br><span class="small muted" data-notr>${esc(a.plan)}</span>`:''}`:a.act?`<br><span class="small muted">No end date</span>`:''}`}</td>
       <td>${a.code?`<code class="codebox" data-notr>${esc(a.code)}</code> <button class="linkbtn" data-ad="admCopy" data-k="${esc(a.code)}">Copy</button>`:a.role==='user'&&!a.del?`<button class="btn sm${s==='wait'?' pri':''}" data-ad="admCode" data-k="${esc(a.u)}">${a.act?'New code':'Make code'}</button>`:'—'}</td>
       <td>${a.seen?fmtDate(a.seen):'—'}</td><td><button class="btn sm" data-ad="admUser" data-k="${esc(a.u)}">Manage</button></td></tr>`}).join('')}</tbody></table>`}
@@ -4254,6 +4287,7 @@ const Admin=(()=>{
     modal(`<h3><span data-notr>${esc(a.n)}</span> <span class="pill ${ST[s][0]}">${ST[s][1]}</span></h3>
       <p class="small">Username: <b data-notr>${esc(a.u)}</b>${a.e?` · Email: <b data-notr>${esc(a.e)}</b>`:''}<br>Created ${a.at?fmtDay(a.at):'—'} · Last active ${a.seen?fmtDate(a.seen):'—'} · Signed in on ${nf(a.dev)} device${a.dev===1?'':'s'}<br>Specialty: <span data-notr>${esc(a.sp?spName(a.sp):'—')}</span>${a.sn?`<br><span>Different questions answered:</span> <b data-notr>${nf(a.sn)}</b> · <span>Right on the first try:</span> <b data-notr>${fmtPct(a.sc,a.sn)}</b>`:''}</p>
       ${a.alertN?`<div class="notice bad">Sign-in was tried from another device ${nf(a.alertN)} time${a.alertN===1?'':'s'}, last on ${fmtDate(a.alertAt)}${a.alertDev?` (<span data-notr>${esc(a.alertDev)}</span>)`:''}. Each time the account was signed out everywhere.</div>`:''}
+      ${a.mv7?`<div class="notice ${a.mv7>=5?'warn':'info'}"><span>Signed in on a new device ${nf(a.mv7)} time${a.mv7===1?'':'s'} in the last 7 days, last on ${fmtDate(a.mvAt)}</span>${a.mvDev?` (<span data-notr>${esc(a.mvDev)}</span>)`:''}<span>. Each time the other device was signed out.</span>${a.mv7>=5?' <span>Many changes can mean the account is shared.</span>':''}</div>`:''}
       ${a.code?`<div class="notice info">Activation code, not used yet: <code class="codebox" data-notr>${esc(a.code)}</code> <button class="linkbtn" data-ad="admCopy" data-k="${esc(a.code)}">Copy</button><br><span class="small">Send it to this person. It works once, on the device where they type it.</span></div>`:''}
       ${!can&&!self?`<p class="muted small">${a.role==='main'?'The main account is managed only by its owner.':'Only the main admin can manage other admins.'}</p>`:self?`<p class="muted small">This is your own account. Change your password in Settings.</p>`:`
       ${a.role==='user'&&!a.del?`<h3 style="margin-top:10px">Activation</h3><div class="row">${B('admCode',a.act?'New code (move to another device)':a.code?'Make a different code':'Make activation code','pri')}${a.act||a.code?B('admDeact','Remove activation'):''}</div>`:''}
@@ -4312,7 +4346,7 @@ const Admin=(()=>{
       <label class="chk"><input type="checkbox" data-adc="cfg" data-k="appoff" ${c.appoff?'checked':''}> Studying without internet works only in the Android app</label>
       <p class="muted small" style="max-width:76ch">When this is on, the browser version (computer and iPhone) locks after 30 minutes without the server.</p>
       <p class="muted small" style="max-width:76ch">The app also locks when this many questions were answered without internet, or when the date of the device is turned back. It opens again as soon as it reaches the server.</p>
-      <label class="field"><span>How people get a code (shown on the activation screen)</span><textarea id="cfg-contact" rows="3" maxlength="400" placeholder="e.g. Message us on Telegram @... with your username">${esc(c.contact)}</textarea></label>
+      <label class="field"><span>Message about activation (shown on the Subscription tab and when the free questions are finished, with the contact logos from Help contacts below)</span><textarea id="cfg-contact" rows="3" maxlength="1000" placeholder="e.g. Message us on Telegram @... with your username">${esc(c.contact)}</textarea></label>
       <div class="row"><button class="btn" data-ad="admCfgContact">Save text</button></div>
       <label class="field" id="cfg-helpbox" style="margin-top:8px"><span>Help contacts (on everyone's Help tab). One per line: a name, a colon, then a phone number, email, link or @username.</span><textarea id="cfg-help" rows="5" maxlength="2000" placeholder="WhatsApp: +964 770 000 0000&#10;Email: support@example.com&#10;Telegram: @mcqvault">${esc(c.help||'')}</textarea></label>
       <div class="row"><button class="btn" data-ad="admCfgHelp">Save help contacts</button></div></div>
@@ -4447,14 +4481,15 @@ async function repSend(id){if(!S.on)return toast('Reports need an internet conne
 /* check now (23 Nov 2026): the checker reads the books and reports twice a day; admins can ask for a check within the hour */
 function checkNowBtn(){return isAdm()&&Cloud.mode==='gas'?`<button class="btn sm" data-a="checkNow" title="The checker runs twice a day. Use this when many books or reports are waiting.">Check now</button>`:''}
 async function checkNow(){if(!S.on||navigator.onLine===false)return toast('Check now needs the internet.');
-  try{const r=await gas('adm_checkNow',{});toast(r&&r.again?'A check was already requested a few minutes ago. It starts within about an hour.':'Check requested. The checker starts within about an hour and reads the books and reports that are waiting.',7000)}catch(e){toast('Could not ask for a check: '+(e.message||e.code),7000)}}
+  try{const r=await gas('adm_checkNow',{});toast(r&&r.again?'A check was already requested a few minutes ago.':r&&r.fired?'The checker is starting now. Its findings appear in Admin, Reports in about 15 to 30 minutes.':'Check requested. The checker starts within about an hour and reads the books and reports that are waiting.',7000)}catch(e){toast('Could not ask for a check: '+(e.message||e.code),7000)}}
 /* Help tab (23 Nov 2026): contact details the admins type in Admin, Settings, one per line "Name: value" */
 function helpItems(){return String((ME&&ME.help)||'').split(/\n+/).map(l=>l.trim()).filter(Boolean).map(l=>{const i=l.indexOf(':');return i>0&&i<40?{l:l.slice(0,i).trim(),v:l.slice(i+1).trim()}:{l:'',v:l}})}
-const HELP_IC={"tg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#29A9EB\"/><path fill=\"#fff\" d=\"M5.4 11.7l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z\"/></svg>", "wa": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#25D366\"/><path fill=\"#fff\" d=\"M16.9 14.3c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 2.2.9 2.6.7 3.1.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z\"/></svg>", "ig": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"7\" fill=\"#E1306C\"/><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"3.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"2.9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\"/><circle cx=\"15.6\" cy=\"8.4\" r=\"1\" fill=\"#fff\"/></svg>", "fb": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#1877F2\"/><path fill=\"#fff\" d=\"M13.2 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6h2.4z\"/></svg>", "em": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#6B7280\"/><rect x=\"6\" y=\"8\" width=\"12\" height=\"9\" rx=\"1.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\"/><path d=\"M6.5 8.8l5.5 4.4 5.5-4.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\"/></svg>", "ph": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#2E7D32\"/><path fill=\"#fff\" d=\"M9.2 6.5l1.3 2.6c.2.4.1.8-.2 1.1l-.9.8c.6 1.3 1.6 2.4 2.9 3.1l.9-.8c.3-.3.7-.3 1.1-.1l2.5 1.4c.4.2.5.6.4 1l-.5 1.5c-.2.5-.6.8-1.1.8-4.4-.2-8-3.9-8.2-8.3 0-.5.3-.9.8-1.1l1.5-.5c.4-.1.8 0 1 .5z\"/></svg>", "web": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#B87A14\"/><circle cx=\"12\" cy=\"12\" r=\"5.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M6.4 12h11.2M12 6.4c1.8 1.6 1.8 9.6 0 11.2M12 6.4c-1.8 1.6-1.8 9.6 0 11.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.3\"/></svg>"};
+const HELP_IC={"vb": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#7360F2\"/><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.2\" d=\"M12 4.6c4 0 6.6 2.2 6.6 5.6 0 3.3-2.6 5.5-6.6 5.5l-2.6 2v-2.4C6.9 14.6 5.4 12.6 5.4 10.2 5.4 6.8 8 4.6 12 4.6z\"/><path fill=\"#fff\" d=\"M9.6 7.4c.2-.1.5 0 .6.2l.8 1.3c.1.3.1.5-.2.7l-.5.4c.3.8.9 1.5 1.7 2.1l.5-.5c.2-.2.5-.2.7-.1l1.2.9c.2.2.3.5.1.7l-.4.8c-.2.4-.7.5-1.1.4-2.3-.6-4.1-2.5-4.7-4.8-.1-.4.1-.8.5-1z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#29A9EB\"/><path fill=\"#fff\" d=\"M5.4 11.7l11.3-4.4c.5-.2 1 .1.8.9l-1.9 9c-.1.6-.5.8-1 .5l-2.9-2.1-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.3-4.8c.2-.2 0-.3-.3-.1l-6.6 4.1-2.8-.9c-.6-.2-.6-.6.1-.9z\"/></svg>", "wa": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#25D366\"/><path fill=\"#fff\" d=\"M16.9 14.3c-.3-.1-1.6-.8-1.8-.9-.2-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-.3-.1-1.1-.4-2.1-1.3-.8-.7-1.3-1.5-1.5-1.8-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1 2.7c.1.2 1.8 2.8 4.4 3.9 2.2.9 2.6.7 3.1.7.5 0 1.6-.6 1.8-1.3.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3z\"/></svg>", "ig": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><rect width=\"24\" height=\"24\" rx=\"7\" fill=\"#E1306C\"/><rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"3.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\"/><circle cx=\"12\" cy=\"12\" r=\"2.9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.8\"/><circle cx=\"15.6\" cy=\"8.4\" r=\"1\" fill=\"#fff\"/></svg>", "fb": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#1877F2\"/><path fill=\"#fff\" d=\"M13.2 19v-6h2l.3-2.4h-2.3V9.1c0-.7.2-1.1 1.2-1.1h1.2V5.9c-.2 0-1-.1-1.8-.1-1.8 0-3 1.1-3 3.1v1.7h-2V13h2v6h2.4z\"/></svg>", "em": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#6B7280\"/><rect x=\"6\" y=\"8\" width=\"12\" height=\"9\" rx=\"1.5\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\"/><path d=\"M6.5 8.8l5.5 4.4 5.5-4.4\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.6\"/></svg>", "ph": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#2E7D32\"/><path fill=\"#fff\" d=\"M9.2 6.5l1.3 2.6c.2.4.1.8-.2 1.1l-.9.8c.6 1.3 1.6 2.4 2.9 3.1l.9-.8c.3-.3.7-.3 1.1-.1l2.5 1.4c.4.2.5.6.4 1l-.5 1.5c-.2.5-.6.8-1.1.8-4.4-.2-8-3.9-8.2-8.3 0-.5.3-.9.8-1.1l1.5-.5c.4-.1.8 0 1 .5z\"/></svg>", "web": "<svg viewBox=\"0 0 24 24\" width=\"28\" height=\"28\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"12\" fill=\"#B87A14\"/><circle cx=\"12\" cy=\"12\" r=\"5.6\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\"/><path d=\"M6.4 12h11.2M12 6.4c1.8 1.6 1.8 9.6 0 11.2M12 6.4c-1.8 1.6-1.8 9.6 0 11.2\" fill=\"none\" stroke=\"#fff\" stroke-width=\"1.3\"/></svg>"};
 /* a contact line -> {href, ic, extra}: the whole line is one link with the app's logo (25 Nov 2026) */
 function helpLink(it){const v=it.v.trim(),l=(it.l||'').toLowerCase(),dg=v.replace(/[^\d]/g,''),T='https:\x2f\x2f';
-  const isTg=/telegram|تلغرام|تيليجرام|تلكرام|تليجرام/i.test(l),isIg=/instagram|انستغرام|انستا|إنستغرام/i.test(l),isFb=/facebook|فيسبوك|فيس بوك/i.test(l),isWa=/whats|واتس/i.test(l);
+  const isTg=/telegram|تلغرام|تيليجرام|تلكرام|تليجرام/i.test(l),isIg=/instagram|انستغرام|انستا|إنستغرام/i.test(l),isFb=/facebook|فيسبوك|فيس بوك/i.test(l),isWa=/whats|واتس/i.test(l),isVb=/viber|فايبر|فايبر/i.test(l);
   if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v))return{href:'mailto:'+v,ic:'em'};
+  if(/^viber:/i.test(v))return{href:v,ic:'vb'};
   const u=v.replace(/^https?:\x2f\x2f/i,'').replace(/^www\./i,'');
   if(/^(t\.me|telegram\.me)\x2f/i.test(u))return{href:T+u,ic:'tg',blank:1};
   if(/^(wa\.me|api\.whatsapp\.com)/i.test(u))return{href:T+u,ic:'wa',blank:1};
@@ -4463,8 +4498,10 @@ function helpLink(it){const v=it.v.trim(),l=(it.l||'').toLowerCase(),dg=v.replac
   if(/^https:\x2f\x2f\S+$/i.test(v))return{href:v,ic:'web',blank:1};
   const hd=v.replace(/^@/,'');
   if(/^@?[A-Za-z0-9_.]{3,40}$/.test(v)&&(v[0]==='@'||isTg||isIg||isFb)&&!/^\d+$/.test(hd)){if(isIg)return{href:T+'instagram.com/'+hd,ic:'ig',blank:1};if(isFb)return{href:T+'facebook.com/'+hd,ic:'fb',blank:1};return{href:T+'t.me/'+hd,ic:'tg',blank:1}}
-  if(/^[\d\s+()\-]{7,24}$/.test(v)&&dg.length>=7){if(isWa)return{href:T+'wa.me/'+dg,ic:'wa',blank:1,extra:`<a class="btn sm" href="tel:${v.replace(/[^\d+]/g,'')}">${HELP_IC.ph.replace(/width="28" height="28"/,'width="16" height="16"')} Call</a>`};if(isTg)return{href:T+'t.me/+'+dg,ic:'tg',blank:1};return{href:'tel:'+v.replace(/[^\d+]/g,''),ic:'ph',extra:`<a class="btn sm" href="${T}wa.me/${dg}" target="_blank" rel="noopener">${HELP_IC.wa.replace(/width="28" height="28"/,'width="16" height="16"')} WhatsApp</a>`}}
+  if(/^[\d\s+()\-]{7,24}$/.test(v)&&dg.length>=7){if(isVb)return{href:'viber://chat?number=%2B'+dg,ic:'vb'};if(isWa)return{href:T+'wa.me/'+dg,ic:'wa',blank:1,extra:`<a class="btn sm" href="tel:${v.replace(/[^\d+]/g,'')}">${HELP_IC.ph.replace(/width="28" height="28"/,'width="16" height="16"')} Call</a>`};if(isTg)return{href:T+'t.me/+'+dg,ic:'tg',blank:1};return{href:'tel:'+v.replace(/[^\d+]/g,''),ic:'ph',extra:`<a class="btn sm" href="${T}wa.me/${dg}" target="_blank" rel="noopener">${HELP_IC.wa.replace(/width="28" height="28"/,'width="16" height="16"')} WhatsApp</a>`}}
   return null}
+function contactBox(title){const L=helpItems().map(it=>({it,k:helpLink(it)})).filter(x=>x.k),m=ME&&ME.contact;if(!L.length&&!m)return'';
+  return`<div class="notice info contactbox"><b>${title}</b>${m?`<br><span data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(m)}</span>`:''}${L.length?`<div class="row" style="flex-wrap:wrap;gap:8px;margin-top:8px">${L.map(({it,k})=>`<a class="btn sm contactbtn" style="display:inline-flex;align-items:center;gap:6px" href="${esc(k.href)}"${k.blank?' target="_blank" rel="noopener"':''} title="${esc(it.v)}">${HELP_IC[k.ic].replace(/width="28" height="28"/,'width="20" height="20"')}<span data-notr>${esc(it.l||it.v)}</span></a>`).join('')}</div>`:''}</div>`}
 function helpLinks(it){const k=helpLink(it);return k&&k.extra?k.extra:''}
 function viewHelp(){const L=helpItems();
   return`<h1>Help</h1><div class="panel"><h3>Contact us</h3>${L.length?`<div class="stack helplist">${L.map(it=>{const k=helpLink(it),inner=`${k?`<span class="helpic">${HELP_IC[k.ic]}</span>`:''}<span>${it.l?`<b data-notr>${esc(it.l)}</b><br>`:''}<span data-notr class="helpv">${esc(it.v)}</span></span>`;
@@ -7235,6 +7272,21 @@ async function sessDropBook(id){const A=S.active;if(!A||A.pv)return;const mine=n
   const cur=A.qids[A.idx],q2=A.qids.filter(q=>A.ans[q]||!mine.has(q));if(!q2.length){S.active=null;await IDB.del('kv','active');endActive(A);return}
   let i=q2.indexOf(cur);if(i<0){i=q2.findIndex(q=>!A.ans[q]);if(i<0)i=q2.length-1}A.qids=q2;A.idx=i;A.rv=null;A.sel=[];A.cfg={...A.cfg,fix:(A.cfg.fix||0)+1};A.revealed=!!A.ans[q2[i]]&&A.cfg.feedback==='instant';await saveActive(A)}
 async function chkNoteOpen(id,num,p){if(!M.books.get(id))return;try{S.chkNotes=(await gas('adm_chkNotes',{})).notes||{}}catch(e){return toast('Could not load the notes: '+cleanErr(e))}chkNoteModal(id,num,p)}
+async function qNoteOpen(qid,rid){const r=rid?((Admin.A&&Admin.A.reps)||[]).find(x=>x.id===rid):null,q=M.Q.get(qid)||(r&&r.q)||null;const b=String(qid||'').slice(0,String(qid||'').lastIndexOf('.'));
+  if(!b)return toast('This question has no book.');try{S.chkNotes=(await gas('adm_chkNotes',{})).notes||{}}catch(e){return toast('Could not load the notes: '+cleanErr(e))}qNoteModal(qid,b,q)}
+function qNoteLbl(qid,b,num,p){if(S.chkNotes===undefined&&!S.chkNotesLd){S.chkNotesLd=1;gas('adm_chkNotes',{}).then(r=>{S.chkNotes=r.notes||{};softRender()}).catch(()=>{S.chkNotesLd=0})}
+  b=b||String(qid).slice(0,String(qid).lastIndexOf('.'));const n=(((S.chkNotes||{})[b]||{}).qs||{})[num?'Q'+num:p?'p'+p:'id'+qid];return n?'Note to the checker ✓':'Note to the checker'}
+async function qNoteDep(b,k){const bk=M.books.get(b),x=bk&&depFixItem(bk,k);if(!x)return;try{S.chkNotes=(await gas('adm_chkNotes',{})).notes||{}}catch(e){return toast('Could not load the notes: '+cleanErr(e))}
+  qNoteModal('',b,{num:x.num!=null?String(x.num):'',p:x.p!=null?x.p:'',s:x.s||''})}
+function qNoteKey(qid,q){const n=q&&q.num?String(q.num):'',p=q&&q.p?String(q.p):'';return n?'Q'+n:p?'p'+p:'id'+qid}
+function qNoteModal(qid,b,q){S.qnCtx={qid,b,q};const bk=M.books.get(b),bn=(bk&&bk.name)||(q&&q.bookName)||'',cur=(((S.chkNotes||{})[b]||{}).qs||{})[qNoteKey(qid,q)];
+  modal(`<h2>Note to the checker</h2><p class="small muted"><span data-notr>${esc(bn)}${q&&q.num?' · Q'+esc(String(q.num)):''}${q&&q.p?' · p.'+esc(String(q.p)):''}</span></p>${q&&q.s?`<p class="small" data-notr style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:7em;overflow:auto">${esc(q.s)}</p>`:''}
+  <p class="small">About this question only. The checker reads it on its next run (or right away after Check now) and says what it did. Nothing changes until you approve a fix.</p>
+  <label class="field"><span>Note</span><textarea id="qn-t" rows="4" maxlength="2000" placeholder="For example: the book's answer is B but its explanation says D">${esc(cur?cur.note:'')}</textarea></label>${cur?`<p class="small muted"><span>Saved</span> ${fmtDate(cur.at)}</p>`:''}
+  <div class="row" style="justify-content:flex-end">${cur?`<button class="btn" data-cp="qnoteDel" data-q="${esc(qid)}">Remove the note</button>`:''}<button class="btn" data-a="closeModal">Close</button><button class="btn pri" data-cp="qnoteSave" data-q="${esc(qid)}">Save the note</button></div>`)}
+async function qNoteSave(qid,del){const cx=S.qnCtx||{},q=cx.q||M.Q.get(qid)||null,b=cx.b||String(qid).slice(0,String(qid).lastIndexOf('.')),t=del?'':(($('#qn-t')||{}).value||'').trim();qid=cx.qid||qid||'';
+  if(!del&&!t)return toast('Type the note first.');if(!qid&&!(q&&(q.num||q.p)))return toast('This question has no number or page.');const x={b,q:qid,num:q&&q.num?String(q.num):'',p:q&&q.p?q.p:'',t};
+  try{const r=await gas('adm_chkNote',x);S.chkNotes=r.notes||{};closeModal();toast(t?'Saved. The checker reads it on its next run.':'Removed.');{const el=qid&&document.querySelector(`[data-cp="qnote"][data-q="${CSS.escape(qid)}"]`);if(el)el.textContent=t?'Note to the checker ✓':'Note to the checker';else softRender()}}catch(e){toast('Could not save: '+cleanErr(e))}}
 function chkNoteModal(id,num,p){const b=M.books.get(id);if(!b)return;const n=(S.chkNotes||{})[id]||{},qs=Object.values(n.qs||{});
   modal(`<h2>Notes to the checker</h2><p class="small muted" data-notr>${esc(b.name)}</p><p class="small">The checker reads these on its next run and says in its report what it did about each one. Nothing in the book changes until you approve a fix.</p>
   <label class="field"><span>About the whole book</span><textarea id="cn-book" rows="3" maxlength="2000" placeholder="For example: the answers of chapter 5 are on pages 210 to 230">${esc(n.note||'')}</textarea></label>
@@ -7352,7 +7404,7 @@ function depFixPanel(b){const items=lostItems(b),open=items.filter(x=>!x.fixed),
   ${unk>0?`<p class="small">${nf(unk)} question${unk===1?'':'s'} from an older import cannot be listed one by one. Press <b>Check again now</b> once and they appear here.</p>`:''}
   ${open.length?`<div class="stack">${open.slice(0,S.depFixAll?400:40).map(x=>`<div class="qcard"><div class="qmeta"><span class="pill warn">${esc(why(x))}</span><span class="num">Q${esc(String(x.num??''))}${x.p!=null?' · p.'+x.p:''}${x.topic?' · '+esc(x.topic):''}</span></div>
       ${x.s?`<div class="stem">${esc(x.s.slice(0,400))}${x.s.length>400?'…':''}</div>`:'<p class="small muted">The reader saw only its number or its answer.</p>'}${x.o&&x.o.length?`<ol>${x.o.map((t,j)=>`<li class="${(x.a||[]).includes(j)?'right':''}"><b>${LET[j]}.</b><span>${esc(t.slice(0,160))}</span></li>`).join('')}</ol>`:''}
-      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-a="depFix" data-id="${b.id}" data-k="${esc(x.k)}">Type it in</button><button class="btn sm" data-a="depSkip" data-id="${b.id}" data-k="${esc(x.k)}">Not a question</button></div></div>`).join('')}</div>
+      <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn sm pri" data-a="depFix" data-id="${b.id}" data-k="${esc(x.k)}">Type it in</button><button class="btn sm" data-a="depSkip" data-id="${b.id}" data-k="${esc(x.k)}">Not a question</button><button class="btn sm ghost" data-cp="qnote" data-b="${b.id}" data-k="${esc(x.k)}" data-n="${esc(String(x.num??''))}" data-p="${esc(String(x.p??''))}">${qNoteLbl('',b.id,x.num!=null?String(x.num):'',x.p!=null?x.p:'')}</button></div></div>`).join('')}</div>
     ${open.length>40&&!S.depFixAll?`<button class="btn sm" data-a="depFixAll">Show all ${nf(open.length)}</button>`:''}`:''}
   ${att.length?`<h3 style="margin-top:14px">Pages that need attention</h3><p class="small muted">If you have looked at a page and every question on it is saved (or it has none), mark it checked.</p>
     <div class="row" style="flex-wrap:wrap;gap:6px">${att.slice(0,120).map(x=>`<button class="btn sm" data-a="depPageOk" data-id="${b.id}" data-k="${x.p}" title="${esc(COV[x.c].l)}">p.${x.p} ✓</button>`).join('')}</div>`:''}
@@ -8345,7 +8397,7 @@ function qaCard(o){const b=M.books.get(o.b)||{},L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',f
     <ol type="A" data-notr style="margin:4px 0 8px 20px">${(o.o||[]).map((x,i)=>`<li${(o.a||[]).includes(i)?' style="font-weight:700;color:var(--ok,#2ea043)"':''}>${esc(x)}${(o.a||[]).includes(i)?' ✓':''}</li>`).join('')}</ol>
     <p class="small"><span class="muted">Answer:</span> <b data-notr>${(o.a||[]).map(i=>L[i]).join(', ')||'—'}</b></p>
     ${o.e?`<details class="small"><summary>Explanation</summary><p data-notr style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(o.e)}</p>${o.esrc||o.ce?`<p class="muted" data-notr>${esc(o.esrc||o.ce)}</p>`:''}</details>`:'<p class="small muted">No explanation.</p>'}
-    <div class="row" style="margin-top:6px"><button class="btn sm pri" data-a="editQ" data-id="${esc(o.id)}">Edit</button>${qWarnBtn(o)}<button class="btn sm ghost" data-cp="qnote" data-b="${esc(o.b)}" data-n="${esc(o.num||'')}" data-p="${esc(o.p||'')}">Note to the checker</button></div></div>`}
+    <div class="row" style="margin-top:6px"><button class="btn sm pri" data-a="editQ" data-id="${esc(o.id)}">Edit</button>${qWarnBtn(o)}<button class="btn sm ghost" data-cp="qnote" data-q="${esc(o.id)}" data-b="${esc(o.b)}" data-n="${esc(o.num||'')}" data-p="${esc(o.p||'')}">${qNoteLbl(o.id,o.b,o.num,o.p)}</button></div></div>`}
 function qaListHTML(){const L=qaMatch(),sh=L.slice(0,QA.n);
   return`<p class="small muted"><span data-notr>${nf(L.length)}</span> <span>${L.length===1?'question':'questions'}</span></p>${sh.map(qaCard).join('')}${L.length>sh.length?`<div class="row" style="justify-content:center"><button class="btn" data-cp="more">Show ${nf(Math.min(30,L.length-sh.length))} more</button></div>`:''}`}
 const QAll={view(){const sps=qaSpList();if(!AUTO.byQ&&!AUTO.l&&S.on){AUTO.l=1;autoLoad().then(()=>{AUTO.l=0;const l=$('#qa-list');if(l)l.innerHTML=qaListHTML()})}
@@ -8413,7 +8465,9 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-cp]');if(
   if(k==='find'){QA.q=(($('#cpq')||{}).value||'').trim();QA.n=30;return go('qall')}
   if(k==='qf'){QA.f=d.f;QA.q='';QA.n=30;return go('qall')}
   if(k==='more'){QA.n+=30;const l=$('#qa-list');if(l)l.innerHTML=qaListHTML();return}
-  if(k==='qnote')return chkNoteOpen(d.b,d.n,d.p);
+  if(k==='qnote'){if(d.q)return qNoteOpen(d.q,d.r);if(d.n||d.p)return qNoteDep(d.b,d.k);return chkNoteOpen(d.b,d.n,d.p)}
+  if(k==='qnoteSave')return qNoteSave(d.q,false);
+  if(k==='qnoteDel')return qNoteSave(d.q,true);
   if(k==='autoRun')return autoRun(true);
   if(k==='lessons')return lessonsOpen();
   if(k==='autoFixed'){gas('adm_autoSet',{key:d.k,st:'fixed'}).then(r=>{Admin.A.auto=r;autoIndex(r.flags);toast('Marked as fixed.');render()}).catch(er=>toast('Could not save: '+cleanErr(er)));return}
